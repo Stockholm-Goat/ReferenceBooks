@@ -1,0 +1,1776 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=16pt,footskip=32pt]{geometry}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{sea}{HTML}{006962}
+\definecolor{shade}{HTML}{EAF5F3}
+\definecolor{rust}{HTML}{994022}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={What hereditary sampling reveals about power-law memory}]{hyperref}
+\usepackage{bookmark}
+\titleformat{\section}{\Large\bfseries\sffamily\color{sea}}{\thesection}{.55em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} POWER-LAW MEMORY \quad / \quad HEREDITARY SAMPLING}
+\fancyhead[R]{\small\sffamily\color{ink}Proofs}
+\fancyfoot[L]{\small\sffamily\hyperlink{top}{Guide}\qquad\hyperref[sec:paths]{Path limits}\qquad\hyperref[sec:loss]{Sampling error}\qquad\hyperref[sec:forest]{Identity feedback}\qquad\hyperref[sec:cycle]{Examples}}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlist{leftmargin=1.6em,itemsep=3pt,topsep=4pt}
+\renewcommand{\baselinestretch}{1.06}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pass}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\take}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{shade}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\cont}[1]{\clearpage\subsection*{\color{sea}\sffamily #1}\pdfbookmark[2]{#1}{page\thepage}}
+\newcommand{\head}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\act}[1]{\textbf{\color{rust}#1}}
+\raggedbottom
+\begin{document}\color{ink}\hypertarget{top}{}
+{\sffamily\bfseries\color{sea}RESEARCH NOTES \quad / \quad H AS THE STARTING POINT}\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont What hereditary sampling reveals\\about power-law memory\par}
+\vspace{5pt}
+{\large Stationary laws, ergodic components and the limits of one trajectory\par}
+
+\pass{The question}
+If we look at the process at a deterministic sequence of late times, what distribution can we learn? A histogram records the states we saw. A histogram of \emph{windows} also records how each state arose, what followed it and whether a hidden phase survived.
+
+\take{\textbf{Main conclusion.} For summable memory, every hereditary limit of centered paths obeys the original update rule almost surely. Under a probability floor and a mild continuity bound it is stationary. Given a stable limit, the worst error of diffuse sampling has an exact formula. Its vanishing characterizes whether the limiting law on each trajectory is ergodic.}
+
+\pass{Reading routes}
+\begin{tabular}{@{}p{.75\linewidth}r@{}}
+\toprule
+\textbf{Question} & \textbf{Start on page}\\
+\midrule
+What exactly does H promise? & \pageref{sec:model}\\
+Which limits obey the model? & \pageref{sec:paths}\\
+When is a compatible law stationary? & \pageref{sec:shift}\\
+Can H distinguish ergodicity from mixing? & \pageref{sec:erg}\\
+What is the worst sampling error? & \pageref{sec:loss}\\
+Can states alone identify the feedback and exponent? & \pageref{sec:inverse}\\
+What are \emph{all} stationary laws for identity feedback? & \pageref{sec:forest}\\
+Which law does a finite seed select? & \pageref{sec:seed}\\ 
+How does nonsummable memory differ? & \pageref{sec:frozen}\\
+Which tempting conclusions fail? & \pageref{sec:cycle}\\
+Why do even times give an arcsine law? & \pageref{sec:square}\\
+What do H3 and H4 tell us about uncertainty? & \pageref{sec:extra}\\
+\bottomrule
+\end{tabular}
+
+\pass{Scope}
+The proofs take H1 and H2 of the repository as inputs. Further uses of earlier results are identified explicitly. This is a mathematical research draft. In particular, general nonlinear uniqueness for $1<k\le3/2$ is not assumed or claimed.
+
+\pg{Model and sampling conventions}\label{sec:model}
+Each observation consists of a bit $U_n$ and a positive weight $W_n\le1$. Write $\F_n$ for the history of these pairs through time $n$. For $k\ge0$ put
+\[
+ B_n=\sum_{r=1}^n r^{-k}W_{n+1-r},
+ \qquad
+ X_n=\frac{\sum_{r=1}^n r^{-k}W_{n+1-r}U_{n+1-r}}{B_n}.
+\]
+After one initial bit or a prescribed finite seed, the conditional rule is
+\[
+ \Prob(U_{n+1}=1\mid\F_n)=h(X_n).
+\]
+The new weight has law $F$ on $(0,1]$ and is independent of the past and new bit jointly. We call this \emph{freshness}. It implies that all weights are independent with the same distribution. The converse need not hold. We assume $h:[0,1]\to[0,1]$ continuous unless stated otherwise.
+
+\pass{Two exponents with different jobs}
+The dynamics use $k$. The observer uses a separate exponent $q$. At distinct deterministic times $t_1,\ldots,t_N$ the observer reports
+\[
+ \widehat\nu_{N,q}=\sum_{i=1}^N a_{N,i}(q)\delta_{X_{t_i}},
+ \qquad
+ a_{N,i}(q)=\frac{(N+1-i)^{-q}}{\sum_{r=1}^N r^{-q}} .
+\]
+For $0\le q\le1$ the largest weight is at most $1/\sum_{r=1}^N r^{-1}$, which tends to zero. More generally call a sequence of deterministic probability rows \emph{diffuse} if their largest entries tend to zero. Each row uses distinct times.
+
+\pass{Three notions of a distribution}
+\begin{enumerate}
+\item The \textbf{individual law} $\law(X_n)$ averages over repeated realizations at a fixed time.
+\item A \textbf{random kernel} $\Pi$ assigns a probability law $\Pi_\omega$ to each trajectory. We write $\Pi f=\int f\,d\Pi_\omega$. Its mean law has integrals $\E[\Pi f]$.
+\item A \textbf{stationary law} describes a whole two-sided process and is unchanged by a time shift. Its state marginal is the law of $X_0$ under that process.
+\end{enumerate}
+A state marginal need not specify the joint law of consecutive states. Keeping the full path as the observation will let us test this distinction directly.
+
+\pg{The input from H and its path version}
+A deterministic extraction $n_1<n_2<\cdots$ has \emph{hereditary kernel} $K$ for observations $Y_n$ if the ordinary empirical measures along every fixed deterministic further subsequence converge weakly to $K$ almost surely. The exceptional set can depend on the further subsequence.
+
+\pass{What we use from H1 and H2}
+For observations in $[0,1]$, inside any prescribed subsequence one can choose an extraction and a kernel with both properties below.
+\begin{enumerate}
+\item For every tolerance $\eps>0$ and $b\ge0$,
+\[
+ \sum_N N^b\sup_\sigma\Prob\left(
+ \sup_{0\le q\le1}W_1\left(\sum_{i=1}^N a_{N,i}(q)
+       \delta_{Y_{n_{\sigma(i)}}},K\right)>\eps\right)<\infty .
+\]
+Here $\sigma$ is a deterministic injection. $W_1$ is the minimum expected distance over couplings. In particular this gives a hereditary kernel.
+\item For bounded random $D$ and continuous $f_1,\ldots,f_m$,
+\[
+ \E\left[D\prod_{i=1}^m f_i(Y_{n_{j_i}})\right]
+ \longrightarrow \E\left[D\prod_{i=1}^m Kf_i\right]
+\]
+as the distinct indices $j_i$ all tend to infinity. This is conditional independence in the limit along the chosen extraction.
+\end{enumerate}
+
+\pass{One extraction for an entire path}
+We need these results on a countable product of bits and unit intervals. Enumerate all coordinates. Write each real coordinate in binary, using the terminating expansion at dyadics below one and all ones at one. Encode bit coordinates the same way. Interleave all the digits using a fixed enumeration of pairs of positive integers. Replace each binary digit $b$ by the ternary digit $2b$.
+
+The resulting scalar is a measurable function into the Cantor set. On that set each finite digit is continuous, and the binary tails are uniformly small. Thus decoding the real coordinates is continuous. Round a bit coordinate by its first binary digit. Decoding recovers every originally encoded point.
+
+Apply H to the scalar. Its kernel is supported on the closed Cantor set by empirical convergence. Push it through the decoder. Continuous tests there extend by linear interpolation over the gaps. This proves H2. For H1 the pushforward is uniformly continuous on probability measures on the compact Cantor set, so each requested tolerance has a positive scalar tolerance. Both conclusions therefore use the same extraction.
+
+\pg{What all hereditary kernels characterize}
+Use a compact metric observation space $S$ as above. A sequence converges \emph{stably} to $K$ when, for every bounded history variable $D$ and continuous $f$,
+\[
+ \E[D f(Y_n)]\ \longrightarrow\ \E[D Kf].
+\]
+We take kernels on the space of the original observations and their underlying history. Equality of kernels always means almost sure equality as measures.
+
+\take{\head{Theorem 1.} The hereditary kernels are exactly the stable subsequential limits. Their means are exactly the weak subsequential laws. The full sequence converges stably if and only if there is just one hereditary kernel. Weak convergence requires only that their means coincide.}
+
+\pass{Step 1. Remove the empirical average}
+Fix a hereditary extraction $n_j$. Almost sure convergence and boundedness give
+\[
+ \frac1N\sum_{i=1}^N \E[D f(Y_{n_{j_i}})]\longrightarrow \E[D Kf]
+\]
+for every fixed further subsequence $j_i$. If the individual expectations failed to converge, some subsequence would stay above the target by a fixed amount, or below it by a fixed amount. Its averages would violate the display. This proves stability on $n_j$.
+
+\pass{Step 2. Take a further extraction}
+Start with any stable subsequence. Apply H inside it. By Step 1 the resulting kernel has the same integrals against every $D$ as the original stable limit. Their test integrals agree almost surely, by testing the sign of the difference. A countable uniformly dense family of continuous tests fixes the measures on a common event.
+
+Taking $D=1$ proves one inclusion for weak cluster laws. For the other, apply H inside any weakly convergent subsequence. The same weak limit must be the mean of the new kernel. Finally any scalar failure of full convergence admits a subsequence bounded away from the proposed limit. Extracting inside it proves both uniqueness criteria.
+
+\pass{A useful diagnostic for scalar states}
+For $Y_n=X_n$, a hereditary extraction converges in probability to $L$ exactly when $K=\delta_L$. For sufficiency expand $\E[(X_{n_j}-L)^2]$ and use stability with $f(x)=x,x^2$ and $D=1,L$. Conversely convergence in probability of bounded variables implies convergence in mean, so the stable limit is $\delta_L$.
+
+\pg{A window limit obeys the model}\label{sec:paths}
+Assume $k>1$. Fill the positions before the first observation with $(0,0,0)$. Let
+\[
+ S=(\{0,1\}\times[0,1]\times[0,1])^{\Z},
+ \qquad Y_n=((U_{n+t},W_{n+t},X_{n+t}))_{t\in\Z}.
+\]
+The left shift $T$ satisfies $(Ty)_t=y_{t+1}$, so $Y_{n+1}=TY_n$. Use the product topology. For instance a metric is the sum over $t$ of $2^{-|t|}/3$ times the largest coordinate difference at $t$. A continuous function on $S$ is uniformly approximable by functions of finite windows, by fixing the coordinates outside a large window.
+
+For $y=(u,w,x)\in S$ set
+\[
+ A_t(y)=\sum_{r\ge1}r^{-k}w_{t+1-r}u_{t+1-r},
+ \qquad B_t(y)=\sum_{r\ge1}r^{-k}w_{t+1-r}.
+\]
+A law on $S$ is \emph{compatible} when $w_t>0$, $x_t B_t=A_t$ almost surely at every time, and given the entire past before $t$, the pair $(u_t,w_t)$ has law
+\[
+ Q_{x_{t-1}}=\big[(1-h(x_{t-1}))\delta_0+h(x_{t-1})\delta_1\big]\otimes F.
+\]
+Write $\C$ for the set of compatible laws. A stationary law $P$ satisfies $T_*P=P$, where $T_*P$ is the law after shifting. An ergodic law is stationary and every shift-invariant event has probability zero or one.
+
+\take{\head{Theorem 2.} Every hereditary path kernel $K$ belongs to $\C$ almost surely. The scalar hereditary kernels are exactly its possible projections onto $x_0$, as $K$ ranges over the path kernels of the given start.}
+
+\pass{First check the state equation}
+The result concerns the law $K_\omega$ on each trajectory, even before averaging over $\omega$. Because $\sum_r r^{-k}<\infty$, truncating $A_t$ or $B_t$ at lag $m$ has error bounded by $\sum_{r>m}r^{-k}$ uniformly in $y$. Both sums are continuous.
+
+The identity $x_t B_t=A_t$ holds for every padded window, even at a padded position where both sums vanish. The zero set of the difference is closed, so every empirical limit assigns it mass one. We still need the transition law and positivity of the denominator.
+
+\cont{Testing the transition at an arbitrary offset}
+Fix an integer $t$, a continuous function $v$ of finitely many positions strictly before $t$, and a continuous test $g$ of the new pair. Define a continuous function on paths by
+\[
+ R(y)=v(y)\big[g(u_t,w_t)-Q_{x_{t-1}}g\big].
+\]
+Continuity uses continuity of $h$. At original time $n+t$ beyond the seed, the update rule gives $\E[R(Y_n)\mid\F_{n+t-1}]=0$.
+
+\pass{Step 1. Test the empirical limit}
+Along a fixed increasing extraction the variables $R(Y_{n_j})$ after the seed are bounded martingale differences. Indeed the previous variable uses only positions through $n_{j-1}+t\le n_j+t-1$. If $|R|\le M$ then the probability that the sum of $N$ such terms exceeds $N\eps$ in absolute value is at most
+\[
+ 2\exp[-N\eps^2/(2M^2)] .
+\]
+This is Azuma's inequality. The omitted initial terms have vanishing average. By summability, the empirical average tends to zero almost surely. Empirical convergence therefore gives $KR=0$.
+
+\pass{Step 2. Pass from countably many tests to the whole past}
+For each offset and each finite past window choose countable dense families for $v$ and $g$. Take one common event for these identities. Uniform approximation gives the identities for all continuous tests of the indicated finite coordinates.
+
+For fixed $g$, the signed measure obtained by weighting $K$ by $g-Qg$ has zero marginal on each finite past window, since continuous functions determine a measure on a compact space. It therefore vanishes on past cylinders and hence on their generated sigma field. This is exactly the conditional prediction identity. Varying $g$ determines the pair law.
+
+With $g$ depending only on $w_t$, the conditional law of $w_t$ is $F$. Iterating over finitely many times proves that the weights are i.i.d. In particular $B_t\ge w_t>0$ almost surely for every $t$.
+
+\pass{Step 3. Return to scalar observations}
+Projection is continuous, so it preserves the hereditary property. Conversely start from a scalar hereditary extraction and apply path H inside it. The projected limit must agree with the original scalar limit because the latter survives every further extraction. This proves Theorem 2.
+
+\pg{All diffuse samples approach the compatible set}\label{sec:rows}
+Theorem 2 gives information along an extraction. We next keep all original times available. Equip $\M(S)$, the probability measures on $S$, with a bounded metric $d$ for weak convergence, for instance $W_1$ for the path metric above.
+
+\take{\head{Theorem 3.} For any deterministic diffuse rows put $M_a=\sum_i a_i\delta_{Y_{t_i}}$. Then $\dist(M_a,\C)\to0$ in probability. For the power rows there is a stronger bound. For every $\eps>0$ there are $c,C,\alpha>0$ such that
+\[
+ \sup_\sigma\Prob\!\left\{\sup_{0\le q\le1}
+ \dist\left(\sum_{i\le N}a_{N,i}(q)\delta_{Y_{\sigma(i)}},\C\right)>\eps\right\}
+ \le C e^{-cN^\alpha}.
+\]
+No uniqueness or probability floor is needed.}
+
+\pass{Step 1. Reduce the test to finitely many equations}
+All rows are supported on the closed set of paths satisfying the state equations. The probability measures on that set form a compact space. By the preceding proof, inside this space $\C$ is exactly the common zero set of the countably many continuous maps $M\mapsto MR$. It is compact and nonempty by H.
+
+On the compact set at distance at least $\eps$ from $\C$, at least one residual is nonzero at each point. Take neighborhoods on which its absolute value stays above half its value there. A finite subcover gives tests $R_1,\ldots,R_l$ and a number $b>0$ such that some $|MR_j|>b$ on the entire bad set. Rescale so $|R_j|\le1$, reducing $b$ if needed. If the bad set is empty, there is nothing to prove.
+
+\pass{Step 2. Sort the selected times before conditioning}
+For a single test, at most a fixed number of indices fall before the update rule starts. Their total cost is $O(\max_i a_i)$. At the other indices, sort the times chronologically, carrying their deterministic coefficients with them. Different terms are orthogonal by conditional centering. Thus the second moment of their sum is at most
+\[
+ \sum_i a_i^2\le\max_i a_i .
+\]
+Chebyshev's inequality and a union bound over the finite tests give the first conclusion.
+
+\cont{One bound for all sampling exponents}
+\pass{Step 3. Represent the power weights by uniform prefixes}
+Number the selected observations backwards, writing $z_r=Y_{\sigma(N+1-r)}$. Set $p_r=r^{-q}/\sum_{j\le N}j^{-q}$ and $p_{N+1}=0$. Then
+\[
+ \sum_{r=1}^N p_r\delta_{z_r}
+   =\sum_{j=1}^N j(p_j-p_{j+1})
+      \left(\frac1j\sum_{r=1}^j\delta_{z_r}\right).
+\]
+Indeed the coefficient of $\delta_{z_r}$ on the right telescopes to $p_r$. All mixing weights are nonnegative and they sum to one.
+
+For $m=\lceil N^\alpha\rceil$, the total mixing weight on lengths $j<m$ is at most $\sum_{r<m}p_r$. This last quantity increases with $q$ because increasing $q$ multiplies the unnormalized masses by a decreasing function of $r$. It is therefore bounded by
+\[
+ \frac{\sum_{r\le m}1/r}{\sum_{r\le N}1/r}\longrightarrow \alpha .
+\]
+Choose $0<\alpha<b/4$. Eventually the short lengths cost less than $b/2$. If any test exceeds $b$ for any $q$, some ordinary prefix of length $j\ge m$ has absolute test average above $b/2$.
+
+\pass{Step 4. Sum a geometric series}
+For each fixed prefix, sorting chronologically as above and applying Azuma gives probability at most $2e^{-c_b j}$ for large $j$. The finitely many initial terms cost $O(1/j)$. Summing over $j\ge m$ and all $l$ tests gives the advertised bound. No union over the continuum of $q$ is required.
+
+\pass{Two consequences}
+If all compatible laws have the same state marginal $\nu$, continuity of projection and compactness imply the same concentration conclusion for $W_1(\widehat\nu_{N,q},\nu)$. Indeed every small enough neighborhood of $\C$ projects into the desired neighborhood of $\nu$.
+
+For chronological uniform averages, every cluster law is also stationary. For each continuous $f$ the difference of the empirical integrals of $f\circ T$ and $f$ is $(f(Y_{N+1})-f(Y_1))/N$. This vanishes. Take a countable dense test family. Compactness and the summable probability bound now give existence of a stationary compatible law.
+
+\pg{When compatibility forces stationarity}\label{sec:shift}
+For $v\ge0$ let $\omega(v)$ be the supremum of $|h(x)-h(y)|$ over $|x-y|\le v$ on $[0,1]$. The condition below holds for Lipschitz feedback and more generally for Hölder exponent $\beta>1/(2k)$.
+
+\take{\head{Theorem 4.} Suppose $k>1$, $\delta\le h\le1-\delta$ with $\delta>0$, and
+\[
+                 \sum_{r=1}^\infty \omega(r^{-k})^2<\infty .
+\]
+Every compatible law is stationary. Hence each hereditary path kernel is stationary almost surely, even when uniqueness is unknown.}
+
+The key is to compare two histories differing by a shift of one time step. This costs much less than comparing unrelated histories. The proof extends the Lipschitz shift argument of the earlier supplement.
+
+\pass{Step 1. Compare adjacent cuts of the same path}
+Let $P$ be compatible. Take a sample from $P$ and use its histories through $s$ and $s+1$ as initial histories for $P$ and $T_*P$ at the same cut $s$. Their respective future laws are generated by the rule for these pasts. Evaluate the two predictions on the \emph{same} candidate string of $j$ new pairs.
+
+For either $z_i=w_i u_i$ or $z_i=w_i$, the old sums differ by
+\[
+ \sum_{r\ge1}(j+r)^{-k}(z_{s+1-r}-z_{s+2-r}).
+\]
+After grouping equal indices, the coefficient at $s+1$ is $-(j+1)^{-k}$. All others are positive and sum to $(j+1)^{-k}$ by telescoping. Since $z_i\in[0,1]$, the absolute difference is at most $(j+1)^{-k}$.
+
+Let $B$ denote the first full denominator and $x,y$ the two states. Multiply $x-y$ by $B$. The resulting expression is the numerator difference minus $y$ times the denominator difference. Consequently
+\[
+ |x-y|\le 2(j+1)^{-k}/B.
+\]
+The common recent data have canceled exactly.
+
+\cont{Why a shift cannot produce a singular law}
+\pass{Step 2. Control small denominators}
+Choose $w>0$ with $\rho=F([w,1])>0$. If an appended weight is at least $w$, denote the lag of the most recent such weight by $J$. Then $B\ge wJ^{-k}$. Under either prediction rule the new weights are i.i.d. Thus
+\[
+ \Prob(J=l)\le(1-\rho)^{l-1},\qquad
+ \Prob(\text{no such weight})=(1-\rho)^j .
+\]
+Subdividing an interval into pieces of length at most $v$ gives $\omega(cv)\le(1+c)\omega(v)$. For the two predictions $p_j,q_j$ on the same string this yields
+\[
+ \E|p_j-q_j|^2\le C\omega((j+1)^{-k})^2+(1-\rho)^j .
+\]
+Use the bound one if no such weight exists. The constant is finite because $\sum_{l\ge1}(1+2l^k/w)^2(1-\rho)^{l-1}<\infty$.
+
+\pass{Step 3. Bound the cost of every finite future}
+For Bernoulli probabilities let $\operatorname{kl}(p,q)$ denote
+$p\log(p/q)+(1-p)\log((1-p)/(1-q))$. Applying $\log z\le z-1$ to both terms gives
+\[
+ \operatorname{kl}(p,q)\le\frac{(p-q)^2}{q(1-q)} .
+\]
+The density ratio of two finite future laws is the product of successive bit likelihood ratios. The weight factors cancel. Taking logarithms and conditioning at each step shows that the expected log ratio under the first law is the sum of the expected one-step costs. Step 2 bounds it by a constant independent of the cut, the two adjacent pasts and the duration.
+
+Include the sampled pair of histories with the same law on both sides. The expected log ratio is still bounded. Projecting to any event $A$ in the observed future can only decrease that cost. Indeed Jensen's inequality for $x\log x$ applied to the density ratio separately on $A$ and $A^c$ gives exactly this assertion.
+
+If $P$ and $T_*P$ were singular, a separating event could be approximated in their average measure by finite-window events. Their probabilities would tend to one and zero. The binary cost would diverge. We can place the cut before each such window, so this is impossible.
+
+\cont{Why overlap implies equality in this model}
+The extra ingredient is that the two laws use identical conditional future rules at every cut. Overlap alone would not suffice for general measures.
+
+\pass{Step 4. A change of compatible law lives in the remote past}
+Put $P'=T_*P$ and $R=(P+P')/2$. Both $P'$ and $R$ are compatible, by the defining integral identities. Let $L=dP/dR$. At any cut $s$, let $L_s$ be the density of the past marginal of $P$ relative to that of $R$.
+
+For a past event $A$ and a finite future event $B$, write $b$ for the conditional probability of $B$ computed from the past by repeated updates. It is the same function under both laws. Thus
+\[
+ P(A\cap B)=\int_A b\,dP=\int_A L_s b\,dR
+            =\int_{A\cap B} L_s\,dR .
+\]
+By extension from rectangles, $L_s=L$ almost surely. Hence $L$ is measurable modulo null sets in every past. A positive-probability event with this property can be conditioned on while preserving compatibility. At each update it is simply an additional past indicator.
+
+\pass{Step 5. Separate a law from its own shift}
+If $P\ne P'$, the event $A=\{L>1\}$ has different probabilities under them. Indeed $P(A)>R(A)$, and $R$ is their average. Under $P$, both $A$ and $T^{-1}A$ belong to every completed past. For the latter use $P'\ll R$ and represent $A$ at the cut one step earlier before shifting.
+
+Since $P(A)>P(T^{-1}A)$, the event $B=A\setminus T^{-1}A$ has positive $P$-probability. The conditional law $Q=P(\,\cdot\mid B)$ is compatible. Yet
+\[
+ Q(A)=1,\qquad (T_*Q)(A)=Q(T^{-1}A)=0 .
+\]
+This contradicts Step 3 applied to $Q$. Thus $P=P'$.
+
+\pass{A consequence for long-range dependence}
+A remote-past event $A$ of positive probability gives a stationary conditional law by Theorem 4. Its density $\ind_A/P(A)$ relative to stationary $P$ is shift invariant by uniqueness of densities. Conversely any invariant event is measurable in every completed past by approximating it by cylinders and shifting them backwards. Thus the remote past equals the invariant field, modulo null sets.
+
+\pg{Reading ergodicity through H}\label{sec:erg}
+First consider any stationary law $P$ on the path space. The observation is now $Y_n=T^n y$ with $y$ drawn from $P$. There is no seed or padding in this experiment. Let $\I$ be the invariant sigma field. Write
+\[
+ C_y=P(\,\cdot\mid\I)(y),\qquad
+ A_d f(z)=\frac1d\sum_{r=0}^{d-1}f(T^r z).
+\]
+We use the pointwise ergodic theorem in its standard form. For bounded $f$, $A_d f$ converges almost surely and in mean to $\E_P[f\mid\I]$. For continuous tests on a compact path space, taking a countable dense family gives the empirical law $C_y$. One may use this empirical construction to define $C$ without choosing separate conditional versions for every test.
+
+\take{\head{Theorem 5.} For every hereditary path kernel $K$ of this experiment, almost surely
+\[
+       \frac1d\sum_{r=0}^{d-1} T_*^r K_y\ \Longrightarrow\ C_y .
+\]
+In particular, if $K_y$ is stationary almost surely then $K_y=C_y$.}
+
+\pass{Step 1. The kernel retains invariant information}
+Stationarity and Theorem 1 give $\E_P K=P$. For an invariant event $A$, approximate $\ind_A$ in $L^1(P)$ by continuous functions. Both the expectation of the approximation error at $T^n y$ and its expectation under $K_y$ integrated over $y$ equal the same $L^1(P)$ error.
+
+Thus the stable test extends to $\ind_A$. Given any bounded $D$,
+\[
+ \E_P[D K_y(A)]
+ =\lim_j \E_P[D\ind_A(T^{n_j}y)]=\E_P[D\ind_A(y)] .
+\]
+Therefore $K_y(A)=\ind_A(y)$ almost surely. By approximating a bounded invariant function by simple functions the same identity holds for it.
+
+\pass{Step 2. Average the shifts}
+For continuous $f$, the ergodic theorem gives $A_d f(z)\to C_z f$ for $P$-almost every $z$. Since $\E_P K=P$, this also holds for $K_y$-almost every $z$ for almost every $y$. Bounded convergence gives $K_y(A_d f)\to K_y(C_\cdot f)=C_y f$ by Step 1. Intersect the events for a countable dense family to conclude.
+
+\cont{Three different tests for a stationary process}
+For this page, \emph{mixing} means $\E_P[g(f\circ T^n)]\to Pg\,Pf$ for bounded measurable $f,g$. Write $Pf=\int f\,dP$. Weak mixing means $P\otimes P$ is ergodic for the simultaneous shift.
+
+\take{\head{Theorem 6.} On the entire observed path the following tests are exact.
+\begin{enumerate}
+\item Ergodicity holds iff the shift average in Theorem 5 equals $P$ in the limit for one, equivalently every, hereditary kernel.
+\item Weak mixing holds iff \textbf{some} hereditary kernel is deterministic.
+\item Mixing holds iff \textbf{every} hereditary kernel is deterministic.
+\end{enumerate}}
+
+\pass{Ergodicity}
+Theorem 5 identifies the limit with $C_y$. If $P$ is ergodic every invariant conditional expectation is constant. Conversely if $C_y=P$ then for an invariant $A$, $\ind_A=C_y(A)=P(A)$ almost surely. This forces probability zero or one.
+
+\pass{Weak mixing}
+For real continuous $f,g$, center $f$ by subtracting $Pf$. The average of the squared correlations $\big(P[g(f\circ T^n)]\big)^2$ equals the correlation of $g\otimes g$ with the time average of $f\otimes f$ on the product. Under product ergodicity this tends to zero by the ergodic theorem.
+
+Enumerate a countable dense family of test pairs. Choose $n_j$ increasing such that the first $j$ centered correlations have magnitude below $1/j$. This is possible because the average of the sum of their squares tends to zero for each fixed $j$. Approximation by continuous functions in $L^2(P)$ extends the limit to bounded measurable pairs, since shifts preserve norms. H inside this subsequence therefore gives the deterministic kernel $P$ by stability.
+
+Conversely any deterministic kernel must equal its mean $P$. Stability gives a mixing subsequence. Products of test functions show that the same subsequence mixes the product system. Finite sums of products are dense in product $L^2$, so this holds for indicators as well. A product-invariant event has probability equal to its square.
+
+\pass{Mixing}
+Mixing gives stable convergence to $P$ on the full sequence. Conversely if every kernel is deterministic, all equal $P$ by stationarity. Theorem 1 gives full stability for continuous tests. Approximation in $L^1(P)$ gives arbitrary bounded measurable tests.
+
+\cont{Consequences for the Bernoulli model}
+Under the hypotheses of Theorem 4, every path kernel of any stationary compatible $P$ is stationary by Theorems 2 and 4. Theorem 5 identifies it with $C_y$. There is no freedom to choose another kernel by taking a more favorable deterministic extraction.
+
+\pass{Each trajectory sees its component}
+For the scalar state, every hereditary kernel is the projection of $C_y$ onto $x_0$. Thus the histogram on the extracted trajectory measures the state law within its component. Averaging that random histogram over trajectories gives the stationary state marginal of $P$.
+
+The component $C_y$ is itself stationary and ergodic almost surely. Here is a verification. Stationarity follows by telescoping the empirical shift averages. For a fixed continuous $f$, the invariant function $C_\cdot f$ is equal to $C_y f$ for $C_y$-almost every path, for almost every $y$. This follows by conditioning its first and second powers on $\I$ and computing the conditional variance, which is zero.
+
+Transfer the event $A_d f\to C_\cdot f$ from $P$ to $C_y$ using $\E_P C=P$. On a common event for a countable dense family, the averages under $C_y$ converge to the constants $C_y f$. For an invariant event $A$ under this law, integration over $A$ then gives
+\[
+ \int_A f\,dC_y=\int_A A_d f\,dC_y\longrightarrow C_y(A) C_y f.
+\]
+This determines the restricted measure on every Borel set. Taking the set $A$ itself shows $C_y(A)=C_y(A)^2$.
+
+\pass{Ergodic laws in this model mix at all orders}
+Under an ergodic compatible law, the remote past is trivial by Theorem 4. For a bounded local function $f$, the reverse martingale theorem therefore gives
+\[
+ \E_P[f\mid\F_{-r}]\longrightarrow Pf\quad\text{in }L^1(P).
+\]
+In a product of finitely many bounded local tests at times with increasing successive gaps, move the last test to time zero by stationarity. All other tests are then measurable in a past ending at $-r$ with $r\to\infty$. Replace the last conditional expectation by its mean at vanishing cost. Repeat with the remaining factors. Approximation by bounded cylinder functions extends this to measurable tests.
+
+A stationary ergodic process outside these hypotheses can fail this conclusion. The alternating example on page~\pageref{sec:cycle} shows exactly how.
+
+\pg{An exact formula for sampling error}\label{sec:loss}
+Return to a finite start or a stationary start. Suppose the centered paths $Y_n$ converge stably to $K$, and \emph{every compatible law is stationary}. Theorem 4 gives a sufficient condition for the latter. We continue to assume $k>1$.
+
+By Theorems 1 and 2, $K$ is almost surely a stationary compatible law. Write
+\[
+ L_d(z)=\frac1d\sum_{r=0}^{d-1}\delta_{T^r z},
+ \qquad M_a=\sum_i a_i\delta_{Y_{t_i}} .
+\]
+Let $\Phi(P,Q)$ be bounded, continuous in both probability measures, nonnegative, convex in $Q$, and zero when $P=Q$. Useful examples are
+\[
+ \Phi_f(P,Q)=(Pf-Qf)^2,\qquad
+ \Phi_X(P,Q)=W_1^2(P_{x_0},Q_{x_0}).
+\]
+For $\Phi_X$, mixing two couplings gives convexity of the distance and squaring preserves convexity on nonnegative values.
+
+\take{\head{Theorem 7.} Take the supremum over \emph{deterministic} finite rows of distinct times, with nonnegative coefficients summing to one. Then
+\[
+ \boxed{\displaystyle
+ \lim_{\eta\downarrow0}\ \sup_{\max a_i\le\eta}
+    \E\Phi(K,M_a)
+   =\lim_{d\to\infty} D_d=\inf_{d\ge1} D_d }
+\]
+where
+\[
+ D_d=\E\!\left[\int\Phi(K,L_d(z))\,K(dz)\right].
+\]
+Thus a long consecutive block translated far enough into the future attains the worst limiting error.}
+
+\pass{How to read the formula}
+First draw the original trajectory and its kernel $K$. Next draw a new two-sided path $z$ according to this particular $K$. Compare the empirical law of the next $d$ shifts of $z$ with $K$. The average loss is $D_d$.
+
+The statement concerns the supremum of \emph{expected} errors. It provides no permission to inspect the realized trajectory before choosing the times. This distinction will matter even for independent bits.
+
+\cont{Proof of the exact error formula}
+\pass{Step 1. Pass to a joint limit of two random measures}
+The supremum decreases as $\eta$ decreases, so it has a limit $L$. For $\eta_j\downarrow0$ take deterministic rows with expected loss within $1/j$ of their suprema. By compactness, pass to a subsequence on which $(K,M_{a_j})$ converges in law to $(K',M)$. The first coordinate has the law of $K$. Theorem 3 puts $M$ in $\C$ almost surely. By hypothesis $M$ is stationary.
+
+\pass{Step 2. The conditional mean of the second measure is the first}
+For continuous $f$ on paths and continuous $b$ on probability measures, stability gives
+\[
+ \E[b(K) f(Y_n)]\longrightarrow \E[b(K)Kf].
+\]
+A diffuse average of a converging numerical sequence has the same limit. To see this, fix a cutoff after which the error is small. The earlier indices have total weight at most the cutoff times $\max a_i$. Taking the joint limit yields
+\[
+ \E[b(K') Mf]=\E[b(K') K'f].
+\]
+Continuous $b$ determine finite measures, hence $\E[Mf\mid K']=K'f$. In particular for every continuous $G(P,z)$,
+\[
+ \E\int G(K',z)\,M(dz)=\E\int G(K',z)\,K'(dz).
+\]
+First check this for products $b(P)f(z)$, then approximate uniformly by finite sums of such products using Stone--Weierstrass.
+
+\pass{Step 3. Bound from above using stationarity}
+For fixed $d$, stationarity gives $M=\int L_d(z)\,M(dz)$. Convexity and Step 2 imply
+\[
+ L=\E\Phi(K',M)
+ \le \E\int\Phi(K',L_d(z))\,M(dz)=D_d .
+\]
+The equality on the left uses continuity of the loss under joint convergence.
+
+\pass{Step 4. Attain the bound}
+At fixed $d$, stability gives $\E\Phi(K,L_d(Y_n))\to D_d$ by the same product approximation. But $L_d(Y_n)$ uses $d$ consecutive times with weights $1/d$. Thus $D_d$ is at most the supremum for $\eta=1/d$. Taking upper limits yields $\limsup_d D_d\le L\le\inf_d D_d$. This proves all equalities.
+
+\cont{Which part of the error survives?}
+Let $C(z)$ denote the empirical shift limit of $z$ wherever it exists, with any fixed probability elsewhere. This is a measurable map, since the empirical measures take values in a compact metric space. For each stationary law $P$, it is a version of its ergodic component at $P$-almost every path, as proved above.
+
+\pass{A variance decomposition}
+For real continuous $f$, Birkhoff's theorem under each $K$ and bounded convergence in Theorem 7 give
+\[
+ \lim_{\eta\downarrow0}\sup_{\max a_i\le\eta}
+ \E|M_a f-Kf|^2
+    =\E\int (C(z)f-Kf)^2\,K(dz).                  \tag{1}
+\]
+For example if $K=wP_1+(1-w)P_2$ with two distinct ergodic laws, the integrand averaged over $K$ is
+\[
+ w(1-w)\,(P_1 f-P_2 f)^2 .
+\]
+The equality follows by evaluating $C(z)$ separately under each component. The weights may depend on the original trajectory. Averaging over that trajectory comes last.
+
+For the empirical distribution of states the corresponding exact limit is
+\[
+  \E\int W_1^2\big(C(z)_{x_0},K_{x_0}\big)\,K(dz).           \tag{2}
+\]
+Thus state histograms distinguish components exactly to the extent that their one-time state laws differ.
+
+\pass{The entire range of errors is attainable}
+Let $L$ be the value of (1) or (2). H1 gives a deterministic increasing sequence whose uniform prefixes of length $m$ have loss tending to zero, by bounded convergence and Theorem 1. Denote the corresponding measure by $S_m$.
+
+After the last of these times, choose a deterministic block of length $m$ so late that its expected error differs from $D_m$ by at most $1/m$. This is possible by Step 4. Write $B_m$ for its empirical measure. For fixed $\lambda\in[0,1]$ use $(1-\lambda)S_m+\lambda B_m$. The maximum coefficient is at most $1/m$.
+
+Replacing $S_m$ by $K$ changes the expected squared error by $o(1)$, by the triangle inequality and boundedness. The remaining squared error is exactly $\lambda^2$ times that of $B_m$. For $W_1$ on the interval this follows by integrating the absolute difference of distribution functions. Thus every value in $[0,L]$ occurs.
+
+\cont{A criterion for sampling without extraction}
+\label{sec:equiv}
+Use the hypotheses on the model and stationarity of all compatible laws from Theorem 7. We now allow full stable convergence to be in question. Fix a candidate history-measurable random path law $K$.
+
+\take{\head{Theorem 8.} The following statements are equivalent.
+\begin{enumerate}
+\item $Y_n$ converges stably to $K$ and $K$ is ergodic almost surely.
+\item For every continuous $f$, $\E|M_a f-Kf|^2\to0$ uniformly over deterministic rows as their largest weight tends to zero.
+\item For every fixed $m$, bounded history variable $D$ and continuous $f_i$,
+\[
+ \E\left[D\prod_{i=1}^m f_i(Y_{n_i})\right]
+ \ \longrightarrow\ \E\left[D\prod_{i=1}^m Kf_i\right]
+\]
+as $n_1$ and all successive gaps $n_{i+1}-n_i$ tend to infinity.
+\end{enumerate}}
+
+\pass{First and second statements}
+The first implies the second by (1). Conversely, if stable convergence failed for some $D,f$, select an increasing sequence along which the scalar error has one sign and stays away from zero. Equal-weight averages there contradict the second statement by Cauchy--Schwarz. Stability follows.
+
+Equation (1) now shows $C(z)f=Kf$ for $K$-almost every $z$ almost surely. Intersect over a countable dense family to obtain $C(z)=K$. This is precisely ergodicity, by the argument after Theorem 6.
+
+\pass{Third implies second}
+Write $e_t=f(Y_t)-Kf$. The one-time assertion with $D=Kf$ and the two-time assertion with $D=1$ give $\E[e_s e_t]\to0$ when both $\min(s,t)$ and $|s-t|$ tend to infinity. Thus for any $\eps>0$ there is $r$ such that the absolute covariance expression is below $\eps$ for that range beyond $r$.
+
+In the double sum for the mean square, pairs with an early time have mass at most $2r\max a_i$. For each index, its neighbors within distance $r$ have weight at most $(2r+1)\max a_i$. Bound those errors by $4\|f\|_\infty^2$ and all others by $\eps$. First let $\max a_i\to0$, then $\eps\to0$.
+
+\cont{From one ergodic limit to many separated windows}
+\pass{First implies third in Theorem 8}
+For any sequence of increasingly separated times take a joint weak subsequential limit of
+\[
+  (K,D,Y_{n_1},\ldots,Y_{n_m}) .
+\]
+Call the limit $(K',D',Z_1,\ldots,Z_m)$. We may assume $D$ real and bounded. All coordinates live in compact metric spaces. Stable convergence implies that the conditional law of each $Z_i$ given $(K',D')$ is $K'$, by testing products as in Theorem 7.
+
+\pass{Step 1. Condition also on earlier windows}
+We claim that the law of $Z_m$ conditional on $(K',D',Z_1,\ldots,Z_{m-1})$ is compatible almost surely. The closed state equations hold already. Test a residual $R$ from Theorem 2 on the last window against a continuous multiplier of $(K,D)$ and bounded continuous cylinder functions of the earlier windows.
+
+Approximate the multiplier in $L^1$ by a bounded variable measurable through a fixed original time $s$. This is possible by conditional expectation on the increasing history fields. The error in the product is uniformly small because all other functions are bounded. For large enough gaps the earlier cylinder functions and the approximating multiplier are measurable before the time of the last residual. Their product with the residual has mean zero.
+
+Pass to the joint weak limit for the original continuous tests, then let the approximation error vanish. The countable test argument of Theorem 2 proves the claim, including the weight law. This reasoning applies to every initial segment of the list of windows.
+
+\pass{Step 2. An ergodic law admits no nontrivial stationary splitting}
+Call the conditional law in Step 1 $M$. It is stationary by hypothesis and has conditional mean $K'$ given $(K',D')$. For any continuous $f$, stationarity and Jensen give
+\[
+ \E|Mf-K'f|^2
+ \le \E\int |A_d f(z)-K'f|^2\,K'(dz).
+\]
+The right side tends to zero by ergodicity. Hence $M=K'$ almost surely. Integrate out the last window, and repeat for each remaining window. Every joint subsequential limit gives the desired product, proving convergence.
+
+\act{Why H2 alone is weaker.} H2 selects a particular sparse sequence. Theorem 8 describes every sequence of windows with diverging gaps.
+\pg{What the states identify}\label{sec:inverse}
+
+Suppose H has supplied a stationary compatible law of windows. Keep only its state coordinates $(X_t)_{t\in\Z}$. What can we recover if the bits and weights have been hidden? Throughout this section $k>1$. Write $Z=\zeta(k)$ and $T_m=\sum_{r>m}r^{-k}$.
+
+Identification here means that two models with the same indicated probability law have the same parameter. We work with the exact limiting law. Weak convergence of empirical windows alone gives no error bound for rare conditioning events.
+
+\pass{Equal weights. Two consecutive states reveal the bit}
+For constant weights, the two-sided denominator after canceling the common weight is $Z$. Subtract the state equations at two consecutive times. The new bit enters at lag one and each older bit loses weight, giving
+\[
+ Z(X_t-X_{t-1})=U_t-\sum_{r\ge1}\big[r^{-k}-(r+1)^{-k}\big]U_{t-r}.
+\]
+All coefficients in the sum are positive and telescope to one. A positive increment therefore forces a one, and a negative increment forces a zero. Equality requires every earlier bit to equal the new bit. Thus
+\[
+ U_t=\ind_{\{X_t>X_{t-1}\}}+\ind_{\{X_t=X_{t-1}=1\}}.
+\]
+This rule needs no knowledge of $k$. The bit and state pasts determine one another, so ergodicity is equivalent for these two processes. Also $h(x)=\E[U_{t+1}\mid X_t=x]$ almost everywhere under the state marginal. Continuity determines $h$ on its support.
+
+\pass{Failure with random weights}
+Take $k=2$, $h\equiv1/2$ and independent weights equally likely to be $1$ or $0.01$. In stationarity the following event has positive probability. The latest two bits are ones, preceded by eighteen zeros. The newest weight is $0.01$ and the other nineteen are one. Then $X_{t-1}\ge 1/\zeta(2)>3/5$, whereas
+\[
+ X_t\le
+ \frac{0.01+1/4+1/20}{0.01+1/4+\int_3^{21}x^{-2}\,dx}<3/5.
+\]
+The numerator allows every older bit to be one, since $\sum_{r>20}r^{-2}\le1/20$. The integral is a lower bound for $\sum_{r=3}^{20}r^{-2}$ in the denominator. Thus a success has lowered the state.
+
+\cont{Finding the exponent from a decoded bit process}
+\take{\head{Equal-weight identification.} If the stationary law gives positive probability to nonconstant paths, it determines $k$ even without a probability floor.}
+
+Use the decoded bits to form, for each candidate $s>1$,
+\[
+ Y_t(s)=\frac1{\zeta(s)}\sum_{j\ge0}(j+1)^{-s}U_{t-j}.
+\]
+The true exponent satisfies $\E Y_0(s)^2=\E X_0^2$. We show that the left side is strictly increasing. Its values are determined by finite window laws by truncation, since the omitted mass tends to zero.
+
+\pass{Step 1. The smaller exponent averages the larger one}
+Fix $1<a<b$ and write $f_j(s)=(j+1)^{-s}$. Starting at $c_0=1$, solve recursively
+\[
+ f_n(a)=\sum_{j=0}^n c_j f_{n-j}(b).
+\]
+The multiplier of $c_n$ is $f_0(b)=1$, so each equation determines one new coefficient. If the earlier $c_j$ are positive, then
+\begin{align*}
+ \sum_{j<n}c_j f_{n-j}(b)
+ &\le \left(\frac{n}{n+1}\right)^b\sum_{j<n}c_j f_{n-1-j}(b)\\
+ &=\left(\frac{n}{n+1}\right)^b f_{n-1}(a)<f_n(a).
+\end{align*}
+The first inequality uses $f_i(b)/f_{i-1}(b)=(i/(i+1))^b$ for $1\le i\le n$. Hence $c_n>0$. Summing the recursion gives $\sum c_j=\zeta(a)/\zeta(b)$. With $\alpha_j=c_j\zeta(b)/\zeta(a)$ we obtain
+\[
+ Y_t(a)=\sum_{j\ge0}\alpha_jY_{t-j}(b),\qquad \sum_{j\ge0}\alpha_j=1.
+\]
+
+\pass{Step 2. Averaging strictly lowers the second moment}
+Expand the square, using stationarity of the decoded bits. The difference $\E Y_0(b)^2-\E Y_0(a)^2$ equals
+\[
+ \tfrac12\sum_{i,j\ge0}\alpha_i\alpha_j\E[(Y_{-i}(b)-Y_{-j}(b))^2].
+\]
+If zero, consecutive filtered states agree almost surely. The preceding decoding argument at $b$ forces constant bits, hence constant original states, a contradiction. For the converse, any mixture of the all-zero and all-one paths satisfies identity feedback for every $k>1$.
+
+\cont{Hidden weights. The lower tail gives the exponent}
+\take{\head{Identification with hidden weights.} Assume continuous $h$ with $\delta\le h\le1-\delta$, $\delta>0$. The stationary state marginal determines $k$. The stationary state path law determines both the weight law up to scale and $h$ on the state support. The weights can be arbitrarily close to zero.}
+
+\pass{How the proof works}
+After a long run of zeros the weighted success mass is old. Over a few more steps it changes very little. The denominator still reacts immediately to fresh weights. Ratios of successive small states reveal that denominator. Once we know the weights in distribution, we can reconstruct a controlled initial history and read off the response from conditional means.
+
+\pass{Step 1. Read the tail from one state}
+Choose $w>0$ with $\rho=\Prob(W\ge w)>0$. Write $G(x)=\Prob(X_0\le x)$. We give the tail argument explicitly to show why the weight law need not be known for this step.
+
+Force zeros at the last $m$ sites and require $W_0\ge w$. Successive conditioning and freshness give probability at least $\rho\delta^m$. Then
+\[
+ X_0\le T_m/w\le m^{1-k}/[w(k-1)].
+\]
+With $m=\lceil C x^{-1/(k-1)}\rceil$ for large enough $C$, this is at most $x$.
+
+For the other direction count the sites among the last $m$ with a one and weight at least $w$. Each indicator has conditional expectation at least $d=\delta\rho$. Subtract these expectations to obtain martingale differences bounded by one. Azuma bounds the probability of fewer than $dm/2$ such sites by $\exp(-d^2m/8)$. Otherwise
+\[
+ X_0\ge \frac{dm}{2}\frac{w m^{-k}}{Z}.
+\]
+Now choose $m=\lfloor c x^{-1/(k-1)}\rfloor$ for small enough $c>0$ so that the lower bound exceeds $x$.
+
+Together these estimates bound $-\log G(x)$ above and below by positive constants times $x^{-1/(k-1)}$ for small $x$. Consequently
+\[
+ \lim_{x\downarrow0}\frac{\log(-\log G(x))}{\log(1/x)}=\frac1{k-1}.
+\]
+Crucially, $G(x)>0$ for every $x>0$. This lets us study histories close to the all-zero history using only state observations.
+
+The restriction to the support is necessary. For equal weights with $Z<2$, the latest bit contributes mass $1/Z>1/2$. No state lies in $(1-1/Z,1/Z)$. Changing $h$ inside this gap while preserving its continuity and probability floor leaves every stationary transition unchanged.
+
+\cont{Reconstructing an experiment from state windows}
+\pass{Step 2. Recognize a long run of zeros}
+Fix an integer $m\ge1$. Condition first on $X_0\le\eps$, an event of positive probability. In this conditional law compare the observable event $A_m$ and the hidden event $D_m$ given by
+\[
+ A_m=\{\max_{1\le j\le m} X_j\le\sqrt\eps\},
+ \qquad D_m=\{U_1=\cdots=U_m=0\}.
+\]
+On $D_m$ the numerator cannot increase. Each denominator term from the original past retains at least $(j+1)^{-k}$ of its weight at time $j$. Thus $X_j\le(j+1)^k\eps$ and $D_m\subseteq A_m$ for small $\eps$.
+
+A success on $A_m$ requires $W_j\le Z\sqrt\eps$ at its site. The conditional probability of $A_m\setminus D_m$ is at most $m\Prob(W\le Z\sqrt\eps)\to0$. Also $D_m$ has conditional probability at least $\delta^m$. Therefore conditioning further on $A_m$ instead of $D_m$ costs vanishing total variation.
+
+\pass{Step 3. Check what conditioning does to the weights}
+Given the old history and the next $m$ weights, the probability of $D_m$ is
+\[
+ L=\prod_{j=0}^{m-1}(1-h(X_j^{(0)})),
+\]
+where $X_j^{(0)}$ follows the zero string. The preceding bound and continuity give uniform convergence to $(1-h(0))^m>0$. By Bayes' rule the density of the old history and the $m$ weights after imposing $D_m$, relative to their law before imposing it, is
+\[
+ \frac{L}{\E[L\mid X_0\le\eps]}\longrightarrow1
+ \qquad\text{uniformly}.
+\]
+
+\take{For fixed $m$, the law given $X_0\le\eps$ and $A_m$ can therefore be replaced at vanishing total variation cost by the following experiment. Draw the old history conditional only on $X_0\le\eps$. Append $m$ zeros with independent fresh weights, then resume the original rule.}
+
+Appending the ordinary future preserves the total variation estimate. Indeed each conditional probability of a future event is a function of the current history taking values in $[0,1]$, so integrating it cannot increase total variation.
+
+The order of limits matters. We first send $\eps$ to zero at fixed $m$. Only afterwards do we increase $m$ to wash out the old past.
+
+
+\cont{Reading the hidden weight law from ratios}
+\pass{Step 4. Divide two small states before taking the limit}
+Fix $l\ge1$. Condition on $X_0\le\eps$ and $A_{m+l}$. Apply Step 3 with $m+l$ zeros. Write $N_t$ for the state numerator. It remains positive almost surely because the probability of $n$ consecutive zeros in the original past is at most $(1-\delta)^n$.
+
+After replacement every contributing bit at time $m$ has lag $r\ge m+1$. Its weight decays by a factor $(r/(r+j))^k$ over the next $j$ steps. Therefore for $1\le j\le l$,
+\[
+ \frac{X_m}{X_{m+j}}
+ =\frac{N_m}{N_{m+j}}\frac{B_{m+j}}{B_m},
+ \qquad 1\le\frac{N_m}{N_{m+j}}\le
+ \left(1+\frac{j}{m+1}\right)^k.
+\]
+Complete the fresh weights backwards with independent copies to form stationary denominators $B'_t$. Then $|B_{m+j}-B'_{m+j}|\le T_m$ even for $j=0$. On $B'_m\ge b>0$, for $T_m<b/2$, the denominators of both ratios are at least $b/2$. Thus
+\[
+ \max_{1\le j\le l}\left|\frac{X_m}{X_{m+j}}-\frac{B'_{m+j}}{B'_m}\right|
+ \le C_{b,k,l}(T_m+1/m).
+\]
+Since $\Prob(B'_m<b)=\Prob(B'_0<b)\to0$ as $b\downarrow0$, the error vanishes in probability uniformly in the old history. For every bounded Lipschitz test we can first remove the replacement error as $\eps\downarrow0$, then this error as $m\to\infty$. By stationarity we recover the law of $(B'_j/B'_0)_{1\le j\le l}$.
+
+\pass{Step 5. Recover one weight up to scale}
+The average $l^{-1}\sum_{j=1}^l B'_j$ converges to $\E B'_0$ almost surely. Apply the strong law separately at each fixed lag and bound the remaining tail by $T_m$ after $m$ lags. Hence the reciprocal of the average of the recovered ratios gives, in the limit, the law of
+\[
+ B'_0/\E B'_0=\sum_{r\ge1}q_r V_r,
+ \qquad q_r=r^{-k}/Z,\quad V_r=W'_{1-r}/\E W.
+\]
+In the $n$th moment the terms with all indices equal contribute $(\sum_r q_r^n)\E V_1^n$. All others factor into lower moments by independence. Nonnegativity justifies expansion. Recursion recovers every moment. Any two candidates for $V_1$ are bounded on a common compact interval, where polynomials approximate every continuous function. Hence their laws agree.
+
+
+\cont{Recovering the feedback from state windows}
+\pass{Step 6. Remove the older past}
+In the \emph{zero-start experiment} all bits through time zero are zero, with independent weights at all sites. From time one run the original rule. The stationary windows determine every experiment window. For fixed $l$ and continuous $g$ on $[0,1]^l$,
+\[
+ \lim_{m\to\infty}\limsup_{\eps\downarrow0}
+ \left|\E[g(X_{m+1},\ldots,X_{m+l})\mid X_0\le\eps,A_m]
+ -\E_{\rm zero}g(X_1,\ldots,X_l)\right|=0.
+\]
+Apply Step 3. Couple the replacement and zero-start experiments using identical last $m$ weights at their respective starting cuts, then common future uniforms and weights. While the bits match, the two numerators $N,N'$ and denominators $B,B'$ differ by at most $T_m$ each. Therefore
+\[
+ |N/B-N'/B'|\le (|N-N'|+|B-B'|)/B\le 2T_m/W_{\rm latest}.
+\]
+The right side vanishes in probability. Uniform continuity of $h$ makes the expected absolute prediction difference on agreement tend to zero. This bounds the probability of a first mismatch at each step by the common uniform construction. Sum over the fixed window and use uniform continuity of $g$ to obtain the display.
+
+\pass{Step 7. Invert a conditional mean}
+Normalize weights to have essential supremum one. The experiment's initial history law is known. Suppose inductively we know its joint history law through $n\ge0$. Age the terms one step to obtain
+\[
+ R=\sum_{r\ge1}(r+1)^{-k}W_{n+1-r}U_{n+1-r},
+ \qquad S=\sum_{r\ge1}(r+1)^{-k}W_{n+1-r}.
+\]
+Adjoin an independent weight $W$. Given $X_n=x$, let $a(x),b(x)$ be the conditional means of $R/(S+W)$ and $W/(S+W)$ respectively. Both are known and $b>0$ almost everywhere. Since the next numerator is $R+WU_{n+1}$, freshness gives
+\[
+ \E_{\rm zero}[X_{n+1}\mid X_n=x]=a(x)+b(x)h(x).
+\]
+Step 6 supplies the left side. Solving determines $h$ almost everywhere under $\law_{\rm zero}(X_n)$ and thus determines the next joint transition.
+
+\pass{Step 8. Reach the stationary support}
+In a stationary sample replace all bits older than the last $n$ by zeros. The new state law is absolutely continuous relative to $\law_{\rm zero}(X_n)$. Indeed both use the same independent weight law, and given the weights every last-$n$ word in the experiment has probability at least $\delta^n$. The replacement changes $X_0$ by at most $T_n/W_0\to0$. Two candidate responses therefore agree almost surely at all replaced states, then at $X_0$ by continuity, and hence throughout its support.
+
+\cont{A consistency consequence for one state trajectory}\label{sec:fit}
+The preceding identification theorem is about exact laws. We next give a consistency result that avoids estimating conditional probabilities on very rare events directly. This is an existence result for an estimator. Solving the optimization efficiently is a separate question.
+
+\pass{Specify the candidate class}
+Assume $k$ lies in a fixed compact interval in $(1,\infty)$. Take continuous responses with a common Lipschitz bound and common probability floor. Take a weakly compact family of weight laws on $[0,1]$, each assigning zero mass to zero, all with the same known positive mean to fix the scale. For example one can use all laws on $[w,1]$ with a specified mean. Assume the true parameters belong to this class.
+
+Form a set $\mathcal G$ of quadruples $(k,h,F,\nu)$, where $\nu$ is the full state path law of \emph{any} stationary compatible process with those parameters. This set is compact. To prove it, take any sequence and keep the underlying marked path laws as well. Extract converging subsequences of the exponents and weight laws, of the responses in the uniform norm by equicontinuity, and of the marked laws by compactness of the path space.
+
+Stationarity passes to weak limits by continuity of the shift. The state equations are jointly continuous since all tails are dominated by the series for the smallest admissible exponent. Each residual in Theorem 2 passes to the limit because $h$ converges uniformly and integration of continuous pair tests against $F$ converges. The limiting weight law excludes zero. We have produced a compatible lift of the limiting state law, proving compactness.
+
+\pass{Fit the observed windows}
+Pad the observed $X_1,\ldots,X_N$ on both sides by zeros. Average the point masses on its $N$ centered paths to get $\widehat\nu_N$. Use a bounded metric $d_X$ for weak convergence on state path laws. Among quadruples in $\mathcal G$ take one whose last coordinate is within $1/N$ of minimizing $d_X(\widehat\nu_N,\nu)$. One measurable rule uses the first such strict approximation in a fixed countable dense list.
+
+\pass{Why the fitted parameters converge}
+For each fixed window radius, padding the future affects only a vanishing fraction of centers. Thus every limit of the observed histograms has a stationary compatible lift at the true parameters by Theorem 3 and chronological telescoping. The minimum distance tends to zero. Every subsequential limit of fitted quadruples therefore has the same state path law as a true quadruple. Identification gives the true $k$ and $F$, and the true $h$ on that law's state support.
+
+\cont{What the support qualification means}
+\pass{A common support for every compatible law}
+Complete the preceding consistency proof by checking that the support used there does not depend on the limiting law. Let $S_F$ be the support of the weight distribution in $[0,1]$. Consider all one-sided lists of bits and of positive weights from $S_F$.
+
+For each such list compute the normalized sum using lags $r\ge1$. Let $D$ be the closure of the resulting values. Every compatible state is in $D$ almost surely because every realized weight is positive and belongs to its support almost surely.
+
+Conversely fix one list and an open interval around its value. Choose a large truncation length $m$. Its first weight is a positive number $a$. On histories whose first weight is at least $a/2$, deleting the tail beyond $m$ and renormalizing changes the ratio by at most $2T_m/a$. This follows by writing the full ratio as a convex combination of the recent and old ratios. The bound goes to zero.
+
+Take $m$ large enough to leave a strict margin inside the open interval. By continuity of the finite ratio, sufficiently small neighborhoods of the listed weights and the specified bit word force the state into that interval regardless of earlier history. Successive conditioning gives a probability at least
+\[
+ \delta^m\prod_{j=1}^m F(\text{chosen neighborhood at lag }j)>0 .
+\]
+Thus every compatible state marginal has support $D$.
+
+\pass{Conclusion for the fitted sequence}
+The previous page identifies the limit of every converging subsequence on this same set $D$. Compactness then yields, almost surely,
+\[
+ \widehat k_N\to k,\qquad \widehat F_N\Longrightarrow F,\qquad
+ \sup_{x\in D}|\widehat h_N(x)-h(x)|\to0 .
+\]
+Indeed a violation by a positive amount would persist on a subsequence with a converging further subsequence, contradicting identification.
+
+The argument does not require one stationary law or a single limiting empirical distribution. It only requires that every possible limiting distribution identify the same parameters. It also works for a fixed H extraction when its centered windows are observed with increasing radii and the boundary error tends to zero. Theorems 2 and 4 then supply the required stationary lift.
+\pg{Identity feedback and all its stationary laws}\label{sec:forest}
+
+Take $k>1$ and $h(x)=x$. There is no probability floor. For each hereditary
+kernel on centered marked paths, compatibility still holds by the path argument.
+We can now classify every law that can pass this test.
+
+\take{\head{Classification.} For $1<k<3/2$, the compatible laws are precisely
+the mixtures of a family $Q_z$, $0\le z\le1$. Each $Q_z$ is stationary and
+mixing of all orders. Its success rate is $z$. For $k\ge3/2$ every compatible
+law is a mixture of the all-zero and all-one bit laws with fresh weights.
+In both ranges even the distribution of $X_0$ determines the entire compatible law.}
+
+\pass{Constructing a candidate}
+Start with independent weights of law $F$ on all of $\Z$. Given the weights,
+each site $t$ independently draws one arrow to a parent $j<t$ with probability
+\[
+ q_{t,j}=\frac{(t-j)^{-k}W_j}{B_{t-1}},
+ \qquad B_{t-1}=\sum_{l<t}(t-l)^{-k}W_l .
+\]
+Following arrows gives a decreasing path. Two sites are in the same class
+if their paths meet. Paths that meet coincide thereafter.
+
+Give each class an independent Bernoulli$(z)$ color, conditional on the
+weights and arrows. For precision, enumerate the integers and draw a fresh
+color the first time a class occurs. The conditional law on any finite
+set only depends on its partition into classes. Write $Q_z$ for the resulting
+law of bits and weights and $\nu_z$ for its $X_0$ marginal.
+
+\pass{Why the construction works}
+The partition through $t-1$ depends only on earlier arrows and weights.
+Its conditional color law is unchanged by revealing the arrow at $t$.
+Consequently this arrow still has probabilities $q_{t,j}$ given the weights
+and earlier bits. Copying the parent's color gives the required prediction.
+The same argument through $t$ shows that $W_t$ is fresh. Shift invariance
+follows because the laws of the weights, arrows and class colors all commute
+with shifts.
+
+\pass{What a shared class contributes}
+For example, suppose two sites have probability $p$ of sharing a class.
+Their joint probability of being one under $Q_z$ is
+\[
+                     pz+(1-p)z^2 .
+\]
+On a meeting they use a single label. Otherwise they use two independent
+labels. This calculation explains why the probability of meeting is the
+quantity we will estimate.
+
+This construction is the forest of I9. The next three pages prove the
+converse, starting with an arbitrary compatible law.
+
+\cont{Tracing one bit into the remote past}
+
+Write $\mathcal W=\sigma(W_i:i\in\Z)$ and
+$\mathcal A_a=\mathcal W\vee\sigma(U_i:i\le a)$. Conditional on $\mathcal A_a$,
+a finite continuation is obtained by drawing arrows independently above
+$a$ and copying bits up from the boundary. Indeed at each site the Bernoulli
+probability equals the mass of the one-colored parents. Conditioning on
+future weights preserves this probability. To check this at site $t$,
+take an event $A$ from the past through $t-1$ and an event $B$ about
+$W_t,\ldots,W_{t+d}$. Repeated freshness gives
+\[
+ \E[\ind_A\ind_B U_t]
+   =\Prob(B)\E[\ind_A U_t]
+   =\Prob(B)\E[\ind_A X_{t-1}]
+   =\E[\ind_A\ind_B X_{t-1}].
+\]
+These product events generate $\mathcal A_{t-1}$, so the identity gives
+the conditional prediction even after all weights are supplied. Apply
+this successively to generate the continuation.
+
+\pass{A path started later is less likely to hit a given site}
+Fix the weights. Let $H_{t,j}$ be the chance of visiting $j$ from $t$.
+It is zero for $t<j$, one for $t=j$ and satisfies
+\[
+ H_{t,j}=\sum_{i<t}q_{t,i}H_{i,j}\qquad(t>j).
+\]
+For $t\ge j$ it is nonincreasing in $t$. The first step follows from
+$H_{j,j}=1$. Suppose the claim holds through $t>j$.
+In the sum below the terms before $j$ are nonpositive and the rest nonnegative.
+\[
+ \sum_{i<t} (t-i)^{-k} W_i\big(H_{i,j}-H_{t,j}\big)=0.
+\]
+Replacing $t-i$ by $t+1-i$ multiplies these terms by
+\[
+                 c_i=\left(\frac{t-i}{t+1-i}\right)^k .
+\]
+The factors decrease in $i$. The negative terms are multiplied by at
+least $c_j$ and the positive terms by at most $c_j$. Hence the sum is
+at most $c_j$ times the original zero. The extra term $i=t$ vanishes. Dividing by $B_t$ proves the
+induction. This is the two-sided version of I2.
+
+\pass{The first crossing of a cut}
+For $t>a$, the chance of first entering $(-\infty,a]$ at $x\le a$ is
+\[
+ D_t^a(x)=\sum_{a<j\le t}H_{t,j}q_{j,x}.
+\]
+Indeed $j$ is the last site above the cut. By monotonicity,
+\[
+ D_{t+1}^a(x)-D_t^a(x)=q_{t+1,x}
+    +\sum_{a<j\le t}(H_{t+1,j}-H_{t,j})q_{j,x}\le q_{t+1,x}.
+\] Summing only positive differences
+bounds total variation by $\sum_{x\le a}q_{t+1,x}$, which tends to zero as
+$a\to-\infty$ for fixed $t$.
+
+\cont{Why there is only one color parameter}
+
+For each $t$ and $a<t$ put
+\[
+ M_t^a=\E[U_t\mid\mathcal A_a]=\sum_{x\le a}D_t^a(x)U_x .
+\]
+By reverse martingale convergence, as $a\to-\infty$ these predictions
+converge almost surely to $\E[U_t\mid\bigcap_a\mathcal A_a]$.
+The bits are bounded between zero and one, so
+\[
+ |M_{t+1}^a-M_t^a|\le\|D_{t+1}^a-D_t^a\|_{\TV}
+                  \le\sum_{x\le a}q_{t+1,x}\longrightarrow0.
+\]
+Thus adjacent limits agree. Intersect the
+probability-one events over the countably many $t$ and denote the common
+limit by $Z$.
+
+Although $\mathcal A_a$ contains all weights, the displayed expression for
+$M_t^a$ uses only the history through $t-1$. Thus $Z$ belongs to every
+completed past field. By freshness it is independent of each finite weight
+block, hence of $\mathcal W$.
+
+\pass{Joint colors of finitely many sites}
+Fix a finite set of targets and a prescribed bit pattern on them.
+Take two cuts $a<b$ below the targets. Conditional on $\mathcal A_a$,
+trace their arrows together down to the first sites at or below $b$.
+Distinct exit sites will be called roots. Each root represents the group of
+targets reaching it. If a group asks for conflicting bits, its pattern
+probability is zero.
+
+\pass{What the independent continuation costs}
+Continue down to $a$ using a separate arrow field for each distinct root.
+An exit already at or below $a$ uses its actual bit.
+The true and modified procedures can use the same arrows as long as
+no two different groups visit the same new site. A conflict would give
+two original targets whose paths first meet at or below $b$.
+After averaging over the search and the continuations, the error is
+bounded by
+\[
+ e_b(W)=\sum_{\text{target pairs}}
+ \Prob(\text{a first meeting exists and occurs at a site }\le b\mid\mathcal W).
+\]
+This bound is uniform in $a$. For each pair a first meeting, when it exists,
+has a finite integer location. Thus $e_b(W)\to0$ as $b\to-\infty$.
+
+The independent continuations give the product of the appropriate factors
+$M_r^a$ or $1-M_r^a$ over distinct roots $r$, with $M_r^a=U_r$ for $r\le a$.
+For instance, if targets one and three share root $r$ while target two
+has root $s$, the pattern $(1,0,1)$ has modified probability
+$M_r^a(1-M_s^a)$ conditional on the search. The joint color of targets
+one and three uses just one factor.
+
+\cont{Passing the cuts and locating the threshold}
+
+\pass{First send the deeper cut to the remote past}
+Keep $b$ fixed. The probability of the prescribed pattern given $\mathcal A_a$
+converges by reverse martingale convergence. The search above $b$ uses the
+weights and auxiliary arrows only. For each of its possible outcomes there
+are finitely many roots, all fixed integers once the outcome is chosen.
+The simultaneous convergence of $M_r^a$ for all $r$ lets us replace each
+root probability by $Z$ as $a\to-\infty$. Bounded convergence permits
+averaging over the search. The error is still at most $e_b(W)$.
+
+\pass{Now remove the remaining cut}
+As $b\to-\infty$, the grouping by common roots stabilizes to the true
+forest partition on the target set. There are only finitely many pairs,
+so every pair that ever meets has met by a sufficiently deep cut.
+Since $e_b(W)\to0$, the conditional probability given
+$\bigcap_a\mathcal A_a$ is precisely the forest pattern probability
+with the observed weights and parameter $Z$.
+
+That field contains all the weights. For a pattern $A$, denote its forest probability at weights $W$ and
+parameter $z$ by $g_A(W,z)$. For any bounded weight test $D$, the conditional
+formula and independence give
+\[
+ \E[D(W)\ind_A]=\E[D(W)g_A(W,Z)]
+ =\int_{[0,1]}\E[D(W)g_A(W,z)]\,\law(Z)(dz).
+\]
+This determines the full marked law as
+\[
+                 \int_{[0,1]} Q_z\,\law(Z)(dz).
+\]
+In particular stationarity follows without assuming it at the start.
+
+\pass{The remaining question}
+How many different ancestral classes survive? We need an estimate for the
+hitting probability $H_{m,0}$. Given a positive test sequence $f_l$ define
+\[
+ A_m(f)=\sum_{l=0}^{m-1}W_l(m-l)^{-k}\left(\frac{f_l}{f_m}-1\right),
+ \qquad
+ T_m=\sum_{d\ge1}W_{-d}(m+d)^{-k}.
+\]
+If $H_{l,0}\le C f_l$ for $0\le l<m$, the recursion gives
+$H_{m,0}\le C f_m$ whenever $A_m(f)\le T_m$.
+Indeed the negative sites have zero chance of hitting site zero.
+Use the bound at each nonnegative site in the recursion to obtain
+\[
+ \frac{H_{m,0}}{C f_m}
+ \le \frac{\sum_{l=0}^{m-1}W_l(m-l)^{-k} f_l/f_m}{B_{m-1}}
+ =1+\frac{A_m(f)-T_m}{B_{m-1}}.
+\]
+If the earlier bounds all point upward instead, this display reverses
+and $A_m(f)\ge T_m$ propagates the lower bound.
+
+\cont{A power comparison with explicit error control}
+
+We give the calculation from I5 for the infinite past. Put $k=1+\alpha$,
+$0<\alpha<1$, and $\mu=\E W_0$. Take $f_l=(l+1)^{-\gamma}$ with
+$0<\gamma<1$. Write $M=m+1$. Substituting $j=l+1$ gives
+\[
+ \frac{M^\alpha}{\mu}\E A_m(f)=\frac1M\sum_{j=1}^{M-1}F_{\alpha,\gamma}(j/M),
+ \qquad
+ F_{\alpha,\gamma}(x)=\frac{x^{-\gamma}-1}{(1-x)^{1+\alpha}} .
+\]
+\pass{The deterministic sign}
+Denote the integral over $(0,1)$ by $I_\alpha(\gamma)$.
+The sum differs from it by $O(M^{\gamma-1}+M^{\alpha-1})$.
+Indeed the two endpoint cells have these orders by comparison with
+$x^{-\gamma}$ and $(1-x)^{-\alpha}$. On the remaining cells the error is
+bounded by $M^{-1}$ times the integral of $|F'|$, using
+\[
+ |F'|\le C\big(x^{-1-\gamma}+(1-x)^{-1-\alpha}\big).
+\]
+To see the bound near one, use $x^{-\gamma}-1=O(1-x)$ there
+when differentiating the denominator. Near zero the denominator and
+its derivative are bounded.
+
+The integral increases strictly with $\gamma$ since the integrand
+does at every interior point. At $\gamma=1-\alpha$,
+\[
+ \frac{d}{dx}\frac{x^\alpha-1}{\alpha(1-x)^\alpha}
+    =\frac{x^{\alpha-1}-1}{(1-x)^{1+\alpha}} .
+\]
+The antiderivative tends to $-1/\alpha$ at zero and to zero at one.
+Thus $I_\alpha(1-\alpha)=1/\alpha$. For the old tail, integral comparison
+bounds $\sum_{l\ge M}l^{-1-\alpha}$ between $M^{-\alpha}/\alpha$ and
+$M^{-\alpha}/\alpha+M^{-1-\alpha}$. Consequently
+\[
+ \frac{M^\alpha}{\mu}\E T_m=\frac1\alpha+O(M^{-1}).
+\]
+
+\pass{Controlling the random error}
+Both scaled sums have nonnegative coefficients with bounded total by the
+mean estimates. The largest coefficients are at most
+$C(M^{\gamma-1}+M^{\alpha-1})$ for $M^\alpha A_m$ by the same endpoint
+bounds, and $C/M$ for $M^\alpha T_m$. If $b$ bounds both maxima, the
+sum of squared coefficients is at most $Cb$. Independence and Hoeffding's
+inequality give, for $D=M^\alpha(A_m-T_m)$,
+\[
+       \Prob(|D-\E D|>u)\le 2\exp(-c u^2/b).
+\]
+For the infinite sum use finite truncations and pass to the limit by
+absolute convergence. These estimates also apply to convex combinations
+of the scaled sums by combining their coefficients first.
+
+\cont{Why all bits agree at and above the threshold}
+
+\pass{A single comparison suffices at the borderline}
+First set $k=3/2$ and take
+\[
+ f_l=(l+1)^{-1/2}+(l+1)^{-5/8}.
+\]
+In $A_m(f)$ each ratio is a convex combination of power tests. In fact
+with $v=M^{-1/8}$ we have
+\[
+ \frac{f_l}{f_m}=\frac{1}{1+v}\left(\frac{M}{l+1}\right)^{1/2}
+                  +\frac{v}{1+v}\left(\frac{M}{l+1}\right)^{5/8}.
+\]
+The first integral is $2$, and the second exceeds $2$ strictly. The errors
+are $O(M^{-3/8})$ or smaller. Thus for $D=M^{1/2}(A_m(f)-T_m)$,
+\[
+ \E D=\mu\frac{v}{1+v}\big(I_{1/2}(5/8)-2\big)+O(M^{-3/8})
+      \ge c M^{-1/8}\qquad\text{eventually}.
+\]
+The maximum coefficient is $O(M^{-1/2})$ since the second test's
+$O(M^{-3/8})$ is multiplied by its weight. The probability of $A_m<T_m$
+is at most $2e^{-cM^{1/4}}$. By summability there are only finitely many
+failures almost surely.
+
+Increasing $k$ preserves the comparison $A_m\ge T_m$. Every lag on the
+left is at most $m$, every lag on the right exceeds $m$, and $f$ decreases.
+All early hitting probabilities are positive by direct jumps. Choosing a
+positive random constant to fit this finite prefix and then inducting gives
+\[
+ H_{m,0}\ge c(W)(m+1)^{-1/2}\qquad (m\ge0).
+\]
+
+\pass{The innovation cannot carry any variance}
+Let $\xi_i=U_i-X_{i-1}$. Conditional on the weights these are martingale
+differences. For a cut $a<0$, substitution of the copying predictions gives
+\[
+ U_0=M_0^a+\sum_{i=a+1}^0 H_{0,i}\xi_i .
+\]
+Indeed each substitution follows a parent choice, so the coefficient of
+$\xi_i$ is its visiting probability. The terms are orthogonal conditional
+on the weights, including the boundary prediction. Stationarity and
+$U_0^2\le1$ imply
+\[
+ 1\ge\sum_{i=a+1}^0 \E[H_{0,i}^2\xi_i^2]
+   =\E\left[\xi_0^2\sum_{m=0}^{-a-1}H_{m,0}^2\right].
+\]
+The inner sum diverges almost surely. Monotone convergence forces
+$\xi_0=0$. Since $U_0$ is binary and every past weight is positive,
+$X_{-1}=U_0$ forces every earlier bit to agree. Shift and intersect over
+all times to obtain the two constant bit paths. Their common bit is $Z$,
+since each past prediction already knows it. Thus it is independent of
+the weights. Its law equals the law of $X_0$.
+
+\cont{Below the threshold, distant sites rarely share a class}
+
+Assume $1<k<3/2$ for the rest of this section. Choose
+\[
+             \tfrac12<\gamma<2-k,\qquad f_l=(l+1)^{-\gamma}.
+\]
+\pass{A summable square bound}
+Now $I_{k-1}(\gamma)<1/(k-1)$, so the mean comparison has a fixed gap
+in the opposite direction. The coefficient estimate gives
+\[
+             \Prob(A_m(f)>T_m)\le C\exp(-c m^\eta)
+\]
+for some $\eta>0$. Let $R$ be one plus the last failed index, taking
+$R=1$ if none failed. Summing these bounds over $m\ge r$ bounds
+$\Prob(R>r)$ and gives $\E R^s<\infty$ for every $s>0$.
+
+For $m<R$ the trivial bound one gives $H_{m,0}\le R^\gamma f_m$.
+For $m\ge R$ the upper comparison propagates this inequality.
+Squaring, averaging and translating the weight environment gives
+\[
+             \E H_{t,i}^2\le C(1+t-i)^{-2\gamma}\qquad(i\le t).
+\]
+
+\pass{Two paths}
+Start at $0$ and $-d$ with $d\ge1$. Given the weights, independent
+paths have the same chance of ever meeting as two paths in the common
+forest. To see this, always advance the larger current site. Until a tie,
+no arrow sampled in this procedure has been used before. If the paths
+intersect, this procedure reaches their highest common site.
+
+For independent paths the chance both visit $i$ given the weights is
+$H_{0,i}H_{-d,i}$. Sum over $i=-d-r$ and apply Cauchy--Schwarz to get
+\[
+ \Prob(0\text{ and }-d\text{ share a class})
+ \le C\sum_{r\ge0}(1+r+d)^{-\gamma}(1+r)^{-\gamma}
+ \longrightarrow 0 .
+\]
+Indeed $(1+r)^{-2\gamma}$ is summable and dominates each summand.
+We will also need a rate. For $r<d$ bound the first factor by
+$d^{-\gamma}$ and sum the second. For $r\ge d$ use the summable bound.
+These two contributions are at most
+\[
+       Cd^{-\gamma}d^{1-\gamma}+C d^{1-2\gamma}
+       \le C' d^{1-2\gamma}.
+\]
+
+\pass{How many classes can occur?}
+Fix $m$. For any $\eps>0$ choose $m$ past sites so far apart that the
+sum of their pairwise meeting probabilities is below $\eps$. With probability
+at least $1-\eps$ these sites occupy $m$ distinct classes.
+Thus the probability that the whole past contains at least $m$ classes is
+one. Intersecting over $m$ shows there are infinitely many classes
+almost surely. We will also use the existence of a fixed set of $m$
+sites with positive probability of lying in distinct classes.
+
+\cont{A quantitative bound on short intervals}\label{sec:forest-interval}
+
+\take{For $0<z<1$, the state law $\nu_z$ has no atoms. More precisely,
+for any interval $I$ and $0<\beta<(3-2k)/(2k)$,
+\[
+                         \nu_z(I)\le C_{\beta,z,k,F}|I|^\beta .
+\]}
+
+\pass{Count the classes with a substantial contribution}
+Consider the $d$ lags $d\le r<2d$ and fix $w>0$ with
+$\rho=\Prob(W\ge w)>0$. By Hoeffding, outside an event of probability
+$e^{-cd}$ or less, at least $\rho d/2$ sites there have weight at least
+$w$. Call these sites anchors.
+
+Write $n_j$ for each class size in the block. Then $S_d=\sum_j n_j^2$
+counts ordered pairs in the same class. The meeting estimate gives
+\[
+ \E S_d\le d+2C\sum_{l=1}^{d-1}(d-l)l^{1-2\gamma}
+          \le C' d^{3-2\gamma}.
+\]
+If $M$ classes contain anchors, Cauchy--Schwarz gives $\rho d/2\le
+\sqrt{M S_d}$ on the good event. Each such class has total normalized
+mass at least $a_d=w(2d)^{-k}/\zeta(k)$.
+
+\pass{Why an interval can contain few color patterns}
+Condition on weights, arrows and all other colors. Assume $|I|<a_d$.
+Among the $M$ classes let $A$ be the subset colored one. If we strictly
+enlarge $A$, the state rises by at least $a_d$. Thus the subsets giving
+a state in $I$ form an antichain, meaning no two are nested.
+
+Let $b_j$ count admissible subsets of size $j$. In a uniform ordering of
+the $M$ classes at most one initial segment is admissible. Its expected
+count is $\sum_{j=0}^M b_j/\binom Mj\le1$ since each size-$j$ subset is
+equally likely. Given its size, $A$ is uniform.
+Writing $p_j=\binom Mj z^j(1-z)^{M-j}$, the conditional probability is
+\[
+        \sum_{j=0}^M p_j\,\frac{b_j}{\binom Mj}\le \max_j p_j\le C_z/\sqrt M.
+\]
+For the last inequality, $p_{j+1}/p_j=(M-j)z/[(j+1)(1-z)]$ shows that
+$\lfloor(M+1)z\rfloor$ is a mode. Within $\sqrt M$ of it each ratio differs
+from one by $O_z(M^{-1/2})$. Products of at most $\sqrt M$ such ratios
+stay bounded above and away from zero for large $M$. Thus at least
+$\lfloor\sqrt M\rfloor$ masses are comparable to the maximum and sum to
+at most one.
+
+\pass{Average over the forest}
+On the good event $1/\sqrt M\le 2\sqrt{S_d}/(\rho d)$. Thus
+\[
+ \nu_z(I)\le e^{-cd}+\frac{2C_z}{\rho d}\sqrt{\E S_d}\le C d^{1/2-\gamma}.
+\]
+For small positive $|I|$ choose $d$ of order $|I|^{-1/k}$ with $a_d>|I|$.
+Take $\gamma=1/2+k\beta$. Enlarging the constant handles larger intervals.
+Shrinking intervals to a point proves atomlessness.
+
+\cont{The ergodic components and their hereditary laws}
+
+\pass{Mixing at a fixed success rate}
+Under $Q_z$ consider finitely many fixed finite blocks, translated so
+all gaps tend to infinity. In each block record the weights and the
+partition into classes induced by the forest. These records are functions
+of the weights and independent uniforms used to draw the arrows.
+They are translates of fixed measurable functions of an i.i.d.\ sequence.
+
+For bounded tests of the records their joint expectation approaches
+the product of the expectations. Indeed approximate each test in $L^1$
+by conditioning on a finite interval of that i.i.d.\ sequence. The
+approximations have the same bounds and eventually use disjoint intervals.
+Their expectations factor. A telescoping product bounds the error by
+the sum of the approximation errors times fixed constants.
+
+Now restore the colors. By the meeting bound and a finite union bound,
+the chance of sharing any class across blocks tends to zero.
+With no sharing the conditional color draws factor across blocks.
+Averaging over colors leaves tests of the separate records. Thus the
+preceding factorization applies, up to twice the product of test bounds
+times the probability of sharing. This proves mixing of all orders for
+cylinder tests. Approximation in $L^1$ extends it to bounded measurable tests.
+
+\pass{What H sees on a stationary trajectory}
+In a mixture first draw the parameter $z$, then the path with law $Q_z$.
+Each $Q_z$ is ergodic by mixing, so the observed success fraction tends
+to $z$ almost surely by the ergodic theorem. Call the resulting observable
+parameter $Z_*$. Consequently a mixture is ergodic exactly when its
+parameter is constant. The parameter is also visible in states alone. Since
+$\E_{Q_z}X_0=\E_{Q_z}U_1=z$, the same ergodic theorem gives
+\[
+ \lim_{n\to\infty}\frac1n\sum_{i=1}^n X_i=Z_*
+ \qquad\text{almost surely}.
+\]
+
+For a bounded test $D$ of the original path and continuous bounded $f$,
+mixing applied separately at each $z$ gives
+\[
+ \E[D f(T^n\omega)]\longrightarrow\E[D Q_{Z_*} f]
+\]
+by bounded convergence over $z$, where $T$ shifts the path one step.
+Thus every hereditary path kernel is $Q_{Z_*}$ on this stationary start.
+Its state kernel is $\nu_{Z_*}$. At and above the threshold the same
+argument uses just the two constant bit laws, whose weights are i.i.d.
+
+\pass{Consequence for separated observations}
+If fixed-length observation windows move to infinity with all gaps
+diverging, include $D$ as a test at time zero in the mixing argument.
+For bounded measurable window tests $f_1,\ldots,f_l$ this gives
+\[
+ \E\left[D\prod_{i=1}^l f_i(T^{n_i}\omega)\right]
+     \longrightarrow \E\left[D\prod_{i=1}^l Q_{Z_*}f_i\right].
+\]
+Thus H2 holds for every such choice of separated windows on a stationary start.
+
+\cont{Recovering a mixture from a single marginal}
+
+Suppose the stationary law draws $z$ with probability distribution
+$\lambda$ and then uses $Q_z$. How much does the unconditional distribution
+$\nu$ of the single variable $X_0$ tell us? Fix $k$ and $F$ throughout this
+calculation.
+
+\pass{The experiment behind a moment}
+Given the weights and arrows, sample $m$ sites independently with replacement
+from the sites $1-r$ for $r\ge1$, with probabilities $r^{-k}W_{1-r}/B_0$.
+Let $D_m$ count the distinct ancestral classes represented and put
+\[
+              p_{m,r}=\Prob(D_m=r),\qquad 1\le r\le m .
+\]
+These numbers depend only on the forest and the sampling weights.
+Given all bits as well, the chance that all sampled bits are one is $X_0^m$.
+If instead we reveal the sampled classes before their colors, the chance is
+$z^{D_m}$. Equating expectations gives
+\[
+           \int x^m\,\nu(dx)=\sum_{r=1}^m p_{m,r} d_r,
+           \qquad d_r=\int z^r\,\lambda(dz).
+\]
+
+\pass{Why the equations are invertible}
+We found $m$ fixed past sites with positive probability of belonging to
+distinct classes. On that event the conditional probability of drawing
+exactly those sites in a specified order is strictly positive. Thus
+$p_{m,m}>0$. Begin with $d_0=1$ and solve successively by
+\[
+         d_m=\frac{\int x^m\,\nu(dx)-\sum_{r=1}^{m-1}p_{m,r}d_r}{p_{m,m}}.
+\]
+The moments determine $\lambda$ because polynomials approximate every
+continuous function on $[0,1]$ uniformly. This proves uniqueness of the
+mixture from $\nu$ alone.
+
+\pass{Only two moments are needed to test ergodicity}
+Write $c=p_{2,1}<1$ and $s=\int x\,\nu(dx)$. The first two equations give
+\[
+       \int x^2\,\nu(dx)-c s-(1-c)s^2
+             =(1-c)\Var_\lambda(z).
+\]
+For a compatible marginal this difference vanishes exactly in the ergodic
+case. Here $\nu$ is the law across realizations. On one stationary path,
+the hereditary histogram sees a single component, even under a nontrivial
+mixture. The two distributions answer different questions.
+
+For example $Q_{1/2}$ and $\tfrac12 Q_0+\tfrac12 Q_1$ have identical
+success rates. The former has state variance $c/4$ and the latter has
+variance $1/4$. The gap is strict because $c<1$. Furthermore the short
+interval bound implies that the only possible atoms of $\nu$ are at
+zero and one. Their masses equal the corresponding atoms of $\lambda$.
+
+\cont{Which distributions can actually occur?}
+
+For a proposed state distribution $\nu$ on $[0,1]$ in the range
+$1<k<3/2$, compute $d_0=1$ and the numbers $d_m$ by the preceding
+triangular equations. The following test is exact.
+
+\take{\head{Marginal criterion.} The law $\nu$ is the state marginal of a
+compatible process if and only if for all integers $m,l\ge0$,
+\[
+                 \sum_{j=0}^l(-1)^j\binom lj d_{m+j}\ge0.
+\]}
+
+\pass{Necessity}
+For a mixing distribution $\lambda$ the sum equals the integral of
+$z^m(1-z)^l$ against $\lambda$. The integrand is nonnegative.
+
+\pass{Sufficiency}
+Let $L$ be the linear functional on polynomials specified by $L(z^m)=d_m$.
+For each $n$ place mass
+\[
+             \binom ni L\big(z^i(1-z)^{n-i}\big)
+             \quad\text{at }i/n,\qquad 0\le i\le n .
+\]
+The inequalities make the masses nonnegative. The binomial identity gives
+total mass $L(1)=1$. Let $I_n/n$ have this distribution.
+
+Write $(i)_m=i(i-1)\cdots(i-m+1)$. For $n\ge m\ge1$ the identity
+$(i)_m\binom ni=(n)_m\binom{n-m}{i-m}$ for $i\ge m$ gives
+\[
+        \E\frac{(I_n)_m}{(n)_m}
+        =L\big(z^m(z+1-z)^{n-m}\big)=d_m .
+\]
+The ratio differs from $(I_n/n)^m$ by at most $\binom m2/n$. Indeed
+sampling $m$ of $n$ items with and without replacement can be coupled
+until a repeated index, and the two quantities are the corresponding
+success probabilities when $I_n$ items are marked.
+
+By compactness a subsequence of these distributions converges weakly to
+some $\lambda$. Each fixed moment then converges to $d_m$. Mixing the
+$Q_z$ with this $\lambda$ gives exactly $\nu$ by equality of moments.
+
+\pass{Returning to the original observation problem}
+For $k\ge3/2$ the test reduces to support on $\{0,1\}$. In either range,
+a hereditary extraction of scalar states can be refined by applying H to
+the centered marked paths. Its state kernel is unchanged by refinement,
+and its new path kernel is compatible almost surely. The marginal
+restriction therefore applies almost surely to the original state kernel.
+
+This argument restricts what a fixed initial seed can produce. It does
+not imply that every stationary mixture is reachable from that seed.
+For instance a one-bit start under identity feedback always repeats the
+initial bit, regardless of the existence of interior components.
+
+
+\pg{Which forest does a finite seed select?}\label{sec:seed}
+This section returns to the original one-sided process. It links the stationary classification to what H can see from a prescribed seed of length $s$. The critical and subcritical arguments have different purposes.
+
+\take{\head{Theorem 9.} For $h(x)=x$ and $k>1$ the entire centered path sequence converges stably to $Q_P$ for a random $P$ determined by the seed and the subsequent path. For $k\ge3/2$, $P$ is binary. The scalar limit in distribution is $\E\nu_P$. Every hereditary state kernel equals $\nu_P$ almost surely. The full sequence satisfies all three conclusions in Theorem 8.}
+
+We give a derivation using H. The one-site limit in the original notes is I1. The argument below identifies a whole path kernel from two prediction moments. It bypasses a joint search from several terminal sites in the middle range.
+
+\pass{Step 1. Build the surviving prediction}
+Write $\mathcal A_i=\sigma(W_j:j\ge1)\vee\sigma(U_1,\ldots,U_i)$ and
+$\xi_i=U_i-X_{i-1}$ for $i>s$. Conditional on the weights these are martingale differences. Write $H^+_{n,i}$ for hitting probabilities when parents are restricted to positive sites. Extend the arrow rule within the seed for this notation only, stopping at its first site. The previous monotonicity proof still applies. In particular $H^+_{n,i}\downarrow h_i^*$ for fixed $i$ and $n\ge i$.
+
+Define $\xi_1=U_1$ and $\xi_i=U_i-X_{i-1}$ also at seed sites $2\le i\le s$. These seed terms represent the boundary values. Only the terms after the seed require centering. Write $q^+_{n,j}$ for the finite parent probabilities. Substituting the recursion once gives
+\[
+ U_n=\xi_n+\sum_{j<n}q^+_{n,j}U_j
+     =\xi_n+\sum_{i<n}\left(\sum_{i\le j<n}q^+_{n,j}H^+_{j,i}\right)\xi_i .
+\]
+The last identity uses induction on $n$ starting at $U_1=\xi_1$. The parentheses equal $H^+_{n,i}$ by conditioning on the first arrow. Thus, for $n\ge m\ge s$,
+\begin{align*}
+ U_n&=\sum_{i=1}^n H^+_{n,i}\xi_i,\\
+ \E[U_n\mid\mathcal A_m]&=\sum_{i=1}^m H^+_{n,i}\xi_i
+      \longrightarrow P_m=\sum_{i=1}^m h_i^*\xi_i .
+\end{align*}
+The coefficient of each term is the sum of the probabilities of all descending paths reaching its site. The bounded conditional predictions converge also in $L^2$. By the tower property $P_m$ is a bounded martingale. Denote its almost sure and $L^2$ limit by $P$.
+
+\cont{How H eliminates an extra mixture}
+For bounded history $D$, approximate $D$ in $L^1$ by $\E[D\mid\mathcal A_m]$. First send $n\to\infty$ at fixed $m$, using Step 1, and then $m\to\infty$. This proves $\E[D U_n]\to\E[D P]$.
+
+Apply H to the paths inside any subsequence. Call the resulting kernel $K$. By Theorem 2 and the forest classification it is almost surely a mixture of the $Q_z$. Write $\lambda_\omega$ for its parameter law, using only endpoints at and above the threshold. It can be taken measurably as the distribution under $K_\omega$ of the limiting success frequency. The limit exists under every such mixture and equals the class parameter by ergodicity at fixed $z$.
+
+By stability, the test $u_0$ gives the first identity below. To eliminate extra mixing we will also prove the second.
+\[
+ \int z\,\lambda_\omega(dz)=P(\omega),
+ \qquad
+ \E\int z^2\,\lambda_\omega(dz)=\E P^2 .                     \tag{3}
+\]
+Together they give $\E\int(z-P)^2\,d\lambda_\omega=0$, so $K=Q_P$ almost surely. Since we started in an arbitrary subsequence, Theorem 1 then yields full stable convergence.
+
+\pass{Step 2. Measure how much prediction is explained by a remote past}
+Under a two-sided compatible law let $V_d(y)$ be the success probability at zero computed from the given history through $-d$ and all weights. Follow the copying rule for exactly the $d$ remaining sites, averaging over new bits. For a padded $Y_n$ with $n-d\ge s$ this is exactly $\E[U_n\mid\mathcal A_{n-d}]$.
+
+For fixed $d$, $V_d$ is a finite sum over bit patterns of products of transition probabilities. It is continuous whenever the $d$ denominators are positive, by summability. Assign an arbitrary bounded value at any missing denominator. The discontinuity set has measure zero under $\E K$. Weak convergence along the extraction therefore gives
+\[
+ \lim_{j\to\infty}\E[(\E[U_{n_j}\mid\mathcal A_{n_j-d}])^2]
+      =\E[K(V_d^2)] .
+\]
+As $d\to\infty$ the right side tends to $\E\int z^2\,d\lambda_\omega$. Indeed reverse martingale convergence and the two-cut proof identify the remote prediction with the parameter of the mixture. At fixed $z$ it equals $z$, since the mixture parameter is unique.
+
+\cont{The finite-start comparison below the threshold}
+Suppose $1<k<3/2$. We need a bound that keeps track of both the start and the terminal time. Fix $1/2<\gamma<2-k$. We claim that
+\[
+        \E[(H^+_{i+r,i})^2]\le C(1+\min(i,r))^{-2\gamma}.       \tag{4}
+\]
+
+\pass{Step 3. Account for the missing negative sites}
+In the power comparison for $H_{i+r,i}$, replace the infinite old tail by the first $Dr$ sites strictly before $i$, where $D$ is a large integer. Write $\alpha=k-1$. The scaled mean of this shorter tail, divided by $\E W$, tends to $\int_0^D(1+x)^{-k}dx$ by a Riemann sum. Choose $D$ so that this exceeds $I_\alpha(\gamma)$, which is possible because $I_\alpha(\gamma)<1/\alpha$.
+
+Extend the weights independently to earlier indices for this comparison. The coefficient bounds used for the infinite tail only decrease. Thus failure of the upper comparison at distance $r$ has probability at most $C e^{-c r^\eta}$ for some $\eta>0$. Let $R_i$ be one plus the last failure, or one if there was no failure. Summing over $r$ gives uniformly bounded moments of every order.
+
+For $r\le(i-1)/D$ that entire truncated tail is present. Start with the bound one for $r<R_i$, then induct to obtain
+\[
+ H^+_{i+r,i}\le R_i^\gamma(1+r)^{-\gamma}
+ \qquad(0\le r\le (i-1)/D).
+\]
+For larger $r$ use monotonicity at $\lfloor(i-1)/D\rfloor$. Taking squares and expectations proves (4), enlarging the constant for small $i$.
+
+\pass{Step 4. The middle innovations have vanishing energy}
+For $m\ge s$ and $n>m+d$, orthogonality and (4) give
+\begin{align*}
+ &\E|\E[U_n\mid\mathcal A_{n-d}]-\E[U_n\mid\mathcal A_m]|^2\\
+ &\qquad=\sum_{m<i\le n-d}\E[(H^+_{n,i})^2\xi_i^2]\\
+ &\qquad\le C\sum_{i>m}i^{-2\gamma}+C\sum_{r\ge d}r^{-2\gamma}.
+\end{align*}
+The difference of the prediction second moments equals this same quantity by the tower property. Send $n=n_j\to\infty$, then $d,m\to\infty$. Both tails vanish. Steps 1 and 2 give exactly (3).
+
+\cont{The finite-start comparison at and above the threshold}
+We include the critical estimate from I7 in the form needed here. In this page $k\ge3/2$. There are random integers $R_i$ with uniformly bounded moments of every order such that
+\[
+ h_i^*\ \ge\ c\sqrt{r/i}\ H^+_{i+r,i}\qquad (R_i\le r\le i).   \tag{5}
+\]
+The stationary lower bound alone would not suffice because the starting boundary moves with $i$.
+
+\pass{Step 5. Compare from an arbitrary intermediate distance}
+For fixed $r\ge1$ put
+\[
+ f_l=\min\left(2,\left(\frac r{l+1}\right)^{1/2}
+                       +\left(\frac r{l+1}\right)^{5/8}\right).
+\]
+Use the earlier comparison at site $i$ with $m\ge Kr$, $K$ a large fixed integer, and $M=m+1$. It suffices to check the lower comparison at $k=3/2$ with the infinite old tail. Increasing $k$ favors the smaller lags and truncating the old tail helps.
+
+Without the cap, the scaled mean gap is at least $c v-CM^{-3/8}$, where $v=(r/M)^{1/8}$. Indeed the second power has weight $v/(1+v)$ in the ratio test. Capping only affects $l+1<r$. On these terms $m-l\ge M/2$, $1/f_m\le\sqrt{M/r}$ and $\sum_{j\le r}(r/j)^{5/8}\le Cr$. The scaled loss is therefore at most
+\[
+ C M^{1/2}M^{-3/2}\sqrt{M/r}\,r=C\sqrt{r/M}.
+\]
+Choose $K$ large so this is at most $cv/4$. For large $M$ the remaining gap is at least $c'v$ since $v\ge M^{-1/8}$.
+
+The scaled coefficients are at most $CM^{-1/2}$. For $l<m/2$ use the cap and $1/f_m\le\sqrt M$. For $l\ge m/2$ use the mean value bound $f_l/f_m-1\le C(m-l)/M$. Their sum is bounded by the uncapped comparison. Hoeffding gives failure probability at most $2e^{-cM^{1/4}}$. There are at most $m$ choices of $r$. A union bound over these and over all later $m$ shows that the last failed distance has moments of every order.
+
+\cont{Transporting the comparison back to the seed}
+\pass{Step 6. Initialize and propagate the lower bound}
+Choose $R_i$ beyond all failures in Step 5 and beyond all failures of
+$\sum_{j=1}^r W_{i+j}\ge r\E W/2$. The latter have exponentially small probability by independence. Choose the thresholds by the same rule at each site on an extended two-sided weight sequence, so their laws are identical.
+
+Fix $R_i\le r\le i$. From distance $m$ with $r<m\le Kr$, follow the path until it first lands at or below $i+r$. From any crossing site the conditional chance of landing in $(i,i+r]$ is bounded below by a constant. Indeed the numerator mass on this block is at least $(Kr)^{-k}r\E W/2$, whereas the mass at or below $i$ is at most $\sum_{j>r}j^{-k}\le C r^{1-k}$.
+
+By monotonicity within that block, the chance of hitting $i$ after entering it is at least $H^+_{i+r,i}$. Hence for every $0\le m\le Kr$,
+\[
+ H^+_{i+m,i}\ge c H^+_{i+r,i}\ge (c/2)f_m H^+_{i+r,i}.
+\]
+For $m\le r$ use monotonicity directly. The preceding lower comparison now propagates the last inequality to every $m>Kr$. Setting $m=i$ gives the factor $\sqrt{r/i}$ up to an absolute constant.
+
+\pass{Step 7. Pass from distance $i$ to an arbitrarily distant start}
+For a path starting above $2i$, stop at its first site at or below $2i$. Each site in $(i,2i]$ is closer to the crossing site than every site in $[1,i]$. The former block has total unweighted mark mass at least $i\E W/2$, the latter at most $i$. Therefore the conditional probability of landing in $(i,2i]$ is bounded below uniformly. Monotonicity gives $h_i^*\ge c' H^+_{2i,i}$. Combining this with Step 6 proves (5).
+
+In particular taking $r=R_i$ and using just the direct jump to $i$ yields
+\[
+  h_i^*\ge C_i/\sqrt i,\qquad
+  C_i=c W_i R_i^{1/2-k}/\zeta(k)>0
+  \qquad(i\ge R_i).
+\]
+The joint law of $(R_i,C_i)$ does not depend on $i$. No inverse moment of $W_i$ has been assumed.
+
+\cont{The seed parameter becomes binary}
+\pass{Step 8. Average an error whose limit already exists}
+Orthogonality and the $L^2$ martingale limit in Step 1 give
+$\sum_{i>s}\E[(h_i^*)^2\xi_i^2]\le1$.
+Also $\E(U_n-P)^2\to\E[P(1-P)]$ by the bounded multiplier limit with $D=1,P$ and $U_n^2=U_n$. To calculate the error subtract the two expansions
+\begin{align*}
+ U_n&=\E[U_n\mid\mathcal A_s]+\sum_{s<i\le n} H^+_{n,i}\xi_i,\\
+ P&=P_s+\sum_{i>s} h_i^*\xi_i .
+\end{align*}
+Each coefficient is measurable given all weights, and each innovation after $s$ has zero conditional mean given its preceding field. Thus every cross term disappears. The error is
+\begin{align*}
+ \E(U_n-P)^2&=\E|\E[U_n\mid\mathcal A_s]-P_s|^2\\
+ &\quad+\sum_{s<i\le n}\E[(H^+_{n,i}-h_i^*)^2\xi_i^2]\\
+ &\quad+\sum_{i>n}\E[(h_i^*)^2\xi_i^2].
+\end{align*}
+The boundary and tail vanish. Average the middle sum with weights $a_n=1/(n\log n)$ for $n\ge2$, dividing by $S_N=\sum_{n=2}^N a_n\to\infty$.
+
+\pass{Step 9. Split by the age $r=n-i$}
+If $i<R_i$, domination by the summable sequence $\Prob(R_i>i)$ and convergence for each fixed $i$ make this contribution vanish. Otherwise, for $r\ge i$, monotonicity and (5) at $r=i$ bound $H^+_{n,i}$ by $Ch_i^*$. The same dominated convergence argument applies using the orthogonality sum.
+
+For $R_i\le r<i$, inequality (5) gives $(H^+_{n,i})^2\le C(i/r)(h_i^*)^2$. Summing with $a_n$ costs a factor at most $C\sum_{1\le r<i}1/(r\log i)$, uniformly bounded. Thus the unnormalized contribution is finite.
+
+Finally $0\le r<R_i$ costs at most $\sum_{s<i\le N}a_i\E[R_i\xi_i^2\ind_{\{R_i\le i\}}]$. On $R_i\le J$ and $C_i\ge1/J$, Step 7 bounds this sum by
+\[
+ J^3\sum_{i>s}\frac{\E[(h_i^*)^2\xi_i^2]}{\log i}<\infty .
+\]
+On the complement the normalized cost is at most $\E[R_1\ind_{\{R_1>J\ \mathrm{or}\ C_1<1/J\}}]$, which tends to zero as $J\to\infty$.
+
+The averaged error therefore vanishes. Its existing limit forces $P(1-P)=0$ almost surely. A probability on $[0,1]$ with binary mean $P$ must be $\delta_P$. This proves (3) also in this range. Theorem 8 applies by the classification, finishing Theorem 9.
+
+\pg{What changes when memory is not summable?}\label{sec:frozen}
+Suppose now $0\le k\le1$. The infinite denominator in the earlier definition no longer describes a finite ratio. Use the same padded windows $Y_n$ and the same continuous response $h$.
+
+\take{\head{Theorem 10.} For every hereditary path kernel $K$, its scalar marginal $\Pi$ determines it completely. Draw $x$ with law $\Pi$. Keep every state equal to $x$. Conditional on $x$, generate independent pairs at all integer times with bit probability $h(x)$ and fresh weight law $F$. This is $K$ almost surely.}
+
+\pass{Step 1. A fixed window has asymptotically constant states}
+Put $H_n=\sum_{r\le n}r^{-k}$. Then $\E B_n=(\E W)H_n$ and $\Var B_n\le H_n$ by independence and $r^{-2k}\le r^{-k}$. Hence $B_n$ diverges in probability. Subtract $X_{n-1}$ times the new denominator from the new numerator. The new term costs at most one. All previous coefficients decrease by a total at most
+$\sum_{r<n}(r^{-k}-(r+1)^{-k})\le1$.
+Consequently $|X_n-X_{n-1}|\le2/B_n$ tends to zero in probability.
+
+For each offset the bounded difference tends to zero in mean. Theorem 1 therefore gives $\E K|x_t-x_{t-1}|=0$. Intersecting over all integers forces the entire state path to be constant under $K$ almost surely.
+
+\pass{Step 2. Keep the conditional prediction identities}
+The residual proof in Theorem 2 used only the finite-time update, with no summability requirement. Thus for every $t$ the conditional law of $(u_t,w_t)$ given its past is $Q_{x_{t-1}}$. The common state $x$ is in every past. To compute a joint moment conditional on $x$, integrate the latest pair first. Its conditional moment depends only on $x$. Continue backwards to obtain the product of the corresponding $Q_x$ moments. This proves the stated representation.
+
+This local law is stationary. It is ergodic exactly when $\Pi$ is a point mass, because the common state is invariant and a fixed-state law has independent pairs. The representation by itself imposes no fixed-point equation. That equation uses information beyond a fixed time window.
+
+\cont{A fixed point and a random limiting law}
+\pass{What follows once the state converges}
+If $X_n\to L$ almost surely, every scalar kernel equals $\delta_L$ by Theorem 1. For continuous $h$ the limit is a fixed point. Here is a short argument requiring only convergence in probability of the state.
+
+Let $\mu=\E W$. After the seed the variables $W_i U_i-\mu h(X_{i-1})$ are bounded martingale differences. When weighted by $r^{-k}/H_n$ their sum has second moment at most $1/H_n$. The finitely many seed terms cost $O(1/H_n)$. Also $B_n/H_n\to\mu$ in probability as on the preceding page. If $X_n\to L$ in probability, bounded continuity gives $\E|h(X_n)-h(L)|\to0$. The deterministic weighted averages of these errors vanish since the largest coefficient tends to zero. Thus
+\[
+ X_n=\frac{\mu h(L)+o_{\Prob}(1)}{\mu+o_{\Prob}(1)}
+ \ \longrightarrow\ h(L)\quad\text{in probability}.
+\]
+Uniqueness of limits gives $L=h(L)$. This statement is conditional on state convergence. D2 of the original notes supplies that premise for Lipschitz feedback below $k=1$. The proposed harmonic proof in the earlier supplement is unnecessary for Theorem 10.
+
+\pass{A worked example with an explicit mixing distribution}
+Take $k=0$, equal weights and identity feedback. With one bit all states remain that bit. Instead prescribe $a$ ones and $b$ zeros, $a,b\ge1$. Every particular string of $m$ subsequent bits with $j$ ones has probability
+\[
+ \frac{\prod_{i<j,\ i\ge0}(a+i)\prod_{i<m-j,\ i\ge0}(b+i)}
+      {\prod_{i<m,\ i\ge0}(a+b+i)}
+ =\int_0^1 z^j(1-z)^{m-j}
+       \frac{z^{a-1}(1-z)^{b-1}}{\mathrm B(a,b)}\,dz.
+\]
+The products follow by multiplying successive predictions. The beta integral identity follows by integration by parts, or the factorial formula for integer parameters.
+
+Thus the future has the law obtained by drawing $L\sim\mathrm{Beta}(a,b)$ and tossing independent Bernoulli$(L)$ coins. The strong law gives $X_n\to L$ almost surely. The limiting law across trajectories is beta, while the histogram along any one typical trajectory tends to a point mass at its own $L$. Theorem 10 describes the accompanying bit windows.
+
+\pg{A stationary law can be unique and periodic}\label{sec:cycle}
+Take $k=2$ and all weights one. Let $Z=\zeta(2)<2$ and $a=1-1/Z<1/2$. In either a finite or a two-sided history the most recent bit has normalized weight at least $1/Z$. Consequently
+\[
+ U_n=0\ \Longrightarrow\ X_n\le a,\qquad
+ U_n=1\ \Longrightarrow\ X_n\ge1-a .
+\]
+Choose $h$ equal to one on $[0,a]$ and zero on $[1-a,1]$. A continuous linear interpolation suffices. A smooth interpolation is obtained by integrating a nonnegative smooth bump supported in the gap, dividing by its integral and subtracting from one.
+
+\pass{Every trajectory alternates}
+After the initial bit, each update is a forced flip. In an infinite alternating past the state at a zero is the normalized even-lag mass
+\[
+    Z^{-1}\sum_{j\ge1}(2j)^{-2}=\tfrac14 .
+\]
+At a one the state is $3/4$. The finite histories tend to these values on the corresponding phases by summability.
+
+There are exactly two compatible deterministic paths and their mixtures exhaust the compatible laws. The shift interchanges the two paths. Thus its only invariant probability gives them equal mass. This law is ergodic because the shift acts transitively. It fails mixing since the bit at an even gap equals the original bit.
+
+\pass{What the observer sees}
+\begin{itemize}
+\item With a fixed initial bit the sequence of state laws does not converge. The chronological histogram tends to $\tfrac12(\delta_{1/4}+\delta_{3/4})$.
+\item With a fair initial bit the individual laws converge to that same histogram. Yet even and odd times give different random point masses as hereditary kernels.
+\item Every hereditary extraction is eventually of one parity. Otherwise refine separately to each parity. Their limits are opposite on every trajectory and cannot agree.
+\end{itemize}
+This example has a unique stationary law and multiple compatible laws. The distinction explains why the shift argument in Theorem 4 needs assumptions.
+
+\pass{A contrasting response}
+Reverse the two plateaus. The latest bit is repeated forever. Every mixture of the constant paths is stationary, and precisely the two pure laws are ergodic. A single trajectory gives no information beyond one initial bit about the mixture weight.
+
+\cont{Independent bits still give dependent states}
+Take $k>1$, equal weights and $h(x)\equiv p$ with $0<p<1$. The update forces all newly drawn bits to be independent Bernoulli$(p)$, since the prediction is constant given every past. In a two-sided compatible law all bits are therefore independent. This gives a unique compatible law.
+
+Put $a_r=r^{-k}/\zeta(k)$. Its state marginal is the law of
+\[
+             X_0=\sum_{r\ge1}a_r U_{1-r}.
+\]
+The series converges absolutely. Independence gives
+\[
+ \E X_0=p,\qquad
+ \Var X_0=p(1-p)\frac{\zeta(2k)}{\zeta(k)^2}.
+\]
+For $d\ge1$ only equal bit indices survive after centering the product. Equating $1-r=d+1-s$ gives $s=r+d$, hence
+\[
+ \operatorname{Cov}(X_0,X_d)=p(1-p)\sum_{r\ge1} a_r a_{r+d}>0 .
+\]
+The covariance tends to zero by dominated convergence. It is positive at every finite lag. In particular the product law in H2 describes separated selected times, not neighbors in each observed window.
+
+\pass{Why deterministic sampling matters}
+Fix a positive length $m$. Independent disjoint blocks have probability $p^m$ of consisting entirely of ones. The probability that no such block occurs in $j$ trials is $(1-p^m)^j$, tending to zero. Repeating after every fixed starting time gives infinitely many such blocks almost surely. Intersect these events over all $m$.
+
+After the preceding selected time, wait for the end of a run of at least $m$ ones and select its last time. At this selected time $1-X_n\le\sum_{r>m}r^{-k}$ because the denominator is at least one. The selected states tend to one. Their histogram tends to $\delta_1$.
+
+This contradicts no deterministic H conclusion. The indices were chosen using the bits. In this equal-weight example even the states suffice, once both bits have appeared, by the same sign argument as in the inverse section. Indeed in finite time the missing coefficient mass $n^{-k}$ in the differenced sum multiplies $X_{n-1}$, so the subtracted quantity is strictly between zero and one after both bits occur.
+
+For deterministic choices Theorem 3 forces convergence to the actual state marginal. Its mean $p<1$ already separates it from the adaptively selected limit.
+\pg{An ergodic limit with a failing sampling rule}\label{sec:square}
+
+\take{An ergodic stable limit for centered paths need not give convergence in probability of the even-time average to the stationary mean. We keep continuous feedback and drop the probability floor.}
+
+\pass{An alternating sequence with occasional repeats}
+Set $W_i=1$. After the seed $U_1=0$, $U_2=1$, flip the bit at each step except at square times $j^2$ with $j\ge2$. At $j^2$, independently repeat the preceding bit with probability $1/j$ or flip it otherwise.
+
+Each repeat changes which parity carries the ones. We will implement this schedule with \emph{one continuous function of the state}.
+
+\pass{Assigning the feedback}
+For a word $u$ of length $m$ (possibly infinite), newest bit first, write
+\[
+ R_m(u,k)=\frac{\sum_{r=1}^m u_r r^{-k}}{\sum_{r=1}^m r^{-k}} .
+\]
+Let $A$ be the set of infinite words with at most one pair of equal neighbors. Any violation is visible in a finite prefix, so $A$ is closed.
+
+Choose $k>2$ so that finite words containing both bits have distinct states, all outside $R_\infty(A,k)$. The next page proves this is possible. On each reachable finite state with $m\ge2$ set
+\[
+ h(R_m(u,k))=1-u_1+(2u_1-1)\,p_{m+1},\qquad
+ p_t=\begin{cases}1/j&t=j^2,\ j\ge2,\\0&\text{otherwise}.\end{cases}
+\]
+On $R_\infty(A,k)$ set $h(R_\infty(u,k))=1-u_1$. This is unambiguous since $\zeta(k)<2$ gives the newest bit more than half the mass.
+
+\pass{Why this prescription is continuous}
+From any sequence of reachable words of increasing lengths extract a subsequence converging bit by bit. The limit $u$ belongs to $A$ because gaps between squares grow. Summability gives convergence of the states to $R_\infty(u,k)$, while $p_{m+1}\to0$ gives convergence of the probabilities to $1-u_1$.
+
+The infinite part of the graph is a continuous image of the compact set $A$. Thus the graph is compact. For convergent inputs all subsequential output limits must agree, giving continuity. Interpolate linearly across gaps and extend constantly at the ends. This preserves continuity even at a limit of distinct gaps, because their lengths tend to zero and both endpoint values approach the prescribed value there.
+
+\cont{Why the feedback assignments never conflict}
+The set $A$ is countable. Only the first bit and the possible repeat position need specifying. Each $R_m(u,k)$ is real analytic for $k>1$, since the series converge locally uniformly for complex exponents with real part above one and the denominator is positive on the real interval.
+
+A nonzero real analytic function on an interval has isolated zeros. If no forbidden equality holds identically, our countably many comparisons exclude at most countably many choices of $k>2$.
+
+\pass{Finite and infinite states}
+For $u\in A$ the signed series $\sum_{r\ge1}(2u_r-1)r^{-k}$ stays bounded as $k\downarrow1$ by the alternating series estimate after finitely many terms. The denominator tends to infinity. Thus $R_\infty(u,k)\to1/2$.
+
+No finite word of length $m$ gives $1/2$ at $k=1$. Otherwise
+\[
+ \sum_{r=1}^m (2u_r-1)/r=0 .
+\]
+Multiply by the least common multiple of $1,\ldots,m$. Exactly one term becomes odd, the one indexed by the largest power of two at most $m$. This contradicts zero.
+
+\pass{Two finite states}
+Write the two ratios as $S_n/H_n$ and $S_m/H_m$, with $n\le m$. If they agree identically, then $H_m S_n=H_n S_m$. We can compare coefficients of every $r^{-k}$ in these products. Indeed, in a finite identity $\sum_{r\ge a} c_r r^{-k}=0$, multiply by $a^k$ and send $k\to\infty$ to get $c_a=0$, then repeat. For $n=m$ cancel the denominators first to see that the words agree.
+
+Suppose $n<m$. Bertrand's postulate gives a prime $m/2<p\le m$. Put $x=p^{-k}$. By unique factorization, each $r^{-k}$ contains an unambiguous power of $x$. We can group the identity by these powers. Only the index $p$ contributes $x$ in either word, if present.
+
+If $p>n$, comparing the $x$ terms gives $S_n=bH_n$, where $b$ is the longer word's bit at $p$. This would force the shorter word to be constant.
+
+If $p\le n$, comparing $x^2$ terms shows that both bits at $p$ have the same value $b$. Put $D_i=S_i-bH_i$ for $i=n,m$. Neither $D_i$ involves $x$ because the terms at $p$ cancel. Now $H_m D_n=H_n D_m$, so comparison of the $x$ terms gives $D_n=D_m$. Since $H_n<H_m$, the common difference must vanish. Again this would force a constant word.
+
+\cont{A stationary two-cycle is the full stable limit}
+Let $y^0$ and $y^1$ be the two bi-infinite alternating paths with unit weights, with bit zero and one at the center respectively. Compute each state using its infinite past. The state at a zero is the mass of the even lags,
+\[
+ \frac{\sum_{r\ge1}(2r)^{-k}}{\zeta(k)}=2^{-k}.
+\]
+At a one the state is $1-2^{-k}$. Put $P=(\delta_{y^0}+\delta_{y^1})/2$.
+
+Both paths obey the update because the alternating past belongs to $A$. The shift interchanges the paths. Hence $P$ is stationary and ergodic, since an invariant event contains either both paths or neither. Each individual point mass is compatible and fails to be stationary. This is where the hypothesis on all compatible laws matters.
+
+\pass{The central bit forgets every fixed initial segment}
+Write $V_n=2U_n-1$. Each ordinary step multiplies the preceding sign by $-1$. At a square time $j^2$ the expected multiplier is $-(1-2/j)$. Independence gives, for fixed $m\ge2$,
+\[
+ \E[V_n\mid\F_m]=(-1)^{n-m}V_m
+       \prod_{m<j^2\le n}(1-2/j)\longrightarrow0 .
+\]
+Each factor is nonnegative and at most $\exp(-2/j)$. Since the harmonic sum diverges, the product tends to zero. Thus either central bit has conditional probability tending to $1/2$.
+
+\pass{Recovering a whole window}
+Fix an offset range $[-d,d]$ and a memory length $R$. The chance of a repeat anywhere from $n-d-R$ to $n+d$ tends to zero. Eventually the interval contains at most one square and its repeat probability tends to zero.
+
+Outside that event the bits in the window agree with $y^{U_n}$. The states also agree up to $2\sum_{r>R}r^{-k}$, since deleting the tail and renormalizing changes each weighted average by at most that tail mass. First take $n$ large, then $R$ large. Uniform approximation by finite-window tests gives
+\[
+ \E|f(Y_n)-f(y^{U_n})|\longrightarrow0
+\]
+for every continuous path test $f$. If $D$ is bounded and $\F_m$-measurable, the conditional bit calculation gives
+\[
+ \E[D f(y^{U_n})]\longrightarrow \E[D]\frac{f(y^0)+f(y^1)}{2}=\E[D]\,P f .
+\]
+Replacing $y^{U_n}$ by $Y_n$ costs a vanishing error. Approximation in $L^1$ by such $D$ proves stability for all bounded history variables.
+
+\cont{Computing the error at the even times}
+Put $c=1/2-2^{-k}>0$ and $J_i=2U_{2i}-1$. The window estimate and boundedness give
+\[
+ \|X_{2i}-1/2-cJ_i\|_2\longrightarrow0 .
+\]
+The triangle inequality bounds the $L^2$ error of the average by the average of these norms, which also tends to zero. We therefore need only the second moment of the average of the signs.
+
+\pass{Two even times}
+For $i<j$ write $a=\lfloor\sqrt{2i}\rfloor$ and $b=\lfloor\sqrt{2j}\rfloor$. An even number of ordinary flips would leave the sign unchanged. Each repeat in the interval reverses that prediction. Taking expectations over the independent coins gives, for $b\ge2$,
+\[
+ \E[J_iJ_j]=\prod_{r=a+1}^{b}\frac{r-2}{r}
+           =\frac{a(a-1)}{b(b-1)} .
+\]
+The product is one within a gap between squares. Otherwise write each factor as $[(r-2)/(r-1)]\cdot[(r-1)/r]$ and telescope both products. As $i/N\to x$ and $j/N\to y$ with $0<x<y\le1$, the ratio tends to $x/y$.
+
+\pass{Averaging the correlations}
+The diagonal contributes $1/N$. For the upper triangle put the value $\E[J_iJ_j]$ on the grid cell of side $1/N$ indexed by $(i,j)$ when $i<j$, and zero elsewhere. These functions are bounded by one and converge almost everywhere to $\ind_{\{x<y\}}x/y$. Thus bounded convergence gives
+\[
+ \lim_{N\to\infty}\E\left[\left(\frac1N\sum_{i=1}^N J_i\right)^2\right]
+ =2\int_0^1\int_0^y\frac{x}{y}\,dx\,dy
+ =\frac12 .
+\]
+\take{The stationary state mean is $1/2$, yet the fixed injection $i\mapsto2i$ gives
+\[
+ \lim_{N\to\infty}\E\left[\left(\frac1N\sum_{i=1}^N X_{2i}-\frac12\right)^2\right]
+ =\frac{(1/2-2^{-k})^2}{2}>0 .
+\]
+Boundedness also rules out convergence in probability to the stationary mean.}
+
+The coin at time four is fair. The later signs individually have mean zero. Persistent correlations cause the error. H still gives a further deterministic extraction from the even times, with path kernel $P$ by stability.
+
+For comparison, the ordinary average over \emph{all} times tends to $1/2$ on every allowed path. For fixed $R$, only $O(R\sqrt{N}+R)$ sites among the first $N$ have incomplete or nonalternating last $R$ bits. The two bits occur equally often up to $O(\sqrt N)$ by splitting at squares. Apply the window estimate elsewhere, then let $R\to\infty$.
+\cont{The even-time average has an arcsine limit}
+Let $Z$ have density
+\[
+  \frac{1}{\pi\sqrt{1-z^2}}\,,\qquad -1<z<1 .
+\]
+The average over the first $N$ even times converges in distribution to $1/2+cZ$.
+
+\pass{Pairing signs}
+It suffices to prove that $N^{-1}\sum_{i=1}^N J_i$ converges in law to $Z$, by the previous $L^2$ approximation. Expand a fixed moment of this average. Tuples with a repeated index or an index equal to one have proportion $O(1/N)$, so ignore them.
+
+Order the remaining indices. Each product of two successive signs depends only on the coins between their times. Disjoint pairs are therefore independent. For an odd moment leave the first sign unpaired. It is fair and independent of those later products, so the limiting moment is zero.
+
+For order $2d$, there are $(2d)!$ possible orderings. The same bounded grid argument gives the limit
+\[
+ (2d)!\int_{0<x_1<\cdots<x_{2d}<1}
+ \prod_{j=1}^d\frac{x_{2j-1}}{x_{2j}}\,dx_1\cdots dx_{2d}.
+\]
+Integrate from the smallest coordinates up. Each pair contributes the next factor $1/(2j)^2$, since
+\[
+ \int_0^t\int_0^v u^{2j-2}\frac{u}{v}\,du\,dv
+ =\frac{t^{2j}}{(2j)^2}.
+\]
+The limiting moment is thus $(2d)!/[4^d(d!)^2]$.
+
+\pass{Identifying the distribution}
+Substituting $z=\cos\theta$ into the proposed density gives a uniform angle on $[0,\pi]$. The odd moments vanish by symmetry. Integration by parts gives
+\[
+ \int_0^\pi\cos^{2d}\theta\,d\theta
+ =\frac{2d-1}{2d}\int_0^\pi\cos^{2d-2}\theta\,d\theta .
+\]
+Starting at $\pi$ and dividing by $\pi$ after iteration gives exactly the even moments above. All laws are supported on $[-1,1]$, where uniform polynomial approximation extends moment convergence to convergence against every continuous test.
+
+\pass{Harmonic sampling on the very same even times}
+For $q=1$ and fixed $0<\eps<1$, the mass on $i<(1-\eps)N$ is at most $(1+\log(1/\eps))/\log N$ by integral comparison. Elsewhere the pair formula gives $\E|J_i-J_N|^2\le 2\eps+o(1)$ uniformly. Jensen's inequality and then $\eps\downarrow0$ show the weighted sign average differs from $J_N$ by $o_{L^2}(1)$. The state approximation still holds after weighting because fixed initial terms lose their mass. Hence the new limiting law gives probability $1/2$ to each endpoint $2^{-k}$ and $1-2^{-k}$.
+
+\pg{What H3 and H4 measure in the forest}\label{sec:extra}
+Suppose $1<k<3/2$ and $h(x)=x$. Use either the finite start of Theorem 9 or a stationary mixture. Write $P$ for the selected rate in either case. Let $c$ be the probability that two independent lag draws from the same normalized weights land in one ancestral class, as on page 37.
+
+\pass{The variability remaining after the trajectory selects its rate}
+Theorem 9 or the stationary component result fixes the scalar kernel as $\nu_P$. In the moment formula for a single component the first two moments of its parameter are $P$ and $P^2$. Subtraction gives
+\[
+ \nu_P(x^2)-[\nu_P(x)]^2=cP+(1-c)P^2-P^2=cP(1-P).
+\]
+Here $0<c<1$. Drawing the same site twice has positive probability, and page 34 shows that different classes can be drawn.
+
+Apply the original H3 to a \emph{scalar H1a extraction} from any prescribed subsequence of the states. For a fixed deterministic injection of those selected values write $S_N(q)$ for their power-weighted mean minus $P$. For $0\le q<1/2$ the preceding computation gives
+\[
+ \sqrt N\, S_N(q)\Longrightarrow
+ \frac{1-q}{\sqrt{1-2q}}\sqrt{cP(1-P)}\,G ,
+\]
+where $G$ is an independent standard normal. At $q=1/2$ use $\sqrt{N/\log N}$ on the left and the factor $1/2$ in place of $(1-q)/\sqrt{1-2q}$. This is a direct substitution in H3. Theorem 8 alone supplies no central limit scaling on the original time axis.
+
+\pass{The uncertainty of the next bit}
+Put $e(x)=-x\log x-(1-x)\log(1-x)$ with zero endpoint terms. For each fixed $q<1$ in the sampling range, the H4 application L4 of the original notes gives, after further selection, complete convergence of the weighted realized log loss to $\nu_P(e)$. Indeed $h$ is the identity and all further hereditary kernels remain $\nu_P$.
+
+For $0<P<1$, the short-interval estimate on page 35 excludes endpoint atoms, giving $\nu_P(e)>0$. Strict concavity and positive variance give $\nu_P(e)<e(P)$. At $P=0,1$ both quantities vanish. Thus predicting with the state improves the limiting logarithmic risk over using the component rate alone. The latter benchmark follows by averaging the affine loss in the next bit at a fixed interior parameter $P$ under $Q_P$.
+
+\pg{Proof dependencies and limits of the conclusions}\label{sec:end}
+\pass{Where H enters}
+H1 is used to find a single deterministic extraction valid for complete empirical convergence across the sampling exponents. H2 supplies the conditional product interpretation along that extraction. Theorem 1 explains why stable convergence follows even from the weaker hereditary property. Theorem 8 states the additional hypotheses needed for our extension to arbitrary separated windows.
+
+\pass{Where the dynamics enter}
+Theorem 2 uses continuous transitions and summable memory. Theorem 3 uses conditional centering. Theorem 4 uses a probability floor and a square-summable bound on the modulus at adjacent shifts. Theorem 7 needs stationarity of the possible row limits. For identity feedback, the forest classification supplies this directly even without a probability floor.
+
+For $k\le1$ the constant state of the limiting window is a local description. Full trajectory convergence is a separate assertion. For $k>1$ no argument here equates a stable limit with convergence of the individual states in probability unless its scalar kernel is a point mass.
+
+\pass{Sources and standard tools}
+\begin{enumerate}
+\item \emph{Bernoulli processes with power-law memory. Convergence, hereditary limits and stationary laws.} Repository notes, 53 pages, commit \texttt{1aed434}. H1--H2 on pp.~4--7 are the starting results. Page 54 also uses H3 and the H4 application L4 as inputs. L1--L3 give the scalar and joint precedents. S6 gives the history formalism. I1--I12 give the original finite-seed identity theory, power comparison and stationary forest construction.
+\item \emph{Power-law memory. Records, comparison and uniqueness.} Repository supplement, commit \texttt{82e82b9}. The shift comparison here extends its Section 8. The prefix argument adapts its Section 13.1.
+\end{enumerate}
+We use standard results including compactness of probability laws on compact metric spaces, the martingale convergence theorems, Azuma and Hoeffding inequalities, the pointwise ergodic theorem, Stone--Weierstrass approximation and Bertrand's postulate. Proofs of the model-specific extensions are given in the text.
+
+\pass{What remains undecided}
+The arguments do not prove uniqueness for arbitrary uniformly positive Lipschitz feedback in $1<k\le3/2$. They do identify stationary restrictions on H kernels in that range. The hidden-weight identifiability result concerns exact laws. The consistency proof gives neither a computationally efficient estimator nor a convergence rate.
+\end{document}

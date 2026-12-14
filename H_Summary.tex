@@ -1,0 +1,160 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage[margin=1in,headheight=16pt,footskip=32pt]{geometry}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{sea}{HTML}{006962}
+\definecolor{shade}{HTML}{EAF5F3}
+\definecolor{rust}{HTML}{994022}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={Hereditary sampling and power-law memory. Research summary}]{hyperref}
+\usepackage{bookmark}
+\titleformat{\section}{\Large\bfseries\sffamily\color{sea}}{\thesection}{.55em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} POWER-LAW MEMORY \quad / \quad HEREDITARY SAMPLING}
+\fancyhead[R]{\small\sffamily\color{ink}Summary}
+\fancyfoot[L]{\small\sffamily\hyperlink{top}{Overview}\qquad\hyperref[sec:samp]{Sampling}\qquad\hyperref[sec:identity]{Identity feedback}\qquad\hyperref[sec:examples]{Examples}}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlist{leftmargin=1.6em,itemsep=3pt,topsep=4pt}
+\renewcommand{\baselinestretch}{1.06}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pass}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\take}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{shade}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\cont}[1]{\clearpage\subsection*{\color{sea}\sffamily #1}\pdfbookmark[2]{#1}{page\thepage}}
+\newcommand{\head}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\act}[1]{\textbf{\color{rust}#1}}
+\raggedbottom
+\begin{document}\color{ink}\hypertarget{top}{}
+{\color{sea}\sffamily\bfseries RESEARCH SUMMARY \quad / \quad FOUR PAGES}\par
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont What can one trajectory tell us?\par}
+{\large Hereditary sampling, stationary laws and power-law memory\par}
+
+\pass{The model}
+A new bit $U_{n+1}$ is one with probability $h(X_n)$ given its past. Its weight $W_{n+1}\in(0,1]$ is fresh, independent of the past and the bit jointly. The weights share one law $F$. The observed state is
+\[
+ X_n=\frac{\sum_{r=1}^n r^{-k}W_{n+1-r}U_{n+1-r}}
+           {\sum_{r=1}^n r^{-k}W_{n+1-r}}.
+\]
+
+\take{\head{The main move.} Apply H to the \emph{whole observation window} centered at a selected time. This keeps the order of nearby states, the preceding bits and the next draw. A histogram of isolated values loses those relationships.}
+
+\pass{Three levels of information}
+\begin{enumerate}
+\item \textbf{H gives an extraction.} Inside any deterministic time sequence, select a subsequence whose empirical distribution survives every fixed deterministic further selection. Its limiting law $K$ may depend on the trajectory. The mean $\E K$ is the corresponding ordinary distributional limit. \emph{Proofs, pp.\ 2--4.}
+\item \textbf{The model restricts $K$.} For $k>1$ and continuous $h$, each path kernel obeys the original transitions with the infinite past. We call this compatibility. Arbitrary diffuse deterministic samples approach the \emph{set} of compatible laws, even if they do not converge to one specific law. \emph{Pages 5--8.}
+\item \textbf{A regularity condition gives stationarity.} If $\delta\le h\le1-\delta$ for some $\delta>0$ and $h$ is Lipschitz, every compatible law is stationary. Hölder continuity of order $\beta>1/(2k)$ also suffices. In a stationary process satisfying these conditions, every H path kernel equals the trajectory's ergodic component. \emph{Pages 9--14.}
+\end{enumerate}
+
+\pass{The boundary at $k=1$}
+For $0\le k\le1$, fixed windows instead have a common frozen state $x$. Given $x$, their bits are independent with success probability $h(x)$. If the full state converges in probability to $L$, then $L=h(L)$. H alone does not prove that convergence. \emph{Pages 45--46.}
+
+\pg{Ergodicity and the exact sampling error}\label{sec:samp}
+\pass{Start with a stationary process}
+Use the entire path as the observation. A deterministic H kernel has the same value for almost every trajectory. The following three tests require no uniqueness assumption.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{.24\linewidth}p{.68\linewidth}@{}}
+\toprule
+\textbf{Property} & \textbf{Equivalent test using H kernels}\\
+\midrule
+Ergodicity & Averaging the time shifts of a kernel recovers the full stationary law almost surely.\\
+Weak mixing & At least one hereditary path kernel is deterministic.\\
+Mixing & Every hereditary path kernel is deterministic.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pass{Return to the original trajectory}
+Suppose $k>1$, $h$ is continuous and all compatible laws are stationary. Suppose also that centered paths $Y_n$ converge stably to $K$. This means the limiting expectations still hold after multiplying the test by any fixed bounded history variable. Equivalently all hereditary path kernels agree.
+
+Let $f$ be a continuous path observable, such as the central state. Use any deterministic weighted sample $M_a f=\sum_i a_i f(Y_{t_i})$ with distinct times and nonnegative weights summing to one. Draw a path $z$ from $K$ and write $C_z$ for its ergodic component.
+
+\take{\head{Exact error formula.}
+\[
+ \lim_{\eta\downarrow0}\ \sup_{\max a_i\le\eta}
+       \E|M_a f-Kf|^2
+   =\E\int (C_z f-Kf)^2\,K(dz).
+\]
+A long consecutive block taken far enough into the future attains this worst limiting error. H supplies sparse samples with zero limiting error.}
+
+If $K=wP_1+(1-w)P_2$ for two ergodic components, the contribution is $w(1-w)(P_1f-P_2f)^2$. Components with identical means can be invisible to a particular $f$.
+
+The error vanishes for \emph{all} continuous tests precisely when $K$ is almost surely ergodic. Equivalently, any fixed number of windows taken at increasingly late times with all gaps diverging have the conditional product limit from H2. The full proof also gives a formula for the entire state histogram in squared Wasserstein distance. \emph{Pages 15--19.}
+
+\pg{Identity feedback and an inverse problem}\label{sec:identity}
+\pass{All compatible laws when $h(x)=x$}
+For $k>1$ a site chooses an earlier site with probability proportional to its lag weight and copies its bit. Paths that meet share their subsequent ancestry. Under $Q_z$, each resulting class independently receives a Bernoulli$(z)$ label. Let $\nu_z$ be the resulting state marginal.
+
+\begin{itemize}
+\item For $1<k<3/2$, every compatible law is a unique mixture of the $Q_z$. Each $Q_z$ is mixing of all orders. For $0<z<1$ its state law has no atoms.
+\item For $k\ge3/2$, all compatible laws are mixtures of the all-zero and all-one bit paths with fresh weights. This describes two-sided laws. It does not assert eventual fixation of a finite-start trajectory.
+\end{itemize}
+
+\pass{A two-moment test for ergodicity}
+For $1<k<3/2$, fix $k$ and $F$. Draw two lag indices independently from the normalized random weights at one observation time. Let $c$ be the probability that they belong to the same ancestral class. Then $c<1$.
+
+If the stationary state law is $\nu$, write $s=\int x\,\nu(dx)$. Let $Z$ be the random success rate indexing its mixture. Then
+\[
+ \int x^2\,\nu(dx)-cs-(1-c)s^2=(1-c)\Var(Z).
+\]
+The left side is zero exactly for ergodicity. Higher moments recover the entire distribution of $Z$, so even the one-time marginal determines the marked law \emph{in this model}. The proof gives an exact test for which proposed marginals are possible. \emph{Pages 28--38.}
+
+\pass{What the initial seed selects}
+One starting bit forces the entire path to repeat it. With a prescribed mixed seed a random prediction $P$ survives. The stable path limit is $Q_P$ and a trajectory estimates $\nu_P$. Across trajectories the limit is $\E\nu_P$. For $k\ge3/2$, $P$ is binary. \emph{Pages 39--44.}
+
+For $1<k<3/2$, H3 on a scalar extraction gives a Gaussian mixture for the ordinary sample mean centered at $P$ and scaled by $\sqrt N$. Its conditional variance is $cP(1-P)$. The H4 log-loss limit is strictly below the entropy of the rate when $0<P<1$. \emph{Page 54.}
+
+\pass{What if only states are observed?}
+For general continuous feedback bounded away from zero and one, the stationary state path law identifies $k>1$, the weight law up to common scaling, and $h$ on the state support. The proof uses ratios of small states during nearly all-zero runs. A compact-class consistency result uses observed windows without assuming uniqueness. Identifiability gives no rapid finite-sample guarantee. \emph{Pages 20--27.}
+
+\pg{Examples that separate the conclusions}\label{sec:examples}
+\pass{One stationary law, two phases}
+With $k=2$ and equal weights, the latest bit has more than half the weight. Smooth feedback can therefore force every bit to flip. The limiting phases have states $1/4$ and $3/4$. The uniform distribution over the two paths is the unique stationary law. It is ergodic and periodic.
+
+With a fair starting bit, the individual state distribution converges to the equal mixture of those two values. But the even and odd hereditary kernels are opposite random point masses. With a fixed first bit, even convergence in distribution fails. \emph{Page 47.}
+
+\pass{Even independent draws give dependent states}
+For $h\equiv p$, equal weights and $k>1$, stationary draws are independent. Their overlapping averages still have strictly positive covariance at every fixed lag. Waiting adaptively for longer and longer runs of ones produces a histogram converging to $\delta_1$ even when $p<1$. H controls deterministic selections. \emph{Page 48.}
+
+\pass{One process, three sampling limits}
+For a suitable $k>2$, one continuous feedback can force flips at ordinary times and allow a repeat at time $j^2$ with probability $1/j$. The full centered paths converge stably to an ergodic alternating law. The example drops the probability floor and admits nonstationary compatible laws.
+
+Write $a=2^{-k}$ and $c=1/2-a$. The sampling exponent $q$ weights the observed states after selection and is separate from $k$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}p{.45\linewidth}p{.47\linewidth}@{}}
+\toprule
+\textbf{Sampling rule} & \textbf{Limiting law of the average}\\
+\midrule
+All times, equal weights & Point mass at $1/2$\\
+Even times, equal weights & $1/2+cZ$, with $Z$ arcsine on $[-1,1]$\\
+Even times, harmonic weights & Equal masses at $a$ and $1-a$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ordinary even-time mean has limiting mean-square error $c^2/2$. Thus an ergodic limit alone cannot justify unrestricted sampling. The proof constructs the feedback and calculates the limits on pp.~49--53.
+
+\take{\head{Status.} These are research arguments for review. General nonlinear uniqueness under a probability floor for $1<k\le3/2$ remains undecided here. The proof document lists the precise inputs on p.~55.}
+\end{document}
