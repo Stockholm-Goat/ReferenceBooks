@@ -1,0 +1,1173 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,xcolor,fancyhdr}
+\usepackage{titlesec,needspace}
+\usepackage[margin=0.95in,headheight=17pt,footskip=28pt]{geometry}
+\definecolor{ink}{HTML}{182D42}
+\definecolor{teal}{HTML}{006C68}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,pdftitle={Power-law memory: records, comparison and uniqueness}]{hyperref}
+\usepackage{bookmark}
+\titleformat{\section}{\large\bfseries\sffamily\color{teal}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{ink}}{\textcolor{teal}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=8000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} PROBABILITY \ \ / \ \ POWER-LAW MEMORY}
+\fancyhead[R]{\small\sffamily\color{ink}Research supplement}
+\fancyfoot[L]{\small\sffamily\hyperlink{top}{Overview}\quad\hyperref[sec:harmonic]{Harmonic memory}\quad\hyperref[sec:unique]{Uniqueness}\quad\hyperref[sec:short]{Shorter proofs}}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlist{noitemsep,topsep=3pt}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\kl}{\mathrm{kl}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\color{ink}\hypertarget{top}{}
+{\color{teal}\small\sffamily\bfseries RESEARCH NOTES \quad / \quad SUPPLEMENT TO R1}\par
+{\LARGE\bfseries Power-law memory}\\[4pt]
+{\Large Records, comparison and uniqueness}\par
+\textbf{Harmonic memory.} With fresh weights and $k=1$, the success fraction converges almost surely to a fixed point for every Lipschitz response. Sections~\ref{sec:model}--\ref{sec:harmonic} address the first question in R1, including intervals of fixed points.
+
+\textbf{Summable memory.} With $k>1$, uniform positivity and Lipschitz continuity, all two-sided compatible laws are stationary. Uniqueness holds for nonincreasing responses, nearby perturbations and several other classes. At $k=3/2$ distinct ergodic laws have separated success rates. The unrestricted second question remains unresolved.
+
+\textbf{Other results.} Section~\ref{sec:density} proves density bounds without uniqueness. Section~\ref{sec:short} gives shorter proofs for H1, S7, S8 and A2--A3. Labels refer to the repository notes \cite{notes}. These new arguments are for mathematical review.
+\tableofcontents
+\clearpage
+\section{Model and a useful record principle}\label{sec:model}
+
+Write $f_r=r^{-k}$ for $r\ge1$ and
+\[
+ A_t=\sum_{i=1}^t f_{t+1-i}W_iU_i,\quad
+ B_t=\sum_{i=1}^t f_{t+1-i}W_i,\quad X_t=A_t/B_t,\quad
+ D_t=\sum_{r\le t} f_r .
+\]
+Use the fresh weights of the notes, with $0<W_i\le1$, mean $\mu>0$, independent of the past and of the current bit jointly. After a finite seed take
+$U_i=\1_{\{V_i\le h(X_{i-1})\}}$ with independent uniform $V_i$, independent of the weights. This realizes the required law. A one-bit start is allowed. Set $g(x)=h(x)-x$. Throughout the divergent-memory arguments $h:[0,1]\to[0,1]$ is Lipschitz, with constant $L$.
+
+\textbf{Records.} If $S_t=\sum_{i=1}^t a_i$ is at a maximum over $[s,t]$, every suffix of $(a_{s+1},\ldots,a_t)$ has nonnegative sum. Consequently
+\[
+ \sum_{i=s+1}^t c_{t-i}a_i\ \ge\ c_{t-s-1}(S_t-S_s)
+ \quad\text{for }c_0\ge c_1\ge\cdots\ge0.
+\]
+This is summation by parts. At a minimum reverse the inequalities. We will use the same observation for integrals, by integration by parts or approximation with step functions.
+
+\begin{theorem}[Divergent memory, including the harmonic endpoint]\label{th:main}
+For $0\le k\le1$ there is a random $P$ with $X_t\to P=h(P)$ almost surely and in every finite $L^p$, $p\ge1$. Also $t^{-1}\sum_{i\le t}U_i\to P$ almost surely.
+\end{theorem}
+
+We use D1 of the original notes. In particular $B_t/D_t\to\mu$, the cluster set is an interval $[\ell,u]$, and
+\begin{equation}
+ X_t=D_t^{-1}\sum_{i\le t}f_{t+1-i}h(X_{i-1})+o(1)
+ \qquad\text{almost surely}. \label{eq:D1}
+\end{equation}
+An arbitrary $X_0$ changes only a negligible term. We first handle a point sometimes lost in fixed-point arguments. The proof below applies once every cluster point is fixed, even if the fixed points fill an interval.
+
+\begin{lemma}[No wandering along fixed points]\label{lem:fixed}
+For $0\le k\le1$, almost surely $[\ell,u]\subseteq\{g=0\}$ implies $\ell=u$.
+\end{lemma}
+\begin{proof}
+Let $\xi_i=U_i-h(X_{i-1})$ after the seed, zero on the seed. Define the linear noise response $Z_0=0$,
+\[
+ Z_t=B_t^{-1}\sum_{i\le t} f_{t+1-i}W_i(Z_{i-1}+\xi_i).
+\]
+It converges almost surely. Here are the precise dependencies on I2--I4 of the notes. Conditional on all weights the innovations remain bounded martingale differences. Substitution gives $Z_t=\sum_{i\le t} H_{t+1,i}\xi_i$, where $H$ is the backward hitting matrix of I2. I2 gives monotonicity down each column and I3 gives (N.2), both using only the weights. The two estimates of I4 therefore apply verbatim. For clarity, the recent part $t+1-i\le i^{3/4}$ has squared coefficient sum $O(\log^{-2}t)$ and vanishes by conditional Azuma and Borel--Cantelli. For the rest on $N\le i<2N$, $N$ dyadic, the squared sum is $O(N^{-1/8})$ uniformly in $t$. Rounding down to multiples of $N^{-2}$ costs at most $N^{-1}$, and there are $O(N^3)$ vectors since each coordinate jumps up once and then decreases. Azuma at $N^{-1/32}$ and a union bound give summable probabilities over the blocks. This proves uniform convergence of that series, whose individual columns converge. No identity-feedback assumption on $U$ is used.
+
+Write $Z_\infty=\lim Z_t$, $Y_t=X_t-Z_t+Z_\infty$, and $b_i=U_i-\xi_i-Z_{i-1}+Z_\infty$. Then
+\[
+ B_t(Y_t-x)=\sum_{i\le t} f_{t+1-i} W_i(b_i-x),
+ \qquad b_{t+1}=Y_t+g(X_t)
+\]
+after the seed for the second equality. If $\ell<x<u$ and the whole interval is fixed, $b_{t+1}-x$ has the weak sign of $Y_t-x$ eventually, with equality if $Y_t=x$. Indeed near $x$ the drift is exactly zero, and away from $x$ it is $o(1)$ since $g$ vanishes on the cluster set.
+
+A sufficiently late all-time maximum of $\sum_{i\le t}W_i(b_i-x)$ gives $Y_t\ge x$ by the record principle. It then remains a running maximum forever by induction. A minimum works the other way. Oscillation would thus bound both sides of the partial sums for each of two different interior $x$. Their difference is a nonzero multiple of $\sum_{i\le t}W_i\to\infty$, a contradiction.
+\end{proof}
+
+It remains to exclude $g>0$ anywhere in the interior of a nontrivial cluster interval. Reflection $U_i\mapsto1-U_i$, $h(x)\mapsto1-h(1-x)$ handles $g<0$. Continuity takes care of the endpoints. For a singleton, \eqref{eq:D1} gives the fixed-point identity immediately. Bounded convergence and the ordinary strong law for bounded martingale differences give the last assertions of Theorem~\ref{th:main}.
+
+\section{A shorter proof below the endpoint}\label{sec:sub}
+This replaces the regularity bootstrap and differentiated energy in D2--D2b. The argument uses only a vanishing residual and the continuity of translations of an integrable kernel. Fix $\lambda>L$ and put $G(x)=h(x)+\lambda x$, which is strictly increasing. For $0\le k<1$, put $\alpha=1-k$ and $x(t)=X_{\floor{e^t}}$. The cell comparison on page 13 gives
+\[
+ x(t)=(K*h(x))(t)+o(1),\qquad K(r)=\alpha e^{-r}(1-e^{-r})^{-k},\quad r>0.
+\]
+Convolutions here use earlier times. Indeed the exact cell masses at $t=\log n$ are $(r^\alpha-(r-1)^\alpha)/n^\alpha$, whose $\ell^1$ distance to $f_r/D_n$ is $O(n^{-\alpha})$. Translation continuity in $L^1$ of the kernel handles interpolation in $t$. In particular $|x(t+v)-x(t)|$ is uniformly small for large $t$ and small $|v|$.
+
+\textbf{An elementary positive filter.} There is a nonnegative kernel $J$ with $\int J=1/(1+\lambda)$ such that $J+\lambda J*K=K$. It is an $L^1$ limit of positive sums of $e^{-\beta r}$ with $\beta\ge1$. To see this, expand the binomial series for $K$ and take finite sums $K_m(r)=v^\top e^{-Dr}v$ with diagonal rates $D\ge I$ and squared components of $v$ equal to the expansion coefficients. For
+\[
+ J_m(r)=v^\top e^{-(D+\lambda vv^\top)r}v
+\]
+diagonalization gives the desired rates. Differentiating the product $e^{-D(r-s)}e^{-(D+\lambda vv^\top)s}$ and integrating gives $J_m+\lambda K_m*J_m=K_m$. Hence the inverse of $I+\lambda K_m*$ is $I-\lambda J_m*$ and has $L^1$ operator norm at most two since $\lambda\int J_m\le1$. Subtraction gives $\|J_m-J_j\|_1\le4\|K_m-K_j\|_1$. Passing to the limit proves the claim. Consequently
+\[
+ x=J*G(x)+o(1).
+\]
+Indeed the bounded residual tends to zero under $I-\lambda J*$. The value at an arbitrarily prescribed $X_0$ only matters in the remote past.
+
+\textbf{Two records suffice.} Suppose $\ell<c_0<c<u$ with $g(c_0),g(c)>0$. Write
+\[
+ S_b(t)=\int_{-\infty}^t e^s[G(x(s))-G(b)]\dd s .
+\]
+At a maximum over the whole past, including the value zero at $-\infty$, each exponential in $J_m$ gives a nonnegative contribution to $J_m*(G(x)-G(b))$, since its remaining weight $e^{(\beta-1)s}$ is increasing in $s$. Pass to $J$. For $b=c_0$ this forces $x(t)\ge c_0+g(c_0)/(1+\lambda)+o(1)$ at all late records. The record then persists forever. More explicitly $x$ is constant on right-hand cells, so $S_{c_0}$ increases to the next cell boundary, where the same inequality applies. This contradicts $\ell<c_0$. Thus $S_{c_0}$ is bounded above.
+
+Now $S_c(t)=S_{c_0}(t)-[G(c)-G(c_0)]e^t\to-\infty$. There are arbitrarily late $q$ with $x(q)$ close to $u$ and a fixed $r>0$ with $x>c$ throughout $[q-r,q]$, by the translation estimate. Minimize $S_c$ through $q$ at $s$, then maximize it on $[s,\infty)$ at $t$. As $q$ increases through those times, $s\to\infty$. Choose the window so $x$ stays uniformly above $c$ there. Then $s\le q-r$ and
+\[
+ (1+\lambda)e^q(t-s)\ \ge\ S_c(t)-S_c(s)
+ \ \ge\ S_c(q)-S_c(q-r)\ \ge\ a e^q\quad\text{if } t\le q
+\]
+for some fixed $a>0$. If $t>q$ then $t-s\ge r$. Thus the gap is bounded below in either case.
+
+Right derivatives give $x(s)\ge c$ and $x(t)\le c$. At $s$ each exponential contributes nonpositively to the centered convolution. At $t$ the old contribution is multiplied by $e^{-\beta(t-s)}\le e^{-(t-s)}$, and the contribution since $s$ is nonnegative by the maximum. Taking the $L^1$ limit and using the filtered equation gives
+\[
+ -\frac{g(c)}{1+\lambda}\ge x(t)-\frac{G(c)}{1+\lambda}
+ \ge e^{-(t-s)}\left(x(s)-\frac{G(c)}{1+\lambda}\right)+o(1)
+ \ge -e^{-(t-s)}\frac{g(c)}{1+\lambda}+o(1).
+\]
+The uniform positive gap makes this impossible. This proves the $k<1$ part by Lemma~\ref{lem:fixed}.
+
+\section{Harmonic memory}\label{sec:harmonic}
+Here $k=1$, $H_t=\sum_{r=1}^t1/r$, $H_0=0$, $f_j^0=1/(j+1)$ for $j\ge0$. All discrete convolutions below include the current index and use zero padding before index 1. Keep $\lambda>L$ fixed and $G=h+\lambda\,\mathrm{id}$.
+
+\textbf{Why a separate argument is needed.} A state can change by order one on a sublinear time interval. A uniform $o(1)$ error in \eqref{eq:D1} need not distinguish the two ends of a short excursion. We compare with an auxiliary process using the same weights and uniforms. Its recent memory is short enough to be contractive, and its older contribution can be replaced by its mean with polynomial accuracy. The difference of the two processes has little noise when they are close. This gives an estimate on the \emph{average excess} of a positive excursion. Lowering the comparison level a fixed number of times then forces the excursion to be longer than the observation window.
+
+\subsection{A discrete filter and the exclusion of long excursions}
+\begin{lemma}\label{lem:filter}
+For $\rho=\lambda/H_n$ let $b=b(\rho)$ be the convolution kernel with generating function
+\[
+ b(z)=\frac{F(z)}{1+\rho F(z)},\qquad
+ F(z)=\sum_{j\ge0}\frac{z^j}{j+1}=\frac{-\log(1-z)}{z}.
+\]
+The sequence $b_j$ is positive, decreasing and convex in the weak sense. For all large $n$,
+\[
+ b_j\le\frac1{j+1},\quad b_j-b_{j+1}\le\frac C{(j+1)^2},\quad
+ b_j\ge\frac{c_\lambda}{j+1}\quad(0\le j\le 3n),
+ \qquad
+ \sum_{j<n} b_j=\frac{H_n}{1+\lambda}+O(1).
+\]
+\end{lemma}
+\begin{proof}
+Approximate the uniform measure on $[0,1]$ by finite probability measures with support in that interval. Then the approximating $F$ has the form $v^\top(I-zD)^{-1}v$ for diagonal $0\le D\le I$, $\|v\|=1$. A rank-one inverse gives the approximating $b$ as
+$v^\top(I+\rho vv^\top-zD)^{-1}v$. Factoring out the positive square root of $I+\rho vv^\top$ and diagonalizing gives coefficients that are nonnegative mixtures of powers of numbers in $[0,1]$. Pass to the limit coefficient by coefficient. Now $b+\rho f^0*b=f^0$ gives the upper bound, and convexity bounds the first difference by averaging the preceding half of the differences.
+
+For $m\ge2$ put $z_m=1-1/m$. From $b_j\le1/(j+1)$ the sum through $m-1$ differs from $b(z_m)$ by $O(1)$, bounding the loss below $m$ by $\sum_{j<m}j b_j/m$ and the tail by a geometric sum. This gives the stated sum at $m=n$. For $2\le m\le C_0 n$,
+\[
+ b(z_{2m})-b(z_m)
+ =\frac{F(z_{2m})-F(z_m)}
+ {(1+\rho F(z_{2m}))(1+\rho F(z_m))}\ge c>0 .
+\]
+For any fixed $C_0$ the same $c$ works once $n$ is large enough, since $F(z_m)=\log m/(1-1/m)$ and the numerator tends to $\log 2$ and is positive. Indices $j<\eta m$ contribute at most $\eta$ to this difference, and $j>K m$ at most $C e^{-K/2}$ for $K\ge1$. Fix $\eta$ small and $K$ large. By decrease $b_{\floor{\eta m}}\ge c' /m$. Taking $m=\ceil{(j+1)/\eta}$, and $C_0$ sufficiently large, proves the lower bound.
+\end{proof}
+
+
+At each evaluation time $t$ set $\rho_t=\lambda/H_t$. Almost surely
+\begin{equation}
+ X_t=\frac1{H_t}\sum_{i=1}^t b_{t-i}(\rho_t)\,G(X_{i-1})+o(1).
+ \label{eq:filtered}
+\end{equation}
+Indeed $A=b(\rho_t)*(WU+\rho_t A)$ exactly, with $\rho_t$ frozen in the whole convolution. Replacing $W_i U_i$ by $\mu h(X_{i-1})$ has $o(H_t)$ error by Azuma and the bounded squared norm of $b$ (ignore the fixed seed). Also $\rho_t A_i=\lambda \mu X_{i-1}+o(1)$ uniformly on $t/2\le i\le t$ by D1, the ratio $H_i/H_t\to1$ there and vanishing increments. The earlier half costs $O(1)$ in the sum. Divide by $B_t\sim\mu H_t$.
+
+Work on the event that
+\[
+ \ell<v_0<v_-<v_+<u,\qquad g>0\text{ on }[v_0,v_+].
+\]
+It suffices to use rational choices. All constants below can be chosen deterministically on additionally requiring $u>v_++\delta$ for a fixed rational $\delta>0$. Choose a sufficiently small $\eps>0$ and put $M=\floor{n^{1-\eps}}$, $R_*=\ceil{n^{1-2\eps}}$. On this event, for all large $n$, every interval $I\subset[n-M,n+M]$ with $|I|\ge R_*$ satisfies
+\begin{equation}
+ |I|^{-1}\sum_{i\in I}G(X_{i-1})\le G(v_0)+\eta,\qquad
+ \eta=\tfrac14(G(v_-)-G(v_0))>0 .
+ \label{eq:long}
+\end{equation}
+Otherwise a maximum of the partial sums of $G(X_{i-1})-G(v_0)$ started just before $I$ occurs at an index $r$ at distance at least $\eta |I|/(1+\lambda)$ from that start. At $r$ the centered filtered contribution on this suffix is nonnegative. It remains so as long as subsequent inputs stay above threshold. At any $t\ge r$ the earlier terms have total kernel weight at most
+\[
+ \sum_{j\ge \eta R_* /(1+\lambda)+t-r-1}^{t-1} \frac1{j+1}
+ \le (2\eps+o(1))H_t ,
+\]
+uniformly, by integral comparison (the ratio of total time to suffix length is largest at $r$). Lemma~\ref{lem:filter} and \eqref{eq:filtered} now give $X_t\ge G(v_0)/(1+\lambda)-2\eps(1+\lambda)-o(1)>v_0$ by induction, if $2\eps(1+\lambda)^2<g(v_0)$. This contradicts $\ell<v_0$.
+
+Conversely, for infinitely many $n$, $X_n>v_++\delta$. For some fixed $\theta>0$ with $\theta<1-2\eps$, all $X_{i-1}$ on the last $\floor{n^\theta}$ indices through such an $n$ exceed $v_++\delta/2$. Indeed a shift by $d$ changes numerator and denominator by at most $2H_d$ each, and $B_t\sim\mu H_t$. Take $\theta$ sufficiently small. We next rule out the coexistence of these short high intervals and \eqref{eq:long}.
+
+\subsection{The reference process on a short memory window}\label{sec:reference}
+Fix $v\in[v_-,v_+]$, $n$ large and $H=H_n$. The construction uses the same innovations $(W_i,V_i)$, extended independently to all integer times. Extra uniforms can be supplied on the seed. Write $D=\floor{n^\sigma}$ with fixed $\sigma>0$ small enough that $H_D/H$ is small compared with $\mu/(1+L)$. For $m\in[0,1]$ define
+\begin{equation}
+ R_t(Y,m)=\left[\frac{\sum_{r\le D}W_{t+1-r}Y_{t+1-r}/r+\mu(Hv-H_Dm)}
+ {\sum_{r\le D}W_{t+1-r}/r+\mu(H-H_D)}\right]_{[0,1]} .
+ \label{eq:reference}
+\end{equation}
+Brackets denote projection. Put $Y_i^0=0$ and
+$Y_i^{j+1}=\1_{\{V_i\le h(R_{i-1}(Y^j,m))\}}$. The probability of disagreement at a fixed site between layers $j$ and $j+1$ is at most $\kappa^j$, where $\kappa=L H_D/[\mu(H-H_D)]<1/4$. Indeed, condition on the past, use the common uniform, and sum the preceding disagreement probabilities. For each fixed $m$ the layers therefore converge almost surely at every site. Their means are continuous in $m$ by induction, since a fresh uniform hits a specified threshold with probability zero. The bound is uniform in $m$, so their limiting mean is continuous. Choose a deterministic $m=m_n$ equal to this limiting mean by the intermediate value theorem. Let $Y$ denote the limit for this choice and $R_t=R_t(Y,m)$. The resulting reference is stationary, and passing to the limit in the finite update gives $Y_{t+1}=\1_{\{V_{t+1}\le h(R_t)\}}$ almost surely.
+
+\begin{lemma}[Accuracy of the reference]\label{lem:ref}
+Almost surely for all sufficiently large $n$, uniformly on $|t-n|\le M+2$,
+\begin{align}
+ Y_{t+1}&=\1_{\{V_{t+1}\le h(R_t)\}},\qquad R_t=v+o(1),\quad m=h(v)+o(1),\label{eq:Y}\\
+ B_t(X_t-R_t)&=P_t+O(n^{-c_0}),\quad
+ P_t=\sum_{i\le t,\,i\ge1}\frac{z_i+a}{t+1-i},
+ \quad z_i=W_i(U_i-Y_i),\quad a=\mu(m-v).
+ \label{eq:P}
+\end{align}
+Here $c_0>0$ is fixed. All exponents may be chosen uniformly over $v\in[v_-,v_+]$. The almost sure statements are needed only for finitely many specified $v$.
+\end{lemma}
+\begin{proof}
+Here is a concentration estimate that also handles the overlap of the reference windows. For finitely supported deterministic coefficients $c_i$,
+\begin{equation}
+ \Pp\left(\left|\sum c_i(W_iY_i-\mu m)\right|>r\right)
+ \le2\exp\left(-c\,r^2/\sum c_i^2\right).
+ \label{eq:concentration}
+\end{equation}
+First use any finite layer and center by its own mean. Reveal the independent pairs in increasing order. Couple two continuations differing only at the newly revealed site $s$. The expected absolute difference of $W_iY_i^j$ at $i\ge s$, conditional on either choice of the pair at $s$ and the common past, is bounded by $d_{i-s}$ for all layers, where
+\[
+ d_0=1,\qquad d_l=\sum_{r=1}^{\min(l,D)}
+ \frac{C_\mu(1+L)}{Hr}d_{l-r}\quad(l\ge1).
+\]
+Indeed a changed numerator contributes its weighted difference divided by a denominator at least $\mu(H-H_D)$, and a changed denominator contributes the same bound on the change of the clipped ratio, using that projection confines its output to $[0,1]$. Only site $s$ changes weight, so the factor for $d_0$ covers both terms. The updates after $s$ use the same fresh uniforms. Choose $\sigma$ so that the sum of the recursion coefficients is at most $1/2$. Then $\sum d_l\le2$. Each reveal changes the conditional expectation by at most $\sum_{l\ge0}|c_{s+l}|d_l$ and the sum of squares of these bounds is at most $4\sum c_i^2$ by Cauchy--Schwarz. For each finite layer only finitely many innovations are involved, so Azuma gives the estimate uniformly in the layer. Passing to the limit gives \eqref{eq:concentration}, using independence of $W_i$ and $Y_i$.
+
+Apply \eqref{eq:concentration} and the independent weight bound to the recent sums in \eqref{eq:reference}. Their centered errors are $O(\sqrt{\log n})$ uniformly in the window, by a union bound with sufficiently large constants. Hence $R_t=v+o(1)$, and projection is eventually inactive because $0<v_-\le v_+<1$. Stationarity, the exact update and bounded convergence give $m=h(v)+o(1)$. For lags $D<r\le t$ the squared coefficients sum to at most $1/D$. Thus replacing both older sums by their means costs $O(n^{-\sigma/4})$ uniformly, again by summable tail probabilities. Since $H_t-H=O(n^{-\eps})$, the denominator in \eqref{eq:reference} is $B_t+O(n^{-c_0})$ and its numerator is
+$\sum_{i=1}^t W_iY_i/(t+1-i)-aH_t+O(n^{-c_0})$ with $c_0=\min(\eps,\sigma/4)$. This proves \eqref{eq:P}.
+\end{proof}
+
+
+\subsection{Contacts of the transformed sums}\label{sec:contact}
+Use $\rho=\lambda/H$ throughout a window. For $i\ge1$ define the bounded variables
+\[
+ T_i=z_i+\rho P_i,\qquad
+ P_i=\sum_{j=1}^i b_{i-j}(\rho)(T_j+a).
+ \tag{*}
+\]
+The second equality is exact by the filter identity, since $P=f^0*(z+a)$. All bounds on $P_i,T_i$ used below are for $i\le2n$, where $|P_i|\le C H$ and $|T_i|\le C$. Let $I$ range over intervals inside $[n-M,n+M]$. Almost surely, eventually, uniformly in $I$,
+\begin{align}
+ \left|\sum_{i\in I}(z_i-\mu[h(X_{i-1})-h(R_{i-1})])\right|&\le C\sqrt{|I|\log n},\label{eq:mart}\\
+ \sum_{i\in I}|T_i|&\le \frac{C}{H}\sum_{i\in I}(|P_i|+|P_{i-1}|)
+       +C\big(|I|n^{-c_0}+\sqrt{|I|\log n}\big).
+ \label{eq:abs}
+\end{align}
+Indeed $z_i$ has conditional mean $\mu(h(X_{i-1})-h(R_{i-1}))$ and its absolute value has conditional mean $\mu |h(X_{i-1})-h(R_{i-1})|$ by the common uniform. Apply Azuma and a union bound over $O(n^2)$ intervals to both variables. Use \eqref{eq:P}, $B_t\sim\mu H$ and Lipschitz continuity for the second inequality. In particular for intervals of length at least any fixed positive power of $n$,
+\begin{equation}
+ \frac{1}{|I|}\sum_{i\in I} T_i
+ =\mu\left(\frac{1}{|I|}\sum_{i\in I}G(X_{i-1})-G(v)\right)+o(1)
+ \label{eq:mac}
+\end{equation}
+uniformly, since increments of $X$ vanish and $R_i=v+o(1)$.
+
+\begin{lemma}[Polynomial control at a contact]\label{lem:contact}
+There are $0<\beta<\theta/2$ and $c_1>0$ independent of $v$ such that, for $m_0=\floor{n^\beta}$ and $|s-n|\le M/2$, set
+\[
+ J_s=a\sum_{j=0}^{s-1} b_j+\sum_{i=1}^s b_{s-i+m_0}T_i .
+\]
+Almost surely for all sufficiently large $n$,
+\[
+ \sum_{i=s+1}^{s+m_0}T_i\ge0\ \Longrightarrow\ J_s\ge -O(n^{-c_1}),
+ \qquad
+ \sum_{i=s+1}^{s+m_0}T_i\le0\ \Longrightarrow\ J_s\le O(n^{-c_1}).
+\]
+\end{lemma}
+\begin{proof}
+Only the $T$ part is shifted in $J_s$. Shifting the constant part too would lose a term of order $\log m_0$. We give the local estimate in detail. Put
+\[
+ I_R=\{i:|i-s|\le R\},\qquad
+ Q=\sup_{m_0\le R\le M/4}\sqrt{m_0/R}\ \frac1{|I_R|}\sum_{i\in I_R}|P_i|,
+\]
+using integer radii. If $m_0\le R\le M/8$, \eqref{eq:abs} gives
+\begin{equation}
+ \frac1{|I_R|}\sum_{i\in I_R}|T_i|
+ \le C H^{-1}\sqrt{R/m_0}\, Q+C e_n,\qquad
+ e_n=n^{-c_0}+\sqrt{\log n/m_0}.
+ \label{eq:box}
+\end{equation}
+The extra index for $P_{i-1}$ is included by doubling $R$.
+
+
+For $m_0\le R\le m_0^2$, provided $m_0^2=o(M)$, we claim
+\begin{equation}
+ \frac1{|I_R|}\sum_{i\in I_R}|P_i-J_s|
+ \le C\log(2R)\big(H^{-1}\sqrt{R/m_0}\,Q+e_n\big)+C R/M .
+ \label{eq:local}
+\end{equation}
+To verify it, the constant parts differ by $O(R/n)$ by the upper bound for $b$. For sources $j\in I_{2R}$ in $(*)$, summing over $i$ first costs at most $\sum_{l\le3R} b_l=O(\log(2R))$ per source, so use \eqref{eq:box}. For the corresponding part of $J_s$, group $s-j$ into $[0,m_0]$ and dyadic shells out to $2R$. A shell of radius $r$ costs at most $C/r$ times the sum of $|T_j|$ in $I_r$, using the shift on the first shell. This gives the same bound. For $s-j>2R$ the kernel difference is at most $CR/(s-j)^2$ by Lemma~\ref{lem:filter}. Sum shells of radii $r$ doubling from $2R$, with \eqref{eq:box} whenever $2r\le M/8$. The factors $R/r$ make even the terms growing as $\sqrt r$ summable geometrically. Beyond that use $|T_j|\le C$ for a total $O(R/M)$. Sources to the right of $I_{2R}$ do not enter either sum.
+
+For larger $R>m_0^2$ the bound on $P_i$ costs $O(H/\sqrt{m_0})$ in $Q$. For smaller $R$ multiply \eqref{eq:local} by $\sqrt{m_0/R}$ and use the triangle inequality. Thus
+\[
+ Q\le |J_s|+C\beta Q+O(n^{-c_2})
+\]
+for some $c_2>0$ once $2\beta<1-\eps$. Constants multiplying $\beta$ are independent of small $\beta$, since $\log(2m_0^2)/H\le3\beta$ eventually. Choosing $\beta$ small, absorbing, and applying \eqref{eq:local} at $R=m_0$ gives
+\[
+ \frac1{m_0}\sum_{i=s+1}^{s+m_0}
+ \big(|P_i-J_s|+|P_{i-1}-J_s|\big)
+ \le C'\beta |J_s|+O(n^{-c_3})
+\]
+with $c_3>0$. Finally \eqref{eq:mart} and \eqref{eq:P} give
+\begin{align*}
+ \left|\frac H{m_0}\sum_{i=s+1}^{s+m_0}T_i-\lambda J_s\right|
+ &\le \frac{\lambda}{m_0}\sum_{i=s+1}^{s+m_0}|P_i-J_s|
+ +\frac{L(1+o(1))}{m_0}\sum_{i=s+1}^{s+m_0}|P_{i-1}|
+ +O(n^{-c_1})\\
+ &\le (L+C''\beta+o(1))|J_s|+O(n^{-c_1})
+\end{align*}
+for some $c_1>0$, decreasing the exponent to absorb powers of $\log n$. Take $\beta$ small enough that $L+C''\beta<\lambda$. This proves both implications. All estimates were simultaneous in the contact time $s$.
+\end{proof}
+
+
+\subsection{Enlarging an excursion finishes the proof}\label{sec:enlarge}
+For a level $v$ suppose $(p,q]$ lies in $[n-M/8,n+M/8]$ and
+\[
+ \sum_{i=p+1}^q T_i\ge \gamma(q-p),\qquad
+ q-p\ge n^{\theta/2}
+\]
+with fixed $\gamma>0$. By \eqref{eq:long} and \eqref{eq:mac} all intervals of length at least $R_*$ in the big window have strictly negative $T$ sum, uniformly bounded away from zero after division by length. Let $S$ denote partial sums of $T$, $l_0=n-\floor{M/3}$, $r_0=n+\floor{M/3}$. Take $s$ minimizing $S$ on $[l_0,q]$ and $t$ maximizing $S$ on $[s,r_0]$. Then
+\[
+ q-s<R_*,\quad d=t-s<R_*,\quad
+ S_t-S_s\ge S_q-S_s\ge\gamma(q-p).
+\]
+Since $T$ is bounded, $q-s$ and $d$ both exceed $m_0$ eventually. There is room on the right of $t$ for $m_0$ terms. Lemma~\ref{lem:contact} yields $J_t-J_s\le O(n^{-c_1})$.
+
+On the other hand $a=\mu(m-v)>0$ eventually, so the constant part of $J$ increases. The indices $s<i\le t$ give at least $b_{d-1+m_0}(S_t-S_s)$ by the record principle. For $l_0<i\le s$ the change in coefficient is
+$-(b_{s-i+m_0}-b_{s-i+m_0+d})$. The parentheses are nonnegative and decreasing with lag by convexity. All suffix sums through $s$ are nonpositive on this interval, so this change contributes nonnegatively. For $i\le l_0$ the absolute cost is at most $Cd/M$ by the first-difference bound since $s-l_0\ge M/8$ for large $n$. Consequently
+\begin{equation}
+ \frac{c_\lambda}{2d}(S_t-S_s)\le O(n^{-c_1}+d/M)=O(n^{-c_4}),
+ \qquad c_4=\min(c_1,\eps)>0 .
+ \label{eq:grow}
+\end{equation}
+In particular $d\ge c\gamma n^{c_4}(q-p)$. This estimate is the reason for working at polynomial accuracy.
+
+Fix an integer $K>2/c_4$ and $K$ distinct decreasing levels from $v_+$ to $v_-$. All exponents have been chosen independently of this finite list. At the top level, the short high interval following \eqref{eq:long} satisfies the starting inequalities by \eqref{eq:mac}. After each step use $(s,t]$ as the next interval. Its previous $T$ sum was positive, and at the lower level its average increases by
+$\mu[G(v_{\rm old})-G(v_{\rm new})]+o(1)>0$
+by \eqref{eq:mac}. Thus a common $\gamma>0$ works after taking the minimum over finitely many gaps and the initial margin. Each interval stays within $O(KR_*+n^\theta)=o(M)$ of $n$. Every step enlarges length by at least $n^{c_4/2}$ eventually, contradicting $d<R_*<n$. This rules out the specified event. Countably many rational intervals and reflection now prove Theorem~\ref{th:main}.
+
+\textbf{Choice of constants.} Fix the rational level interval and the margin for the high values first. Choose $\eps$ for the long-interval contradiction, then $\theta$ for the shift bound, then $\sigma$ for the reference contraction. Finally choose $\beta$ for the contact estimate. One may take $c_1=c_2=c_3=c_4=\min(c_0/2,\beta/4)$ in those estimates, since $2\beta<1-\eps$ and powers of $\log n$ are absorbed by the spare exponents. Only then is the number of levels fixed.
+
+\textbf{Quantifiers and dependency check.} The auxiliary root is deterministic for each $n,v$. All concentration bounds precede the choice of contacts or high times. Only finite intersections for the levels and countable intersections for the rational data are used. A proof on the enlarged space with extra innovations yields the original almost sure statement by taking the marginal. Neither uniform positivity of $h$ nor a positive lower bound on $W_i$ entered this proof. The two old results used are D1 and the weight-only estimates of I2--I4.
+
+
+\clearpage
+\section{Separation and uniqueness at the critical exponent}\label{sec:unique}
+
+In the rest of the paper $k>1$ unless otherwise stated. A \emph{compatible} law is a law of pairs on $\mathbb Z$ obeying the transitions and freshness at every time, using infinite histories. Write
+\[
+ B_t=\sum_{r\ge1} r^{-k}W_{t+1-r},\quad
+ X_t=\frac{\sum_{r\ge1}r^{-k}W_{t+1-r}U_{t+1-r}}{B_t},
+ \quad T_j^{\rm tail}=\sum_{r>j}r^{-k},\quad Z_k=\zeta(k).
+\]
+The stationary set $\mathcal S$ is nonempty by S6. We use standard stationary ergodic decomposition. Its components are compatible because invariant events are measurable modulo null sets in the past (approximate by cylinders, then shift them into the past). The transition and weight identities can thus be conditioned on the invariant field, using a countable determining class. Throughout this section $h$ is $L$-Lipschitz with $0<\delta\le h\le1-\delta$. All inverse moments of $B_t$ are finite, since the lag of the first weight at least some fixed $w>0$ with positive probability has geometric tails.
+
+\begin{theorem}[Separation of success rates]\label{th:sep}
+Let $k=3/2$. Define
+\[
+ \mathcal I=\sup_{\pi\in\mathcal S}\E_\pi
+ \frac{\ell_h(X_0)^2}{B_0^2 h(X_0)(1-h(X_0))},
+ \qquad
+ \ell_h(x)=\lim_{\eta\downarrow0}\lip(h;[x-\eta,x+\eta]\cap[0,1]).
+\]
+For any two distinct stationary ergodic compatible laws with success probabilities $p_1,p_2$,
+\begin{equation}
+ \mu^2 (p_1-p_2)^2\mathcal I\ \ge\ 2.
+ \label{eq:sep}
+\end{equation}
+In particular there are at most $1+\floor{\mu\,\osc(h)\sqrt{\mathcal I/2}}$ ergodic laws. A sufficient test for stationary uniqueness using only the input parameters is
+\begin{equation}
+  \mu^2\osc(h)^2 L^2\,\E[B_0^{-2}] < 2\delta(1-\delta).
+ \label{eq:criterion}
+\end{equation}
+Here $\osc(h)=\max h-\min h$. For $C^1$ feedback $\ell_h=|h'|$. Section~\ref{sec:density} proves a refinement using $|h'|$ almost everywhere even for Lipschitz feedback.
+\end{theorem}
+
+Indeed $p_i=\E_i h(X_0)$ and the reciprocal moment uses only the weight law. With equal weights, $h(x)=1/2+0.1\sin(20\pi x)$ satisfies \eqref{eq:criterion}, since $(0.2)^2(2\pi)^2<2(0.4)(0.6)\zeta(3/2)^2$. Its Lipschitz constant exceeds six. The theorem concerns stationarity. We give criteria for all compatible laws below.
+
+The proof adapts the geometric block idea of Berger, Conache, Johansson and Öberg \cite{BCJO}. Three changes matter here. We wait for typical pasts, compare both block laws with their common midpoint transition rule, and estimate the time to a target length by a finite expected-cost calculation. These changes let the bound use the actual difference of the two success rates and accommodate arbitrarily small fresh weights.
+
+
+\subsection{The block calculation}\label{sec:blocks}
+Let $d=|p_1-p_2|$. For a history ending at time zero write $A_i(j),B_i(j)$ for its old contributions at time $j$ under law $i$, using coefficients $(j+r)^{-k}$ at sites $1-r$, $r\ge1$. By the backward ergodic theorem and freshness,
+\[
+ \frac{(A_i(j),B_i(j))}{T_j^{\rm tail}}\longrightarrow(\mu p_i,\mu)
+ \quad\text{almost surely}.
+\]
+Indeed summation by parts writes each normalized tail as a convex average of backward sample means whose mass on fixed lengths vanishes. For $\eta>0$ choose $m_*$ so that under each law the event that both coordinates are within $\eta$ at \emph{every} $j\ge m_*$ has probability greater than $7/8$. Call such a past good for its respective law.
+
+Start with two good pasts. Suppose $m\ge m_*$ common appended pairs end in a weight at least $w>0$ with $\Pp(W\ge w)>0$. We compare the next $(K-1)m$ pairs, $K\ge2$ an integer. Evaluate both predictions $p_j,q_j$ after $j$ common appended pairs in total, $m\le j<Km$. Write $x_j,y_j$ for their states and $B_j^{(1)}$ for the first full denominator. Only the original histories differ, so
+\begin{equation}
+ |x_j-y_j|\le (\mu d+4\eta)T_j^{\rm tail}/B_j^{(1)} .
+ \label{eq:tailcontrast}
+\end{equation}
+This follows by subtracting the two old numerators and then subtracting $y_j$ times the old denominator difference.
+
+Let $P,Q$ be the block laws and let $R$ produce common continuations with success probabilities $u_j=(p_j+q_j)/2$ and the usual fresh weights. With $E_R$ denoting expectation under this law put
+\[
+ V_m=\sum_{j=m}^{Km-1} E_R\frac{(p_j-q_j)^2}{u_j(1-u_j)}.
+\]
+For fixed $K$, uniformly in the indicated histories and common suffixes,
+\begin{equation}
+ \limsup_{m\to\infty} V_m\ \le\
+ 4(\mu d+4\eta)^2 \mathcal I\log K .
+ \label{eq:V}
+\end{equation}
+
+Here are details to justify using $\mathcal I$ even for nonstationary continuations. All moments of $1/B_j^{(1)}$ are bounded uniformly under $R$, by counting back to the most recent weight at least $w$, using the guaranteed weight at time $m$ if necessary. In particular $\sum_{j=m}^{Km-1}E_R|p_j-q_j|^3=O(m^{-1/2})$. Mix the distributions of the first history seen at time $j$ with weights proportional to $1/j$ for $m\le j<Km$. Every subsequential limit on the compact past space is stationary and compatible. To verify this, in any fixed last window, all weights are new except for a fraction tending to zero of the mixing mass. The limiting weights are i.i.d., so the denominator is positive almost surely. For a continuous test of the past, one extra true transition instead of the midpoint changes its expectation by $O(m^{-1/2})$ by \eqref{eq:tailcontrast}. Shifting the mixing weights one step costs $O_K(1/m)$ in total variation, including endpoints (one may append one extra update). The true transition is continuous wherever the denominator is positive by the summable tails. Passing the resulting invariance identity to the limit, as in S6, proves the assertion.
+
+In this mixture $y_j-x_j\to0$ in probability and $u_j-h(x_j)\to0$ in probability. The squared secant slope of $h$ between $x_j,y_j$ (set it to zero for coincident points) has upper limit at most $\ell_h(x)^2$ whenever both points approach $x$. More formally include that bounded slope as a coordinate of the mixed laws. Every limit is supported on this inequality by the definition of local Lipschitz constant. The denominator and state pass to the limit by almost sure continuity, and inverse squares are uniformly integrable by the preceding moment bound. Thus the limsup of the mixed expected squared slope divided by $(B_j^{(1)})^2u_j(1-u_j)$ is at most $\mathcal I$. The argument works along any sequence of admissible starts, proving uniformity. Now $j(T_j^{\rm tail})^2\to4$ and $\sum_{m\le j<Km}1/j\to\log K$, giving \eqref{eq:V}.
+
+
+\textbf{From the midpoint to an actual match.} Write $D_P=\log(dR/dP)$ and likewise $D_Q$. Conditional log likelihood increments under $R$ have means
+\[
+ \kl(u_j,p_j),\ \kl(u_j,q_j)
+ \ \le\ \frac{(p_j-q_j)^2}{8u_j(1-u_j)}+C_\delta |p_j-q_j|^3
+\]
+by Taylor expansion on $[\delta,1-\delta]$. Their centered sums are martingales of second moment at most $C_\delta V_m$ since individual log ratios are $O_\delta(|p_j-q_j|)$. The common bound on both predictable sums, Cauchy--Schwarz and Jensen give
+\begin{align}
+ 1-\|P-Q\|_{\TV}
+ &= E_R \exp[-\max(D_P,D_Q)]\notag\\
+ &\ge \exp\{-V_m/8-C_\delta\sqrt{V_m}-o(1)\}.
+ \label{eq:mid}
+\end{align}
+This uses the common mass directly and avoids squaring a lower bound on affinity.
+
+If \eqref{eq:sep} fails, choose $\eta>0$ so that $(\mu d+4\eta)^2\mathcal I/2<1$. Choose $K$ large, then $m_0\ge m_*$ sufficiently large. Equations \eqref{eq:V} and \eqref{eq:mid} give, for every $m\ge m_0$, a probability at least $p>1/K$ of matching the block \emph{and} ending in a weight at least $w$. Indeed the term of order $\log K$ in the negative log bound has coefficient strictly less than one, and the last weight is independent of all the other block coordinates. Couple that last weight separately, at the fixed cost factor $\Pp(W\ge w)$. One can realize the common mass by sampling from the smaller of the two densities, allocating the residuals separately.
+
+\subsection{Reaching a large block without an infinite-mean renewal theorem}
+Start the two chains under their respective stationary ergodic laws. Whenever starting a new attempt, wait until both pasts are good, generating ordinary steps while waiting. Attempt a common block of length $m_0$ ending in a weight at least $w$. By common uniforms and weights this has probability at least $p_0=(2\delta)^{m_0}\Pp(W\ge w)>0$. After success, grow the matched length from $m_i=m_0K^i$ to $m_{i+1}$ by the preceding coupling. After failure, consume the entire sampled block before beginning a new attempt. Thin declared successes by auxiliary coins to probabilities exactly $p_0$ and $p$, respectively, conditional on each block start. Each marginal uses its correct future law, since each entire block is drawn with the true marginal conditional law given the histories at its start. This also follows by induction for any fixed finite horizon, truncating the last block when needed.
+
+For clarity take a separate construction for each target $m_j$ and continue with ordinary draws once it has been reached. Every wait ends almost surely. In fact the fraction of times when at least one past is bad has limsup at most $1/4$, by the two marginal ergodic theorems. Counting only active steps, the expected cost through the target is
+\[
+ \frac{m_0+p_0\sum_{i=0}^{j-1}p^i(K-1)m_i}{p_0p^j}\le C m_j
+\]
+by conditioning on successive attempts, since $pK>1$. With probability at least $3/4$ the active cost is at most $4C m_j$. The expected number of bad times in the first $\ceil{10C m_j}$ steps is at most one quarter of that horizon by the two fixed marginal probabilities. Markov bounds the chance of more than half bad times by $1/2$. Thus with probability at least $1/4$ there is an exactly matching interval of length $m_j$ within that deterministic horizon.
+
+This contradicts ergodicity of two distinct laws. Choose a bounded finite-window observable separating them. The centered partial sums of either marginal are $o(t)$ almost surely, so the maximum absolute centered sum up to time $\ceil{10C m_j}$ is $o(m_j)$ in probability. On the matching interval all but a bounded number of the observable values coincide. The two means must therefore agree. This proves Theorem~\ref{th:sep}.
+
+
+\clearpage
+\section{A count criterion for nonincreasing feedback}\label{sec:decreasing}
+This section works for every $k>1$ and every allowed weight law. It proves uniqueness among all compatible laws. By S6 and S8 this gives uniform loss of the starting history in terminal state law and weighted complete empirical convergence without extraction. Keep uniform positivity and Lipschitz continuity.
+
+Given an arbitrary past of positive weights and bits, force the next bit to be $b\in\{0,1\}$, give it a fresh weight, and then apply the rule for the next $j-1$ steps. Let $C_j(b)$ denote the expected total number of successes in these $j$ steps, including $b$. Define
+\[
+ D(n)=\sup_{\rm past,\ 1\le j\le n}|C_j(1)-C_j(0)|.
+\]
+The supremum can use arbitrary infinite valid histories. There is no conditioning on the forced bit's weight.
+
+\begin{theorem}[Count sensitivity]\label{th:count}
+If $D(n)=O(n^\beta)$ for some $0\le\beta<k-1$, there is just one compatible law. If $h$ is nonincreasing, then $0\le C_j(1)-C_j(0)\le1$ for all histories and lengths. Hence such feedback satisfies the conclusion without any smallness condition on $L$. Moreover, in that case every compatible law has $\operatorname{Var}(\sum_{i=1}^n U_i)=O(n)$.
+\end{theorem}
+
+\subsection{Rank coupling for the forced bit}
+Generate weights from two independent i.i.d.\ streams, one for successes and the other for failures. Within one chain, use the next unused weight of the appropriate stream after each bit has been drawn. Each marginal has fresh weights. Two copies can share these streams and the uniforms for the subsequent bits. Each copy separately consults only its own already consumed entries. No conditioning on the joint revealed weights is needed.
+
+Force a one in copy $A$ and a zero in $B$ and start both streams at the forced site. If the counts since that site satisfy $N_A\ge N_B$ through a time when they tie, each success of a given rank in $A$ occurred no later than its counterpart in $B$, and each failure no earlier. Since their rank weights agree at a tie, $A$ has no greater weighted success mass and no smaller failure mass, including the identical old past. Therefore $X^A\le X^B$, so $h(X^A)\ge h(X^B)$. A common uniform prevents crossing, and unit steps prevent crossing away from a tie. This proves the lower bound on the difference of expectations.
+
+Now use fresh forced-site weights separately and start the shared streams \emph{after} the forced site. Compare only the subsequent counts. If $N_A\le N_B$ through a tie, the later successes and earlier failures in $A$ give $X^A\ge X^B$. The forced site reinforces both inequalities irrespective of the two forced weights. The order persists by induction. Adding the forced bit proves the upper bound. These two couplings need not be the same.
+
+
+\subsection{Replacing one conditional transition at a time}
+For two deterministic histories ending at a cut, let $a_j,b_j$ denote the differences of their old numerator and denominator contributions after $j$ more steps. These use coefficients $(j+r)^{-k}$ at old lag $r\ge1$. Let $p_j,q_j$ be their predictions on the same appended prefix of length $j$ generated by the first rule. Denote expectation over that prefix by $E_1$. For $q=1,2$,
+\begin{equation}
+ E_1|p_j-q_j|^q\le C_q(|a_j|^q+|b_j|^q)+C e^{-cj}.
+ \label{eq:old}
+\end{equation}
+Indeed divide $|a_j|+|b_j|$ by the first denominator and multiply by $L$. On an appended weight at least $w$ the inverse denominator is bounded by a power of the age of the last such weight divided by $w$, with uniformly bounded moments. The event of no such weight has exponentially small probability, where we bound the prediction difference by one. This also covers $j=0$.
+
+Let $M_n$ be the conditional expected number of successes in $n$ future steps. The two starting histories satisfy
+\begin{equation}
+ |M_n^{(1)}-M_n^{(2)}|\le D(n)\sum_{j=0}^{n-1} E_1|p_j-q_j|.
+ \label{eq:hybrid}
+\end{equation}
+To prove this, use the first rule for the initial $j$ steps and the second rule thereafter, where the second rule uses its own old past and the common appended data. In changing $j$ to $j+1$, the expected total changes by the expectation of $(p_j-q_j)$ times the forced-bit difference for the remaining $n-j$ sites under the second rule. The common prefix counts cancel. Summing proves the claim.
+
+If the two histories differ only at their last pair, $|a_j|+|b_j|\le2(j+1)^{-k}$, so \eqref{eq:old}--\eqref{eq:hybrid} bound their expected future count difference by $C D(n)$. Thus for a fixed initial history the martingale of conditional expectations of the total future count $N_n$ obtained by revealing successive pairs has increments bounded by $1+C D(n)$, including the newly revealed bit. Orthogonality gives
+\begin{equation}
+ \|N_n-M_n\|_2\le C\sqrt n\,D(n).
+ \label{eq:var}
+\end{equation}
+Here $D(n)\ge1$ from $j=1$.
+
+
+\subsection{A fluctuation bound uniform over compatible laws}
+Take independent copies from any two compatible laws, possibly the same one. Let $F(n)$ be the supremum of $\|N_n-N'_n\|_2$ over the two laws and all cuts. Trivially $F(n)\le n$. If $\beta\ge1/2$, then $k>3/2$ and the trivial bound below already suffices. Otherwise put $b=1/2+\beta<1$.
+
+Whenever $F(r)\le C r^\alpha$ for $1/2\le\alpha\le1$, the difference of the sums of $WU$ on the last $r$ old sites has $L^2$ norm at most $\mu F(r)+C\sqrt r$. This is because $(W_i-\mu)U_i$ are martingale differences. The corresponding weight difference costs only $C\sqrt r$. Summation by parts and the triangle inequality therefore give
+\begin{equation}
+ \|a_j\|_2+\|b_j\|_2\le C\sum_{r\ge1}(j+r)^{-k-1}r^\alpha
+ \le C'(1+j)^{\alpha-k}.
+ \label{eq:Abel}
+\end{equation}
+Combining \eqref{eq:old} for $q=1$, \eqref{eq:hybrid}, and \eqref{eq:var} with this estimate yields
+\[
+ F(n)\le C n^{1/2+\beta}
+       + C n^\beta\sum_{j=0}^{n-1}(1+j)^{\alpha-k}.
+\]
+For $\beta<1/2$ this improves $\alpha$ to $\max(b,\alpha-(k-1-\beta))$, since a logarithm when $\alpha=k-1$ is absorbed by $\sqrt n$. Starting at one, finitely many iterations give $F(n)=O(n^b)$. In all cases we have an exponent $\alpha<k-1/2$, including $\alpha=1$ when $k>3/2$. For $\beta=0$, independent copies of one law now give the variance assertion.
+
+\subsection{Why bounded information forces a unique compatible law}\label{sec:KL}
+Conditional on the two independent old histories, the relative entropy of the two $n$-step laws is at most
+\[
+ [\delta(1-\delta)]^{-1}\sum_{j<n} E_1 |p_j-q_j|^2
+\]
+by factoring the likelihood and using $\log x\le x-1$ for Bernoulli relative entropy. Averaging over old histories and using \eqref{eq:old} for $q=2$ and \eqref{eq:Abel} gives a uniform bound, since $2(\alpha-k)<-1$. The two unconditional laws on the same finite window obey the same bound by the log-sum inequality, or by including both histories as auxiliary variables and projecting. The bound holds for every window, regardless of its origin.
+
+For completeness, this excludes distinct compatible laws. If $P,Q$ are two, put $R=(P+Q)/2$. For every cut, $dP/dR$ is measurable modulo null sets in the past because the conditional laws of the entire future given the past are identical. This follows first on past times future cylinder events using the past density, then by extension. If the density were nonconstant, a nontrivial threshold event and its complement would give two mutually singular compatible laws by conditioning $R$. The event can be approximated in $R$-probability by finite-window events, whose probabilities under these two laws tend to one and zero. Their binary relative entropies diverge, contradicting the uniform bound. This proves Theorem~\ref{th:count}.
+
+
+\section{Small perturbations of nonincreasing responses}\label{sec:open}
+The rank argument also gives a perturbation result. The neighborhood is in the uniform norm \emph{within} a Lipschitz class. No assumption on the sign of the perturbed derivative is made.
+
+\begin{theorem}\label{th:near}
+Fix $k>1$, a fresh weight law and a uniformly positive, nonincreasing Lipschitz response $h_0$. For each finite $L_*$ there exist $e>0$ and $A<\infty$ such that every $h$ with $\lip(h)\le L_*$ and $\|h-h_0\|_\infty<e$ has $\sup_n D_h(n)\le A$. Thus Theorem~\ref{th:count} applies, even for nonmonotone perturbations.
+\end{theorem}
+\begin{proof}
+Shrink $e$ initially to maintain a common probability floor $\delta>0$. Suppose the assertion fails. Choose $h$ along a sequence converging uniformly to $h_0$ and horizons $N$ with $A=D_h(N)\to\infty$. By possibly shortening $N$ to an attaining length, choose a past and forced-bit pair with expected count difference at least $A/2$ in absolute value at length $N$. To be precise, choose a length realizing more than half the supremum and replace $A$ by $D_h$ at that length, which still diverges. Hence $N\to\infty$.
+
+\textbf{Reference paths.} Start from this common past and force one or zero at time 1. Use the first rank coupling for the base rule $h_0$, including the forced sites in the streams. Let $\mathcal H_t$ denote each resulting history through $t$. At every $t\ge1$ the total count difference is nonnegative and has mean at most one by the two rank comparisons. Weighted success sums on $[1,t]$ differ by at most the count difference, since the shorter list of success weights is an initial segment of the longer one. The same holds for failures. Thus on \emph{any} subinterval the expected absolute difference of weighted success sums, and likewise of weighted failure sums, is at most two. The difference over any earlier common past is zero.
+
+We also need the fluctuation bound for two \emph{independent} copies of one forced branch under $h_0$, given the fixed past. On every later interval of length $r$, the $L^2$ differences of count and weighted sums are $O(\sqrt r)$ uniformly in the starting history. To see this, repeat the bootstrap \eqref{eq:Abel}--\eqref{eq:var} with $\beta=0$, taking the supremum over all windows after the forced site and all common pasts. In an old suffix, the part before the forced site cancels, the forced pair costs at most two, and the remaining interval uses that same supremum. The conditional laws after the cut are the ordinary base rules. This proves the asserted estimate also for suffixes containing the forced pair.
+
+\textbf{A normalized value along a reference path.} Write $V_l(\mathcal H)$ for the expected next $l$ successes under $h$, with $V_0=0$. On each reference branch set
+\[
+ Y_t=\frac{\sum_{i=1}^t U_i+V_{N-t}(\mathcal H_t)}{A},\qquad 1\le t\le N.
+\]
+All martingale statements here use the filtration of just that branch. Its conditional drift per step has absolute value at most $\xi=\|h-h_0\|_\infty$ by the definition of $A$ and the Bellman identity for $V$. The difference of the two expectations at time one has magnitude at least $1/2$.
+
+
+Fix a large integer $M<N$. On either branch,
+\begin{equation}
+ \sqrt{\operatorname{Var}(Y_M)}
+ \le C\left(\sqrt M/A+1+\sum_{r=1}^M r^{1/2-k}
+                     +M^{3/2-k}\right).
+ \label{eq:smallenergy}
+\end{equation}
+Indeed compare to an independent copy. The count term uses the preceding fluctuation estimate. For $V_{N-M}/A$, \eqref{eq:hybrid} cancels the factor $A$. Use \eqref{eq:old} with $q=1$ and Abel summation as in \eqref{eq:Abel} with the sharper old suffix bound $C\sqrt{\min(r,M)}$. Summing first over $j\ge0$ costs at most $C r^{-k}$ per suffix of length $r$, and summing over $r>M$ gives the last term. All constants are uniform. After taking the sequence limit the right side is $o(\sqrt M)$ as $M\to\infty$ for every $k>1$.
+
+\textbf{A short common continuation costs little.} Fix a block length $r$ first. Subtract the predictable drifts from $Y$ between times 1 and $M$ to get a martingale. The sum of the expected squared increments over the disjoint blocks of length $r$ starting at $1,1+r,\ldots$ through $M$ is at most $2\operatorname{Var}(Y_M)+2M^2\xi^2$ for the corrected process, by orthogonality. Adding back the drifts costs at most $r\xi$ per block in $L^2$. Averaging over these blocks for the two branches together gives a common deterministic start $t$ with
+\[
+ \sum_{\text{branches}}\E|Y_{t+r}-Y_t|^2
+ \le C\frac{r}{M}\left(\sum_{\text{branches}}\operatorname{Var}(Y_M)+M^2\xi^2\right)+C r^2\xi^2
+\]
+for $M\ge2r+2$. This bound tends to zero in the order first along the sequence, then $M\to\infty$ at fixed $r$.
+
+Keep the rank-coupled prefixes through $t$, discard all future stream entries and append the same $r$ zeros with the same new independent weights on both branches. For each marginal this replacement law given its prefix has density at most $\delta^{-r}$ relative to its true $h_0$ continuation. Thus by Cauchy--Schwarz the expected absolute change between $Y_t$ and the replaced value $\widetilde Y_{t+r}$ still tends to zero in the indicated order. In particular the difference of the two replaced expectations has limiting lower magnitude at least $1/2$, since the drift up to $t$ costs at most $M\xi$ on either branch.
+
+But the counts through $t+r$ differ in expectation by at most one before normalization. In \eqref{eq:hybrid} for the remaining $V$ terms after the common block, the old signed suffix estimates of the rank coupling now give
+\[
+ \E|a_j|+\E|b_j|\le C(r+j+1)^{-k}.
+\]
+Indeed the discrepancy vanishes on the common block, and the more remote partial sums have expected absolute value bounded by a constant. The geometric denominator estimate in \eqref{eq:old} can here use all $r+j$ new weights, independent of the earlier prefixes, since the $r$ weights were resampled afresh. Hence
+\[
+ \E|\widetilde Y_{t+r}^{\,1}-\widetilde Y_{t+r}^{\,0}|
+ \le A^{-1}+C\sum_{j\ge0}\big((r+j+1)^{-k}+e^{-c(r+j)}\big).
+\]
+The sum tends to zero with $r$. Choose $r$ large, then $M$ large, then go far enough along the sequence. This contradiction proves the theorem.
+\end{proof}
+
+
+\clearpage
+\section{A uniform margin above Lipschitz constant one}\label{sec:margin}
+\begin{theorem}\label{th:margin}
+For fixed $1<k\le3/2$, $\delta>0$ and any fixed fresh weight law, there is $\eta>0$ such that every $h$ with $\delta\le h\le1-\delta$ and $\lip(h)\le 1+\eta$ has a unique compatible law. The constant can depend on the weight law. No monotonicity is required.
+\end{theorem}
+
+At $\lip(h)=1$ the direct bound on the expected discrepancy has no strict contraction. We give details because the random weights selected by a backward path do not generally have the original i.i.d.\ law.
+
+\subsection{A strict gain at a finite configuration}
+For the transition at $t$ use the notation $q_t(j)=j^{-k}W_{t-j}/B_{t-1}$. Fix a positive support point $a$ of the weight distribution. We will choose $r$ large and require $W_{t-1},\ldots,W_{t-r}$ all in a small neighborhood of $a$. Call this event $G_t$. There is a constant $\gamma>0$, independent of $h$ with $\lip(h)\le3/2$, such that the following inequality holds for a synchronous pair of histories. Given all weights let $p_t$ be their probability of a mismatch at $t$. With $1\le L'\le3/2$ any upper bound on $\lip(h)$,
+\begin{equation}
+ p_t\le L'\sum_{j\ge1}q_t(j)p_{t-j}
+          -\gamma\,\1_{G_t}\,q_t(r)p_{t-r}.
+ \label{eq:loss}
+\end{equation}
+For use with two compatible laws, couple their histories through some initial cut conditional on a common full weight sequence and run both forward using common uniforms independent of the weights and initial histories. Each marginal is correct by freshness. We use \eqref{eq:loss} only when the last $r$ transitions are generated after the cut, and then send the cut to $-\infty$ for any fixed finite number of backward steps. Equivalently a two-sided synchronous joining exists by taking a weak limit of these couplings with uniforms included. The transition rule passes to the limit since denominators are positive and fresh uniforms hit the thresholds with probability zero. Each finite past is independent of the future innovations, so the same holds on conditioning on all weights for future uniforms.
+
+\textbf{Available positions of common bits.} On $G_t$ let $w_r=q_t(r)$. For arbitrarily small fixed $\tau>0$, choose $r$ and the neighborhood so that $\sum_{j\ge r}q_t(j)<\delta/20$ and, for any shift $z$ between zero and this tail, the set
+\[
+ z+\left\{\sum_{1\le j<r} q_t(j)e_j:e_j\in\{0,1\}\right\}
+ \quad\text{is within }\tau w_r\text{ of every point in }
+ [\delta/4,1-\delta/4].
+\]
+Here is the finite mesh argument. First set the last $r$ weights to $a$ and work before normalization, dividing out $a$. For $m=\floor{r/2}$ the subset sums of $j^{-k}$ through $m$ have gaps bounded by
+$\max_{j\le m}(j^{-k}-\sum_{j<l\le m}l^{-k})_+=O(m^{-k})$,
+by adjoining terms in reverse order. Indeed the infinite tail strictly exceeds $j^{-k}$ for every $j$, since
+$\int_{j+1}^\infty x^{-k}\dd x>j^{-k}$ in this range. For large $j$ the terms through $3j$ already suffice and the finitely many small $j$ are covered eventually.
+
+
+In $m+1,\ldots,r-1$ take full groups of $2J$ consecutive terms and pair the two halves of each group at distance $J$. Select one term per pair. Switching from the smaller to the larger one pair at a time gives a chain of subset sums with mesh $O_k(Jr^{-k-1})$ and span at least $c_kJr^{-k}$ by the mean value theorem. Choose $J$ fixed so this span covers the preceding gap bound. Adding the chain to the first subset sums gives a mesh $o(r^{-k})$ except for omissions at the two outer ends of total length $O_k(r^{1-k})$. The unspecified tail, even divided by $a$, tends uniformly to zero, so the stated central interval is covered after normalization. Strict slack in the mesh bound allows a small perturbation of the finitely many weights, uniformly in the remaining tail because denominators stay bounded below.
+
+\textbf{Finding a loss.} Condition on the two histories through a mismatch at $t-r$ and all weights. There is probability at least $\delta^{r-1}$ of appending any prescribed common string of $r-1$ bits. On these strings the absolute state difference $d$ is fixed. If $d\le w_r/2$, the triangle bound $L'\sum q_t(j)|U_{t-j}-U'_{t-j}|$ exceeds the prediction difference by at least $w_r/2$. Otherwise $w_r/2<d<\delta/20$. Some attainable lower endpoint $y$ has
+\[
+ |h(y+d)-h(y)|\le(1-\delta/20)d .
+\]
+Indeed, if all fail this inequality, approximate the ideal starts $\delta/4+j d/2$ through $1-\delta/4-d$ by the mesh with $\tau=\delta/1000$. Each ideal increment then has absolute value at least $(1-\delta/10)d$. Consecutive signs must agree provided $L'\le 3/2$, since the difference of consecutive increments is at most $L'd$. The even-indexed increments telescope to an absolute change at least $(1-\delta/10)(1-\delta/2-d)>1-2\delta$, impossible. Thus a prescribed common string yields slack at least $\delta w_r/40$. Off that string the usual triangle bound always holds. Taking expectations proves \eqref{eq:loss} with $\gamma=\delta^r/40$, for $1\le L'\le3/2$.
+
+
+\subsection{Why the backward walk encounters enough gains}
+Follow $t_0>t_1>\cdots$ by drawing the lag from $q_{t_i}$ given all weights. At $G_{t_i}$ mark the step for killing if the jump is $r$ and an independent coin of probability $\gamma/2$ succeeds. Continue sampling the walk even after a mark. Iterating \eqref{eq:loss} gives
+\[
+ \E p_{t_0}\le (L')^n\,\Pp(\text{no mark in the first }n\text{ steps}),
+\]
+because $L'\gamma/2\le\gamma$ and all conditional mismatches are at most one. For constant weights each step already has a uniform positive chance of a mark. We prove an exponential bound for the general case as well.
+
+Reveal weights down to the current site $t_i$, including it, and reveal the path so far. For each previously visited $t_j$ let $m_j$ be the first length $m\ge1$ such that at least half of the $m$ weights immediately preceding $t_j$ are at least $w$, where $w>0$ will be small. These lengths are finite almost surely. A trial is eligible at $i$ if all $m_j\le t_j-t_i$ for $j<i$ and
+\[
+ \sum_{j<i}m_j^{k-1}(t_j-t_i)^{-k}\le K .
+\]
+Eligibility is known at revelation time, including the failure to find a short enough length. At an eligible trial the conditional density of unobserved weights relative to their i.i.d.\ law is proportional to the product of the previous path transition probabilities. All preceding jump numerators have already been revealed. The denominator at $t_j$ is at least $(w/2)m_j^{1-k}$. Changing the next $r$ as yet unrevealed weights just below $t_i$ changes its value by at most $r(t_j-t_i)^{-k}$. Thus the log of the density changes by at most $2rK/w$, even with all still earlier weights fixed. The conditional probability of $G_{t_i}$ is at least $e^{-2rK/w}\Pp(W\text{ lies in the chosen neighborhood})^r>0$. On this event $q_{t_i}(r)$ is uniformly positive. Consequently the conditional chance of a mark is bounded below by a fixed $c>0$.
+
+It remains to show that with exponentially high probability at least half of the first $n$ indices are eligible. Among those satisfying the length requirement the number failing the sum bound is at most $n/4$ for large fixed $K$, since for each $j$
+\[
+ \sum_{d\ge m_j}m_j^{k-1}d^{-k}\le C_k
+\]
+and the distances to later sites are distinct. If at least $n/4$ indices fail the length requirement, the intervals of lengths $m_j-1$ immediately preceding the visited sites cover at least $n/4$ distinct sites. In these intervals more than half the weights are below $w$. Greedily selecting a longest remaining interval and deleting all that meet it produces disjoint intervals of total length at least $n/12$, since each deletion lies in the triple enlargement of the chosen interval.
+
+
+For a fixed path under the original i.i.d.\ weights the probability of such intervals is at most
+\[
+ \sum_{l\ge n/12}2^{n+l} 2^l \rho^{l/2},\qquad \rho=\Pp(W<w).
+\]
+Indeed encode the lengths by a weak composition of $l$ over $n$ potential starting sites and take a union bound on small-weight subsets in the disjoint intervals. This bound decays with arbitrarily large exponential rate as $w\downarrow0$. To pay for the path selection use the estimate of A2. For a prescribed jump $d$ from $v$,
+\[
+ q_v(d)\le H_v(d)=
+ \min\left(1,\frac{d^{-k}}{\sum_{j=1}^{d}j^{-k}W_{v-j}}\right),
+ \qquad \|H_v(d)\|_2\le C_0 d^{-k}.
+\]
+Use a fixed positive anchor threshold independent of $w$ and its geometric waiting time to obtain the second estimate. The $H$ factors for a prescribed path use disjoint blocks. By Cauchy--Schwarz, summing its probability with the bad event over all paths costs at most $(C_0 Z_k)^n$ times the square root of the preceding i.i.d.\ bound. Choose $w$ small enough to make the result exponentially decreasing.
+
+Finally test at eligible indices greedily separated by at least $r$ steps. All earlier trial outcomes are known when the next one is selected, since each jump is at least one. The probability of having and surviving $l$ such trials is at most $(1-c)^l$ by conditioning at each successive trial, without conditioning on how many will occur. If half the indices are eligible there are at least $\floor{n/(2r)}$ such trials. The probability of no mark is therefore at most $C e^{-c'n}$ with $c'>0$ independent of $L'\in[1,3/2]$. Taking $1+\eta<\min(3/2,e^{c'})$ and sending $n\to\infty$ proves Theorem~\ref{th:margin}.
+
+
+\subsection{A rate uniform over histories}
+In fact after reducing $\eta$ if necessary, two arbitrary starts can be coupled with
+\[
+ \Pp(U_n\ne U'_n)+\E|X_n-X'_n|\le C n^{1-k}
+\]
+after $n$ fresh steps. This rate has the right order for the class. With equal weights and $h(x)=\delta+(1-2\delta)x$ for $0<\delta<1/2$, the monotone coupling of all-one and all-zero pasts keeps all future differences nonnegative. The expected state difference is at least $T_n^{\rm tail}/Z_k$ from the old sites alone.
+
+To prove the upper bound, use common future uniforms and weights, padding the weights at nonpositive times by an auxiliary i.i.d.\ sample. Denote the padded denominator before site $t$ by $B^*_t$ and form $q_t$ from it. In both predictions replace all old bits by zeros and use these common padded weights. Each change of state costs at most $2T_{t-1}^{\rm tail}/B^*_t$, by subtracting the two ratios using the padded denominator. Conditional on the weight sequence set $p_s=0$ for $s\le0$ and use the actual mismatch probabilities for $s>0$. For $t>r$ the row bound \eqref{eq:loss} holds with additional error $C t^{1-k}/B^*_t$. Indeed apply the secant argument to padded predictions on the actual future bit strings. A forced string still has probability at least $\delta^{r-1}$ under the actual rules. The Lipschitz error of the two replacements is then added back.
+
+Let $J_i$ be the backward distance from the $i$th visited site to the first preceding weight at least some fixed $w_0>0$ of positive upper-tail probability. The bias from the walk satisfies
+\[
+ \Pp(J_i>l)\le(C_0 Z_k)^i \Pp(W<w_0)^l .
+\]
+For each prescribed path the disjoint $H_v(d)$ bounds above use weights only down to and including its final site. The $l$ preceding weights are independent of these bounds. Sum over all jumps. Splitting this tail at $l=C(i+1)$ with $C$ sufficiently large gives $\E J_i^{2k}\le C'(1+i)^{2k}$. Since $1/B^*_{t_i}\le J_i^k/w_0$, Cauchy--Schwarz with the no-mark estimate yields
+\[
+ \E\left[\frac{\1_{\{\text{alive at step }i\}}}{B^*_{t_i}}\right]
+ \le C(1+i)^k e^{-c'i/2}.
+\]
+
+Start at $n>2r$ and expand the row inequality along the walk until a mark or the first jump of size at least $n/[4(i+1)^2]$ on step $i=0,1,\ldots$. Before that jump the site exceeds $n/2$ because $\sum_{i\ge0}1/[4(i+1)^2]<1/2$. The expansion stops in finitely many steps since eventually the jump threshold is below one. At each alive step the additive error is at most $C n^{1-k}/B^*_{t_i}$. Conditional on the full weights and path and coins through arrival at the current site, the chance that the next jump crosses the threshold is at most $C n^{1-k}(1+i)^{2(k-1)}/B^*_{t_i}$ by the power tail. Bound $p$ by one after such a jump. Multiplying these costs by at most $(L')^{i+1}$ and summing gives $O(n^{1-k})$ in expectation if $L'<e^{c'/2}$. The same argument bounds the expected state difference by using a first row with no mark or feedback factor, since the padded state discrepancy is bounded by $\sum q_{n+1}(j)p_{n+1-j}$ in conditional expectation. The no-mark estimate after omitting the first test follows from the identical eligible-trial argument with one fewer trial. This proves the rate.
+
+\section{Why every compatible law is stationary}\label{sec:shift}
+The following observation upgrades Theorem~\ref{th:sep} and any stationary uniqueness result for this model to uniqueness among \emph{all} compatible laws. In general chains of complete connections such a step need not be valid \cite{BCJO}.
+
+\begin{theorem}[Shift comparison]\label{th:shift}
+For every $k>1$ and uniformly positive Lipschitz $h$, every two-sided compatible law is stationary. Its completed remote-past field equals its invariant field, modulo null sets. In particular each ergodic compatible law is mixing of all orders.
+\end{theorem}
+\begin{proof}
+Let $\theta$ denote the shift with $(\theta x)_t=x_{t+1}$. For any compatible $P$, start a comparison of $P$ and $\theta_*P$ at an arbitrary cut $s$. Use one sample of $P$ to supply both pasts, one ending at $s$ and the other at $s+1$, reindexed to the same cut. Generate the new futures using fresh common weights and uniforms. The shifted past was used only for initialization, so both marginal laws are correct.
+
+After $j$ common appended sites, the old numerator difference has absolute value at most $(j+1)^{-k}$. Indeed in
+\[
+ \sum_{r\ge1}(j+r)^{-k}(z_{s+1-r}-z_{s+2-r}),\qquad z_i=W_iU_i ,
+\]
+the positive and negative coefficient masses after reindexing are both $(j+1)^{-k}$ and $z_i\in[0,1]$. This also holds for $z_i=W_i$. Conditional on the fresh weights and given a match so far, the next mismatch probability is thus at most
+\[
+ e_j=\min(1-2\delta,\,2L(j+1)^{-k}/B_j^{(1)}),
+\]
+where the denominator includes the first old past and new weights. As in \eqref{eq:old}, $\sum_{j\ge0}\E e_j\le C$ uniformly, using the floor bound before the first large weight. Consequently the probability of an entire common future is at least
+\[
+ \E\prod_{j\ge0}(1-e_j)\ \ge\ \exp(-C/(2\delta))>0.
+\]
+This follows from $\log(1-u)\ge-u/(2\delta)$ on the indicated range and Jensen. Hence $P$ and $\theta_*P$ cannot be singular, since every finite window can be placed after a cut and singularity would give finite-window events separating the laws arbitrarily well.
+
+
+To turn overlap into equality, put $R=(P+\theta_*P)/2$. If the laws differ, some threshold event $A$ of $dP/dR$ separates their probabilities. As in Section~\ref{sec:KL}, $A$ belongs modulo $R$ to every past. Both $A$ and $\theta^{-1}A$ therefore belong modulo $P$ to every past, using $\theta_*P\ll R$ and shifting the cut by one. Since their $P$ probabilities differ, one of their two one-sided differences $B$ has positive probability. The law $Q=P(\,\cdot\mid B)$ is compatible, but $Q$ and $\theta_*Q$ give $A$ probabilities zero and one in some order. This contradicts the overlap just proved for every compatible law.
+
+If $A$ is a completed remote-past event of positive probability, the same conditioning gives a stationary law $P(\,\cdot\mid A)$. Its density with respect to stationary $P$ is shift invariant, so $A$ is invariant modulo $P$. The reverse inclusion was noted above. For an ergodic law the remote past is thus trivial. Conditional expectations of a bounded local test given increasingly remote pasts converge in $L^1$ to its mean by reverse martingale convergence. In a product of bounded local tests with diverging successive gaps, condition the last factor on the past containing all the earlier factors and repeat. Cylinder approximation extends this to bounded measurable tests.
+\end{proof}
+
+\begin{corollary}
+At $k=3/2$ there are only finitely many extreme compatible laws. Each is determined among them by its success rate. Under \eqref{eq:criterion}, all the uniform loss-of-memory and complete empirical convergence conclusions of S6 and S8 hold. For every $k>1$ in the setting of Theorem~\ref{th:shift}, even without uniqueness, the distance between the laws of two successive terminal windows with a fixed length tends to zero in the weak topology uniformly over starting histories.
+\end{corollary}
+\begin{proof}
+Use ergodic decomposition and Theorem~\ref{th:sep} for the first two assertions and S6--S8 for the third. For the last assertion a violating sequence of increasingly distant starts would have a compatible two-sided subsequential limit by S6, contradicting stationarity of that limit. The same reasoning works for continuous state tests by almost sure positivity of the limiting denominators.
+\end{proof}
+
+
+\subsection{A finite certificate for a given response at $k=3/2$}\label{sec:certificate}
+Take equal weights and write $Z=\zeta(3/2)$. Here is a finite way to apply the separation result even if \eqref{eq:criterion} fails. For each last-$m$ word $w$ in newest-first order, the possible states lie in
+\[
+ [a(w),a(w)+\tau_m],\qquad
+ a(w)=Z^{-1}\sum_{r=1}^m r^{-3/2}w_r,\qquad
+ \tau_m=1-Z^{-1}\sum_{r=1}^m r^{-3/2}.
+\]
+Enclose the response on this interval by $[l_w,u_w]$. Put $F_0(w)=w_1$. Iterate
+\[
+ F_{j+1}(w)=\max_{p\in\{l_w,u_w\}}
+ \{(1-p)F_j(0w)+p F_j(1w)\},
+\]
+where prepending a bit discards the oldest one. Define $G$ by the same recursion with minimum, starting at $G_0=F_0$. Conditional induction gives bounds even if the choice of probability inside the interval depends on the entire past. In particular every stationary success rate lies in $[\min_w G_t(w),\max_w F_t(w)]$. If its width $d_{m,t}$ satisfies
+\[
+ L^2 d_{m,t}^2<2\delta(1-\delta)Z^2 ,
+\]
+Theorems~\ref{th:sep} and \ref{th:shift} certify uniqueness among all compatible laws.
+
+This test has a converse in the sense of existence of a finite certificate. Use enclosures of width at most $L\tau_m+o(1)$ uniformly in the words, for instance the exact extrema. At fixed $t$, starting from any history with the prescribed word, the real process and the maximizing or minimizing rule can use common uniforms until the first mismatch. Its probability by time $t$ is at most $t\max_w(u_w-l_w)$. Under uniqueness S6 gives uniform convergence of terminal success probabilities, applying the state result to $h$. First choose $t$ large, then $m$ large. The width can therefore be made arbitrarily small. With computable enclosures, increasing precision and enumerating the finite pairs eventually finds a witness whenever uniqueness holds. A failed test at fixed parameters is inconclusive.
+
+\textbf{An example with three fixed points.} Set
+$h(x)=\max(1/10,\min(9/10,2x-1/2))$.
+The fixed points are $1/10,1/2,9/10$. The global oscillation test fails. The accompanying \texttt{certify\_critical.py} uses integers in units of $10^{-12}$ with outward rounding. For each normalized coefficient it uses a lower bound, allowing all leftover mass to be either bit. It bounds $Z$ by summing through $10^4$ and enclosing the tail by integrals. At $m=10$ and $t=128$ the success-rate enclosure is
+\[
+ [0.229597060323,\ 0.770402939677].
+\]
+Its width is less than $0.541$, while $Z\sqrt{2\delta(1-\delta)}/L>0.554$ using $Z\ge2.612177823948$. Hence this nonlinear model has a unique compatible law and, by symmetry, success rate $1/2$.
+
+\textbf{Robustness to random weights.} If $w\le W\le1$, replace each lower coefficient $r^{-3/2}/Z$ by $wr^{-3/2}/Z$ both when bounding the mass on ones below and when bounding the mass on zeros below. These inequalities hold pathwise whatever the old weights are. The same binary recursion therefore works, with an increased interval width. Since $\mu^2\E B_0^{-2}\le(wZ)^{-2}$, replace $Z$ by $wZ$ in the sufficient test. For the preceding response, $w=0.99$, $m=12$ and $t=128$ give width at most $0.541703563084$, strictly below $0.99 Z\sqrt{0.18}/2>0.548$. Thus the example remains unique for \emph{every} fresh weight law supported on $[0.99,1]$.
+
+\textbf{Refining the enclosure for general weights.} For a fixed known weight law one may also keep a bin for each weight in the last $m$ pairs. At a word, bound the numerator and denominator by replacing weights with their bin endpoints and allowing the old tail in $[0,T_m^{\rm tail}]$. If the lower denominator vanishes use the whole state interval. In the recursion replace each successor value by its average over the new weight bin, with the true bin probabilities. This precedes maximization over the bit probability by freshness. The test uses $\mu^2\E B_0^{-2}$ in \eqref{eq:criterion} and the computed width in place of $\osc(h)$.
+
+For completeness, even without a weight floor these enclosures can witness every unique law at $k=3/2$ if parameters can be bounded to arbitrary precision. Allow an initial $m$ steps under the optimizing rule so the window weights are all fresh. Then compare the last fixed $t$ steps to real transitions from any compatible realization of that window, meaning a deterministic starting history consistent with its bins and bits. At every later step the last $m$ bins have the i.i.d.\ distribution before conditioning on bits. With probability at least $1-(1-p)^J$ one of the last $J\le m$ weights exceeds a fixed $a>0$ of tail probability $p>0$. For bin mesh $b<a/2$ the lower denominator then exceeds $(a/2)J^{-k}$, so the state interval has length $O_{a,J}(bZ+T_m^{\rm tail})$. A union bound over the $t$ steps bounds the mismatch probability by $t((1-p)^J+O_{a,J,L}(bZ+T_m^{\rm tail}))$. Take $t$ large by S6, then $J$ large, then $m$ large and the mesh fine. The reciprocal moment can also be bounded using finitely many bins, discarding the event of no anchor in a long initial block with error controlled by the geometric tail of its first occurrence. This proves the finite-witness claim for the refined recursion. The supplied program uses only the simpler binary recursion.
+
+\textbf{Openness at the critical exponent.} Uniqueness persists under uniform perturbations of $h$ with a common Lipschitz bound and weak perturbations of the weight law. Otherwise two ergodic laws along a sequence have rates uniformly separated by \eqref{eq:sep}, since a common positive anchor gives uniform inverse moments. Subsequential limits remain compatible by S6 and retain the gap, contradicting uniqueness.
+
+\clearpage
+\section{Nondecreasing feedback and exceptional parameters}\label{sec:increasing}
+\begin{theorem}\label{th:increasing}
+Let $h_a$ be nondecreasing in the state and strictly ordered in the parameter, so $h_b(x)>h_a(x)$ everywhere when $b>a$. Suppose each response is uniformly positive and Lipschitz. For each fixed $k>1$ and weight law, the set of parameters with multiple compatible laws is at most countable. At $k=3/2$ it is finite on every parameter set with a common probability floor $\delta$ and common Lipschitz bound $L$. More precisely its size there is at most
+\[
+ \floor{\mu L\sqrt{\E B_0^{-2}/(2\delta(1-\delta))}} .
+\]
+This includes vertical translations staying in the interior and vertical shifts of the log odds of a fixed increasing response.
+\end{theorem}
+\begin{proof}
+Use two-sided i.i.d.\ weights and uniforms. Start in the distant past with all old bits zero or all one, using the same weights at old sites. For fixed observation time the two outputs are respectively nondecreasing and nonincreasing as the cut moves to the left. Monotonicity proves this by induction. Their limits are stationary compatible by summability and independent fresh uniforms, and ergodic as functions of the two-sided i.i.d.\ innovations commuting with shifts. Every other compatible law lies between them in bit order with common weights, by comparison from any finite cut and passage to the limit. Thus at parameter $a$ the extremal success rates $p_a^-\le p_a^+$ coincide precisely in the unique case.
+
+For $a<b$ put $d=\min_x(h_b(x)-h_a(x))>0$. Couple the upper law at $a$ and lower law at $b$ from any cut using future common innovations. Force a common prefix of $m$ zeros ending in a weight at least $w$, which costs positive probability. After $j$ further ordered pairs, the wrong-way state difference is at most $2T_{m+j}^{\rm tail}(1+J_j)^k/w$, with $J_j$ the age of the last weight at least $w$. This follows by discarding the two old tails and comparing the ordered pairs on the common denominator. For $0<\gamma<(k-1)/k$ there is positive conditional probability that $J_j\le(m+j)^\gamma$ for all $j\ge0$ when $m$ is large, by the geometric union bound. On this event the state error tends to zero and is uniformly small enough to preserve order forever, by the parameter gap and monotonicity. The higher success prediction exceeds the lower by at least $d-o(1)$. The two marginal ergodic theorems and ordinary martingale laws on this positive-probability event give $p_b^-\ge p_a^++d$.
+
+The open intervals $(p_a^-,p_a^+)$ are disjoint in $[0,1]$. Nonempty ones are countable, and at $k=3/2$ their lengths are at least $\sqrt{2\delta(1-\delta)}/(\mu L\sqrt{\E B_0^{-2}})$ by Theorem~\ref{th:sep} when $L>0$. If $L=0$, each response is constant and uniqueness is immediate.
+\end{proof}
+
+
+\subsection{A direct test at a specified parameter}
+\begin{proposition}[Thinning successes]\label{th:thin}
+Let $k>1$ and $h$ be nondecreasing, uniformly positive and Lipschitz. If $h(x)/x$ is nonincreasing for $x>0$, there is a unique compatible law. The same holds with $h(x)$ replaced in this test by $1-h(1-x)$. This covers all nondecreasing concave or convex responses, regardless of slope.
+\end{proposition}
+\begin{proof}
+Use the upper and lower stationary processes with common weights and uniforms from Theorem~\ref{th:increasing}. Denote their bits by $U^+,U^-$ and their states by $X^+,X^-$. Given the whole upper path and weights, put $m_t=\Pp(U^-_t=0\mid U^+,W)$ at an upper success and $m_t=0$ otherwise. At an upper success the conditional chance of missing this success, given also the lower past, is
+\[
+ 1-\frac{h(y)}{h(x)}\le\frac{x-y}{x},\qquad
+ x=X^+_{t-1},\quad y=X^-_{t-1}.
+\]
+Indeed the current uniform conditional on success is uniform on $[0,h(x)]$. Observing future upper bits does not change the residual uniform because future upper transitions use only the current bit and weights. Equivalently, generate the upper bit first and independently sample a uniform within its chosen subinterval. Conditional on the entire upper path and weights the residual uniforms are i.i.d., as is checked successively on finite sets of times. The lower pullback uses only earlier uniforms for its past. Positivity gives $x>0$ almost surely.
+
+At an upper success with $x\le x_*=\delta/[2(1+L)]$ the left side is at most $(x-y)/(2x)$ by Lipschitz continuity. Taking expectations conditional on the upper path gives
+\[
+ m_t\le \left(1-\tfrac12\1_{\{x\le x_*\}}\right)
+ \sum_{j\ge1}\frac{j^{-k}W_{t-j}U^+_{t-j}}{\sum_{l\ge1}l^{-k}W_{t-l}U^+_{t-l}}m_{t-j}.
+\]
+Thus we only need that the walk on past successes with the displayed probabilities visits infinitely many success sites with preceding state at most $x_*$.
+
+Such sites with weight at least some $w>0$ occur within $C\log(2+|t|)$ to the left of each $t$, with an almost surely finite random $C$. Indeed force a fixed long block of zeros by uniforms above $1-\delta$, require its final weight at least $w$, then force a success by a uniform below $\delta$ with weight at least $w$. The preceding state is at most the tail beyond the zero block divided by $w$. Disjoint independent block trials and Borel--Cantelli prove the claim. The backward walk now satisfies the polynomial growth and repeated visit argument at the end of Section~\ref{sec:short}, using $W_i U_i^+$ in place of weights and these sites in place of triples. Iteration and bounded convergence give $m_t=0$. The extreme laws agree. Reflection gives the second test, and concavity with $h(0)\ge0$ gives the stated ratio inequality.
+\end{proof}
+
+\subsection{A quantitative consequence for vertical shifts}
+Consider $h_a=h+a$ on an open parameter interval with values strictly inside $(0,1)$ and nondecreasing $h$ in the state. For almost every $a$ in that interval and uniformly over starting histories,
+\[
+ \big|\E_a U_n-p_a^+\big|
+ =O_a\!\left((\log n)^{1-k}(\log\log n)^k\right).
+\]
+Indeed $a\mapsto p_a^+$ is monotone, hence differentiable with finite derivative almost everywhere. Work at such a parameter in a compact interior subinterval with common probability floor $\delta$. Compare the given start to an upper stationary process at parameter $a+\epsilon_n$. Try disjoint blocks of length $m=\floor{c\log n}$ before time $n/2$ until one has all uniforms above $1-\delta$ and final weight at least $w$. With $c>0$ sufficiently small the failure probability is at most $\exp(-n^{1/3})$. After the first success the chance of ever having $J_j>C\log(m+j)$ is $O(m^{-k-1})$ for large $C$, by summing the geometric tails. Otherwise the earlier order argument applies with
+$\epsilon_n=C' m^{1-k}(\log m)^k$, since the tail error is bounded by this quantity divided by $1+L$ for large enough $C'$. The terminal bit is then at most that of the upper comparison. Comparing in the other direction with a stationary law at $a-\epsilon_n$ gives the lower bound (one can use the upper extremal law there too). Taking expectations and using differentiability proves the assertion. This rate concerns the one-bit mean, with constants allowed to depend on $a$.
+
+\clearpage
+\section{What coexistence would require below the threshold}\label{sec:splice}
+\begin{proposition}[Cost of joining two laws]\label{th:splice}
+For distinct stationary ergodic compatible laws $P,Q$, draw independent old histories from them. Let $K_n$ be the expected relative entropy of their next $n$ sites under the conditional $Q$ law versus the conditional $P$ law. Then $\liminf_{n\to\infty} K_n/\log n\ge1$. In particular if $1<k<3/2$ and the success rates agree, the two count variances cannot both be $o(n^{2k-1})$.
+\end{proposition}
+\begin{proof}
+Let $J$ be uniform on $\{1,\ldots,n-1\}$. Observe $J$ sites of a stationary $P$ sample followed by $n-J$ sites from an independent stationary $Q$ sample. Compare this experiment including $J$ with an uninterrupted $P$ sample independent of $J$. Relative entropy is at most $K_n$ by first including both old histories at the cut, then projecting and using that the cost is nondecreasing in the remaining length.
+
+Choose a bounded local test with different expectations. Center it halfway between them and orient it to have positive mean under $P$. Estimate $J$ by a location of the maximum of its running sums, omitting incomplete windows. The estimation error is tight uniformly in $n$ and $J$. Indeed view the two independent samples with their join at zero and extend in both directions. By the two ergodic theorems the partial sums measured relative to the join tend to $-\infty$ on either side, with the left sum taken backwards with a minus sign. Only a fixed number of terms straddle the join. Hence outside a finite random radius they are strictly below the value at the join. Padding unavailable test values by zero on the finite observation interval affects only a bounded number of terms and the same conclusion holds with an enlarged radius. Thus the event $|\widehat J-J|\le\ceil{\log n}$ has probability tending to one. Under the uninterrupted law it has probability at most $(2\ceil{\log n}+1)/(n-1)$ by independence. Applying the log-sum inequality to this event gives the first assertion.
+
+
+If the rates coincide and both variance bounds hold, the $L^2$ difference of the two old weighted count sums of length $r$ is $o(r^{k-1/2})$ by the martingale weight estimate in Section~\ref{sec:decreasing}. The same holds for the weight sums. Abel summation as in \eqref{eq:Abel} gives $\|a_j\|_2+\|b_j\|_2=o(j^{-1/2})$, by first omitting finitely many $r$ then bounding the rest by any small multiple. Equation \eqref{eq:old} and the likelihood factorization now give $K_n=o(\log n)$, impossible.
+\end{proof}
+
+\subsection{A lower bound averaged over scales}
+Let $V_r$ sum the two count variances. For equal success rates, $1<k<3/2$ and $V_r=O(r^{2k-1})$, necessarily
+\[
+ \liminf_{n\to\infty}\frac1{\log n}\sum_{r=1}^n
+       \frac{V_r}{r^{2k}}>0 .
+\]
+Indeed put $z_r^2=(V_r+r)/r^{2k-1}$, a bounded sequence. The Abel estimate before evaluating the power sum bounds both old discrepancies in $L^2$ by
+$C\sum_{r\ge1}r^{k-1/2}(1+j+r)^{-k-1}z_r$.
+The sum of the coefficients is $O((1+j)^{-1/2})$. Cauchy--Schwarz with these coefficients, then \eqref{eq:old}, gives
+\[
+ K_n\le C+C\sum_{r\ge1} z_r^2 r^{k-1/2}
+ \sum_{j<n}(1+j)^{-1/2}(1+j+r)^{-k-1}
+ \le C'+C'\sum_{r\le n}\frac{z_r^2}{r}.
+\]
+The inner sum is $O(r^{-k-1/2})$ by splitting at $r$, and for $r>n$ it is $O(\sqrt n\,r^{-k-1})$, yielding a bounded remainder. The contribution from $r$ in the numerator of $z_r^2$ is summable since $k>1$. Proposition~\ref{th:splice} gives the claim. Hence large variances must recur on a set of positive lower logarithmic density.
+
+\clearpage
+\section{Densities without uniqueness}\label{sec:density}
+The following extends the small-interval result S4. The main idea is to suppress a few long-range dependencies and compare probabilities of whole strings. A simultaneous estimate on frequency bands will then give bounded densities even for $k$ close to one.
+
+\begin{theorem}[Fourier decay]\label{th:fourier}
+Let $k>1$, $\delta\le h\le1-\delta$, $h$ Lipschitz. Every stationary state marginal, every weak limiting state law, and, almost surely, the kernel of each fixed hereditary extraction has an $L^2(\R)$ density. In fact for each such law $\nu$, for $|u|\ge2$,
+\[
+ |\widehat\nu(u)|\le C (1+\log |u|)^C |u|^{-s+1/(2k)},
+ \quad \widehat\nu(u)=\int e^{iux}\nu(\dd x).
+\]
+Take $s=1$ under Lipschitz continuity. One can take any integer $s\ge2$ for which $h\in C^s([0,1])$. Thus $C^s$ gives a bounded $C^{s-2}$ density for $s\ge2$, and $C^\infty$ gives a $C^\infty$ density. The constants depend on the input parameters and $s$, uniformly over the indicated laws.
+\end{theorem}
+
+\begin{proof}
+Fix a large $v=|u|$ and a terminal time $n$. Condition on the past before a fresh window of $M=\ceil{v^2}$ pairs, then on all weights within that window. Windows start after the seed. The conditional bit law $P$ is the product of its sequential predictions, evaluated along each candidate bit string. Its denominators are fixed.
+
+\textbf{Selecting sites.} Fix an arbitrarily large power $A>s+2$. Except for weight probability $O(v^{-A})$, all the following hold, uniformly in the old history.
+\begin{enumerate}[leftmargin=1.6em]
+\item Every block of $\ceil{C_A\log v}$ weights within the window contains a weight at least $w>0$, where $\rho=\Pp(W\ge w)>0$. Hence every denominator in its latter half is at least $c_A(\log v)^{-k}$.
+\item Put $R=\ceil{(v/B_n)^{1/k}}$. Then $c v^{1/k}\le R\le C_A v^{1/k}\log v$, so $2R<M/2$ eventually. In the lag band $R\le n+1-i<2R$ at least $\rho R/2$ sites have $W_i\ge w$. Indeed use the binomial bound for every possible integer $R$ in this deterministic range and a union bound.
+\end{enumerate}
+As in S4,
+\[
+ b_i=\sum_{t=i+1}^n (t-i)^{-k}W_i/B_{t-1},\qquad
+ \sum_{i\ {\rm in\ band}} b_i\le 2R .
+\]
+Thus at least $\rho R/4$ sites also have $b_i\le8/\rho$. Select $m=\ceil{C_1\log v}$ of these, $i_1<\dots<i_m$, at mutual distances at least $D=\floor{c_\rho R/m}$. A greedy choice works since each choice excludes at most $2D+1$ sites. These are deterministic choices given the conditioning data. For each selected site,
+\[
+ w4^{-k}\le v(n+1-i)^{-k}W_i/B_n\le 1 .
+\]
+
+\textbf{Making conditional independence exact.} Define another sequential law $Q$ by omitting a selected bit $U_{i_l}$ from the \emph{numerator} of every prediction at sites $t\ge i_{l+1}$, starting with the prediction of $U_{i_{l+1}}$ itself. Keep all denominator weights and leave the last selected bit in place. The rule is permanently applied after the indicated cutoff, and the terminal observable is always the original ratio. Conditional on all unselected bits, the selected bits are independent under $Q$. Indeed each likelihood factor at a selected site involves only the current selected bit, and every other factor involves at most the latest preceding selected bit. Each conditional log odds has absolute value at most
+\[
+ \log((1-\delta)/\delta)+(L/\delta)b_i,
+\]
+by bounding the change of the later factors still using that bit. Hence the modulus of each selected bit's conditional characteristic factor is bounded by a fixed $\lambda_0<1$, by the phase bounds and the probability floor for these conditional odds. The bound for their product is $\lambda_0^m$.
+
+\textbf{Cost of the omissions.} Write the original prediction as $h(x_t+e_t)$, where $x_t$ is the modified state and $e_t$ the omitted state contribution. The latter is linear in older selected bits. It vanishes outside at most $2R$ prediction times, and
+\[
+ 0\le e_t\le C (\log v)^k m D^{-k}
+ \le C(1+\log v)^C R^{-k}=:\Delta .
+\]
+For $s=1$ the probability differences are bounded by $L\Delta$. Applying the one-step affinity calculation of Section~\ref{sec:short} with these deterministic bounds gives
+$\|P-Q\|_{\TV}\le C\sqrt R\,\Delta$.
+Consequently the absolute conditional characteristic function under $P$ is bounded by $\lambda_0^m+2C\sqrt R\,\Delta$, as required on choosing $C_1$ large.
+
+\textbf{Higher orders.} For $s\ge2$ introduce a third sequential law $\widetilde P$ whose transition probabilities are the Taylor polynomial of $h$ at $x_t$ in $e_t$ through degree $s-1$. For large $v$ these probabilities lie in $[\delta/2,1-\delta/2]$ uniformly. Taylor's remainder and the same affinity bound give
+$\|P-\widetilde P\|_{\TV}\le C\sqrt R\,\Delta^s$.
+It remains to estimate the characteristic function under $\widetilde P$.
+
+After fixing the unselected bits,
+\[
+ \frac{\dd\widetilde P}{\dd Q}=\prod_t(1+F_t)
+\]
+as a ratio of \emph{full string} probabilities. Here $F_t$ is the change in the probability of the observed bit divided by its probability under $Q$. We use this full likelihood inside expectation under $Q$ and then condition. There is no ratio of conditional normalizing constants. Each $F_t$ is a polynomial on the selected binary coordinates of degree at most $s+1$. Indeed $x_t$ involves at most one such bit, the observed bit adds at most one, and $e_t$ is linear. Functions of one binary variable are affine. Moreover $\sum_t\|F_t\|_\infty\le C R\Delta=:z=o(1)$.
+
+Truncate the product expansion at $J$ factors $F_t$, with fixed $J$ chosen so $(k-1)(J+1)>kA$. The uniform remainder is at most $e^z z^{J+1}=O(v^{-A})$. The retained polynomial has degree at most $d=(s+1)J$ and sup norm at most $e^z$. After reducing squares, each monomial coefficient is bounded by $2^d e^z$ by inclusion-exclusion on its support. Each monomial times $e^{iuX_n}$ leaves at least $m-d$ independent characteristic factors under the conditional $Q$ law. The modulus of the resulting conditional integral is at most
+$C_d(1+m)^d\lambda_0^{m-d}+O(v^{-A})=O(v^{-A})$
+for large enough $C_1$. This completes the bound after averaging over the weights, including the exceptional event. All logarithmic powers are harmless since $s$ and $A$ are fixed.
+
+\textbf{Passing to limits.} The estimate holds for the conditional expectation given the history before the deterministic window. For weak limits use continuity of the exponential. For a hereditary extraction use (S.1) on its ordinary empirical averages for each rational frequency. Concretely, split the selected positions modulo $M$ and average the bounded martingale differences between the complex exponentials and their predictions $M$ steps back. The averages vanish almost surely. Continuity in frequency then gives the bound simultaneously for all frequencies. Since $1-1/(2k)>1/2$, Plancherel gives the $L^2$ density. For $s\ge2$ the Fourier bound multiplied by $|u|^{s-2}$ is integrable, giving the claimed continuous derivatives by inversion.
+\end{proof}
+
+
+
+\subsection{A stronger conclusion from simultaneous frequency bands}\label{sec:holder}
+\begin{theorem}[Hölder densities and finite sample intervals]\label{th:holder}
+Under the assumptions of Theorem~\ref{th:fourier}, the densities belong to $C^{s-1,\gamma}(\R)$ for every $0<\gamma<1-1/(2k)$, with common bounds. In particular under the Lipschitz assumption alone there is a bounded continuous density. For $n$ fresh observations after any fixed history and every interval $I$,
+\[
+ \Pp(X_n\in I\mid\text{old history})\le C(|I|+n^{-k}).
+\]
+\end{theorem}
+\begin{proof}
+Use one comparison law for the entire band $v\le |u|\le4v$, choosing $R$ with $4v$ in place of $v$. The phase range merely changes its positive lower bound by a factor of four. On good weights let $P$ be the true string law as above, $\Lambda$ its terminal state distribution, and $Q_*$ the independent-bit modification for $s=1$ or the Taylor modification $\widetilde P$ for $s\ge2$. The preceding estimates give
+\[
+ \sup_{v\le|u|\le4v}\left|\E_{Q_*}e^{iuX_n}\right|\le C v^{-A}
+\]
+for any fixed large $A$. The conditional transition differences are $O(\Delta^s)$ at at most $2R$ times, with a common probability floor $\delta/2$. Under \emph{each} law, the log likelihood ratio is a sum of martingale differences bounded by $C\Delta^s$ plus a predictable drift bounded in total by $C R\Delta^{2s}$, by the elementary quadratic Bernoulli entropy bound. By Azuma, outside an event of probability $O(v^{-A})$ under both laws,
+\[
+ \left|\log\frac{\dd Q_*}{\dd P}\right|
+ \le C_A(\sqrt{R\log v}\,\Delta^s+R\Delta^{2s})\le C v^{-\alpha}
+ \quad (s-1<\alpha<s-1/(2k)).
+\]
+Thus for every bounded test $f$,
+\begin{equation}
+ |\Lambda(f)-\E_{Q_*} f(X_n)|\le
+ C v^{-\alpha}\Lambda(|f|)+C v^{-A}\|f\|_\infty .
+ \label{eq:shell}
+\end{equation}
+For an unconditional law or one given only the past before the window, average this bound, adding $O(v^{-A})\|f\|_\infty$ for bad weights. In using the band estimate below, the resulting test inequalities pass to limiting measures by continuity and to hereditary kernels by (S.1) applied to $f$ and $|f|$. For the translated tests below it suffices to take dyadic $v$, rational translation points and finitely many derivative orders, then use continuity.
+
+Let $\phi$ be a real Schwartz function with smooth Fourier transform one on $[-1,1]$ and zero off $[-2,2]$, $\phi_v(x)=v\phi(vx)$ and $M_v=\|\phi_v*\Lambda\|_\infty$. Then
+\[
+ \sup_x\Lambda([x-1/v,x+1/v])\le C M_v/v .
+\]
+Indeed choose a nonnegative Schwartz function $\chi\ge1$ on $[-1,1]$ with Fourier support in $[-1,1]$ by squaring and rescaling a function nonzero at zero. Then $\chi_v*\Lambda=\chi_v*\phi_v*\Lambda$ and $\|\chi_v\|_1$ is fixed. For
+$f(y)=\partial_x^l(\phi_{2v}-\phi_v)(x-y)$, $0\le l\le s$, summing over intervals of width $1/v$ and using rapid decay gives $\Lambda(|f|)\le C_l v^l M_v$. Its Fourier support is in the indicated band, and its transform has $L^1$ norm at most $C_l v^{l+1}$. Thus by inversion and \eqref{eq:shell},
+\begin{equation}
+ \|\partial^l(\phi_{2v}-\phi_v)*\Lambda\|_\infty
+ \le C_l v^l\left(v^{-\alpha}M_v+v^{1-A}\right).
+ \label{eq:band}
+\end{equation}
+For $l=0$ and $A>1+\alpha$ this gives
+$1+M_{2v}\le(1+C v^{-\alpha})(1+M_v)$.
+The convergent product along dyadic $v$ bounds $M_v$ uniformly. For a limiting law, \eqref{eq:band} then makes the smoothed functions and their derivatives through order $s-1$ converge uniformly. The limit is a density by the approximate identity property. Its derivative of order $s-1$ has Hölder exponent $\gamma$ as asserted. Choose $\alpha>s-1+\gamma$ and split the dyadic sum at $v=1/|x-y|$. Use the order-$s$ derivative bound times $|x-y|$ below the split, and twice the order-$(s-1)$ bound above it.
+
+For the finite sample claim keep all $n$ fresh weights fixed. Use dyadic $1\le v\le V=B_n(n/16)^k/4$ so $2R<n/2$ for large $n$. The construction only needs $2R$ recent sites and the preceding anchor windows, even when $n<v^2$. At each fixed dyadic $v$, the event $v\le V$ and failure of the needed weight bounds has probability at most $C_A v^{-A}$, uniformly in $n$. Indeed $v\le V$ implies $n\ge c v^{1/k}$, so the final anchor test of length $C_A\log v$ fits for large $v$. If it holds then $R\le C v^{1/k}\log v$, and one need only test the last $2R$ sites and their preceding anchor windows. A union bound over those possible deterministic scales that fit inside $n$ gives the estimate. Absorb all small scales by declaring them bad. If $V_0$ is the maximum of one and the largest bad dyadic scale up to $V$, then $\E V_0^2\le C$ by taking $A$ large. Use the trivial bound $M_{2v}\le C v$ at the last bad scale, then the convergent product for all larger scales up to $V$. This gives $M_v\le C V_0$ at the largest dyadic $v\le V$ when $V\ge1$.
+
+Cover $I$ by intervals of radius $1/v$. The conditional mass is at most $C V_0(|I|+1/V)$, also trivially for $V<1$. On the event of an anchor among the $n$ fresh weights, $\E[\1_{\rm anchor}B_n^{-2}]\le C$ by the geometric age bound. Cauchy--Schwarz and the exponentially small chance of no anchor give the claimed result after averaging. This argument avoids a logarithmic loss from choosing one deterministic cutoff for all weight sequences.
+\end{proof}
+
+\subsection{Other uses of the finite-window estimate}
+\textbf{Conditional densities and small intervals.} In the preceding proof the good weight estimates are uniform over older bits. For a two-sided compatible law, condition on all weights and average the bound over those bits. On bad weights use one and take $A>2s+2$. Squaring before averaging over weights gives
+\[
+ \E\big|\E(e^{iuX_0}\mid W)\big|^2\le C(1+\log |u|)^C |u|^{-2s+1/k}
+ \quad (|u|\ge 2).
+\]
+Tonelli and Plancherel therefore give almost sure conditional densities with $s-1$ weak derivatives in $L^2$, since $-2+1/k<-1$. In fact conditional H\"older regularity follows directly from \eqref{eq:band}. For almost every two-sided weight sequence, the weight tests in the deterministic windows succeed at all but finitely many dyadic frequencies by Borel--Cantelli. Given such weights, average the estimate over the older bits at each scale and start the convergent product after the last failed scale. This gives a conditional $C^{s-1,\gamma}$ density with a weight-dependent bound. For each unconditional limiting law the uniform density bound gives $\nu(I)\le C|I|$.
+
+\textbf{Sharper critical test.} In Theorem~\ref{th:sep} one may even replace $\ell_h$ by the almost everywhere derivative magnitude $|h'|$. This refinement is useful for Lipschitz functions with highly nonuniform local slopes. Here are details justifying the use of this possibly discontinuous function in \eqref{eq:V}.
+
+Suppose $d>0$, since $d=0$ is already excluded. Take $\eta$ sufficiently small relative to $\mu d$. In the logarithmically weighted mixture used for \eqref{eq:V}, discard $j<m+\ceil{m^{3/4}}$. Their mass is $o(1)$, and inverse moments are uniformly bounded. For each of the remaining $j$, the midpoint law satisfies
+\[
+ \sup_z \Pp_R(|x_j-z|\le C/\sqrt j)\le C'/\sqrt j .
+\]
+Indeed apply the finite-window argument of Theorem~\ref{th:holder} with $s=1$ to its last $\ceil{m^{3/4}}$ fresh steps. Use the first denominator for the phase, bound both reciprocal denominators by the same anchor event, and choose sites with bounded sum of the two $b_i$ values, which together sum to at most $4R$. Dropping the same bits in both predictions leaves each midpoint factor dependent on at most one selected bit and gives the same likelihood estimate. No regularity of the old start is used. Here the finite-length correction $O(m^{-9/8})$ is negligible.
+
+On $B_j^{(1)}\ge b>0$, subtraction of the old weighted tails gives
+$c_d/\sqrt j\le |x_j-y_j|\le C_b/\sqrt j$
+for large $m$, by goodness and $B_j^{(1)}\le Z_k$. For any continuous $f_0$ bounded by $L$ approximating $h'$ in $L^2[0,1]$, the expected absolute error on replacing the signed secant by $f_0(x_j)$ there is at most
+\[
+ C_d\sqrt j\, E_R\!\int_{|z-x_j|\le C_b/\sqrt j}|h'(z)-f_0(z)|\dd z +o(1)
+ \le C_{b,d}\|h'-f_0\|_2+o(1).
+\]
+The integral is over $[0,1]$. The first step uses absolute continuity and uniform continuity of $f_0$. For the second, interchange expectation and integration, use the preceding interval bound, then use Cauchy--Schwarz. The same error estimate, with a changed constant, works for squares. For $B_j^{(1)}<b$ use the bounded slopes and uniform inverse fourth moments to make the weighted error arbitrarily small. Continuous $f_0$ passes to the stationary occupation limit as before. Under stationary laws the approximation error for $h'$ tends uniformly to zero by the common $L^2$ density bound and the same denominator cutoff. Taking $m\to\infty$, approximating at fixed $b$, and finally decreasing $b$ proves the refinement.
+
+
+\subsection{Analytic feedback has the same Fourier rate as A6}\label{sec:analytic}
+For a uniformly positive response real analytic on a neighborhood of $[0,1]$, the preceding method actually gives
+\[
+ |\widehat\nu(u)|\le C\exp(-c|u|^{1/k})
+\]
+for all the laws of Theorem~\ref{th:fourier}. Here is how to avoid losses from logarithmic spacing.
+
+Take $v=|u|$, $N=v^{1/k}$ and $M=\ceil{v^2}$. One anchor weight at least $w$ among the last $\ceil N$ sites ensures $cN\le R\le C N^2=o(M)$ except with probability $O(e^{-cN})$. We prove the next selection bounds for each deterministic scale in this range, summing the exponentially small failures at the end. Fix a small $\eps>0$ and then a large fixed integer $D$. On the original lag band require
+\[
+ W_i\ge w,\quad b_i\le 16/\rho,\quad
+ b_i^{(D)}=\sum_{t=i+D}^n (t-i)^{-k}W_i/B_{t-1}\le\eps,\qquad
+ \sum_{l=i}^{i+D-1}\1_{\{W_l\ge w\}}\ge \rho D/2.
+\]
+At least $c_\rho R$ sites qualify, except with probability $O(e^{-cR})$. Indeed start with at least $\rho R/2$ anchors, of which at most $\rho R/8$ violate the total $b_i$ bound. The last test fails on at most $\rho R/8$ sites with exponentially high probability by splitting positions modulo $D$ and applying binomial bounds to the disjoint windows. To check the remaining test, choose $H_0$ large and then $D\ge H_0$ large. At all but $\eps\rho R/32$ of the last $2R$ prediction times there is an anchor in the preceding $H_0$ sites, again by disjoint windows modulo $H_0$. At each such time the sum of normalized contributions from lags at least $D$ is at most $H_0^k T_{D-1}^{\rm tail}/w$, and at every other time it is at most one. Thus $\sum_i b_i^{(D)}<\eps\rho R/8$ for the band by increasing $D$. This proves the count.
+
+Select $m\ge c_\rho' R/D$ qualifying sites spaced by at least $D$. Make the same omissions as before. We have $\sum_t \sup e_t\le \eps m$, because every omitted contribution has lag at least $D$ and the coefficients are nonnegative. Also $\sup e_t\le 2/(w\rho D)$ for every $t$. Indeed each dropped site $i$ has a disjoint following block $[i,i+D-1]$ already in the denominator, contributing at least $(w\rho D/2)(t-i)^{-k}$. This bound permits uniform Taylor expansion even on stretches of small weights.
+
+Given the unselected bits, give a multilinear polynomial $F=\sum_S a_S\prod_{i\in S} U_i$ the norm $\sum_S |a_S|\lambda_0^{-|S|}$, where $\lambda_0<1$ is the uniform bound on the independent phase factors using $b_i\le16/\rho$. This norm is submultiplicative since binary squares reduce to first powers. Conditional integration against $e^{iu X_n}$ under $Q$ costs at most $\lambda_0^m$ times the norm, by expansion in monomials. The norm of the omitted mass is at most $\sup e_t/\lambda_0$. Real analyticity on a neighborhood of the compact interval gives $\sup_x |h^{(l)}(x)|/l!\le C A^l$ for some $A<\infty$. The coefficients in the likelihood expansion of $1+F_t$ now depend on at most two selected bits besides $e_t$, including the current outcome. A function of at most two bits has norm bounded by a fixed multiple of its sup norm by finite differences, and the probability divisor is at least $\delta$. Summing the Taylor series for $D$ sufficiently large gives $\|F_t\|\le C'\sup e_t$, with $C'$ independent of $\eps,D$. Thus the absolute conditional Fourier integral is at most
+\[
+ \lambda_0^m\prod_t(1+\|F_t\|)\le
+ \exp\big(m(\log\lambda_0+C'\eps)\big).
+\]
+Choose $\eps$ small before $D$. This proves the exponential bound at scale $N$, including the bad weight probability, and the same conditional-window transfer applies.
+
+\subsection{A4 and A6: smoothness even at perfect reversal}
+\begin{proposition}\label{th:affine}
+Every stationary state marginal in the sharp affine range of A1, including $p=1/2,b=-1$, has a bounded $C^\infty$ density. Its characteristic function satisfies $|\widehat\nu(u)|\le C e^{-c|u|^{1/k}}$.
+\end{proposition}
+\begin{proof}
+A6 covers $0\le b<1$. Write $b=-c$ for $0<c\le1$. With probability $c$ copy the complement of a weighted parent and otherwise use a fresh Bernoulli label with success probability $((1+c)p-c)/(1-c)$, omitting this alternative for $c=1$. The labels may be deterministic. Generate arrows only on a finite window from a given old history. Conditional on all weights the arrow choices are independent. One can choose the window length given the weights, by applying the conditional construction for each integer length. This requires no construction of labels at infinite ancestral depth.
+
+At terminal time zero and large $|u|$ set $R=\ceil{(|u|/B_0)^{1/k}}$ as in A6. Take disjoint triples $(s-2,s-1,s)$ with $s$ at lag $R,\ldots,2R-1$. Except with probability $C e^{-c'|u|^{1/k}}$, at least a fixed positive multiple of $R$ of the triples have all three weights at least $w$. Use the binomial bound and sum over all $R\ge(|u|/Z_k)^{1/k}$. As in the preceding proof a positive fraction also have bounded total expected number of later direct children of $s$ through zero, by summing that count over candidates.
+
+For each such triple require the following events.
+\begin{enumerate}[leftmargin=1.6em]
+\item The site $s-1$ chooses $s-2$ as a parent, so the two bits are opposite.
+\item Site $s$ chooses one of $s-1,s-2$, without revealing which.
+\item No later site through zero chooses $s$.
+\end{enumerate}
+The first two conditions have probabilities bounded below by constants depending on $c,w,k$. In the third, the individual hit probabilities at later sites are at most $1/(1+w2^{-k})<1$ because $s-1$ is a competing parent. Their sum is bounded, so the product of the no-hit probabilities is bounded below. All three requirements use disjoint draws for a given triple. The expected count is thus at least $c_1R$. Changing one choice affects a bounded number of tests, its own triple and at most two former or new parent sites. Bounded differences on $O(R)$ independent choices give at least $c_2R$ qualifying triples except with probability $e^{-c_3R}$.
+
+At every candidate $s$ initially reveal the two possible short arrows as a single category. Neither points to a candidate terminal site of another triple, so the qualifying set is already known. Reveal everything else, leaving only the indicated choices on qualifying triples. They are independent, both alternatives have probability bounded below, and changing one changes only its own terminal bit among all observed bits, because it has no children through zero. Its phase is in $[w4^{-k},1]$ in magnitude. Multiplication of the conditional characteristic factors proves the claimed exponential estimate. Fourier inversion finishes the proof.
+\end{proof}
+
+\section{Additional consequences and nonlinear examples}\label{sec:extra}
+\subsection{An elementary moment test}
+For every $k>1$ fix $p\in[0,1]$, $c=\max(p,1-p)$ and suppose on the physical interval $0\le p+cz\le1$ that
+\[
+ \frac{h(p+cz)-p}{c}=\sum_{m\ge0}a_m z^m,\qquad \sum_{m\ge0}|a_m|<1 .
+\]
+Then there is a unique compatible law, assuming continuity for existence. For example $h(x)=(1+b(2x-1)^m)/2$, $|b|<1$, has Lipschitz constant $m|b|$ and permits both signs and either parity.
+
+Indeed use the conditional moment argument of A1, now taking a supremum $D$ over \emph{all} orders of differences between two laws, given all weights, of products of distinct $Y_i=(U_i-p)/c$. One has $D\le2$. At the latest site, substitute the displayed series evaluated at $\sum q_t(r)Y_{t-r}$. Each power is an average of products from independent parent choices with probabilities $q_t$. Repeated indices reduce by
+\[
+ Y_i^2=\frac{1-2p}{c}Y_i+\frac{p(1-p)}{c^2},
+ \qquad \frac{|1-2p|}{c}+\frac{p(1-p)}{c^2}=1 .
+\]
+Reduction does not increase total absolute coefficient mass, so $D\le D\sum|a_m|$. Conditional finite-dimensional probabilities agree by expansion. The identity is simultaneous for countably many finite sets, and all series are absolutely summable. For the affine case with $|b|<1$ this also removes the induction on moment order in A1.
+
+\subsection{Concentration and a matching lower variance bound}
+For $D(n)=O(n^\beta)$ as in Theorem~\ref{th:count} with $\beta<1/2$, the same argument yields
+\begin{equation}
+ \Pp(|N_n-\E N_n|>u)\le 2\exp[-c u^2/n^{1+2\beta}].
+ \label{eq:subgauss}
+\end{equation}
+Run the proof through \eqref{eq:Abel} with $\|Z\|_*=\sup_{q\ge2}q^{-1/2}\|Z\|_q$ in place of $\|\cdot\|_2$. The two martingale estimates used there have the same bounds in this norm by Azuma and integration of the tail. The hybrid estimate uses the already averaged absolute prediction error \eqref{eq:old} with $q=1$ before taking this norm over old histories. All remaining operations are triangle inequalities. Center by taking an independent copy and Jensen, then apply Markov with $q$ proportional to $u^2/n^{1+2\beta}$, using the trivial bound for small $u$.
+
+
+There is a lower bound valid for \emph{every} compatible law with $k>1$ and uniformly positive Lipschitz feedback. For all real deterministic $c_1,\ldots,c_n$,
+\begin{equation}
+ \operatorname{Var}\left(\sum_{i=1}^n c_i U_i\right)\ge c\sum_{i=1}^n c_i^2 .
+ \label{eq:varlower}
+\end{equation}
+Here is a finite-sample proof. Reveal all weights and the old past first. Write $p_t(u)$ for the conditional probability of bit $u$ given the earlier bits and weights. Choose $K$ large enough that the weight event
+\[
+ E_i=\left\{\sum_{t>i}(t-i)^{-2k} B_{t-1}^{-2}\le K\right\}
+\]
+has probability at least $1/2$ for every $i$, by the reciprocal moment bound. For each $i$ start a martingale at zero before time $i$, give it value
+$R_i^i=\1_{E_i}(2U_i-1)/p_i(U_i)$ at $i$, and multiply at each $t>i$ by
+$p_t^{i,0}(U_t)/p_t(U_t)$, using in the numerator the prediction computed with site $i$ reset to zero. The multiplier has conditional mean one and conditional variance bounded by $C(t-i)^{-2k}B_{t-1}^{-2}$, since the two states differ by at most $(t-i)^{-k}/B_{t-1}$. Thus conditional second moments given all weights and the old past stay bounded by $\delta^{-2}e^{CK}$ on $E_i$, and vanish off it. Consequently
+\[
+ \|R_i^t-R_i^{t-1}\|_2\le C(1+t-i)^{-k}\quad(t\ge i).
+\]
+Orthogonality across times, the triangle inequality within a time, and Cauchy--Schwarz with the summable weights $(1+j)^{-k}$ imply
+$\|\sum_i c_i R_i^n\|_2^2\le C\sum_i c_i^2$.
+On the other hand $\E[U_j R_i^n]=\1_{\{j=i\}}\Pp(E_i)$. For $j<i$ this is the martingale property. At and after $i$, the signed factors give the difference of the two forced bit laws, both followed by the same reset-to-zero future law. Taking the covariance with $\sum c_j U_j$ proves \eqref{eq:varlower}.
+
+In particular under the nonincreasing or neighborhood hypotheses the count variance is of exact order $n$.
+
+
+\subsection{A count central limit theorem using only blocks}
+Suppose $0\le\beta<\min(1/2,(k-1)/2)$ in Theorem~\ref{th:count}. There is a constant $0<\sigma^2<\infty$ such that, in stationarity or from any fixed initial history,
+\[
+ \frac{\operatorname{Var}(N_n)}n\to\sigma^2,\qquad
+ (N_n-\E N_n)/\sqrt n\ \Longrightarrow\ \mathcal N(0,\sigma^2).
+\]
+We use the start-specific mean. A deterministic finite seed is allowed, omitting the seed from $N_n$.
+
+Write $Z_i=U_i-\E U_i$, $S_b(s)=\sum_{i=s+1}^{s+b} Z_i$ and $P_b(s)=\E[S_b(s)\mid\F_s]$. The estimates leading to \eqref{eq:Abel} hold for two independent copies with the same deterministic initial history, uniformly over all later windows, by the common-past argument of Section~\ref{sec:open}. If a finite history has missing weights, pad them by zero, or approximate it by positive weights tending to zero, taking a finite-horizon limit in the forced-bit bound. With independent copies and Jensen, \eqref{eq:hybrid} gives for some $\epsilon_0>0$
+\[
+ \|P_b(s)\|_2\le C b^\beta\left(1+\sum_{j<b}(1+j)^{1/2+\beta-k}\right)
+ \le C b^{1/2-\epsilon_0}.
+\]
+For fixed dyadic $b$ approximate $S_n(0)$ by the sum $M_{n,b}$ of $S_b(s)-P_b(s)$ over consecutive complete blocks, starting with $s=0$. The omitted final block costs at most $b$. To bound the sum of predictors, pair adjacent blocks. The differences
+$P_b(s)+P_b(s+b)-P_{2b}(s)$ are martingale differences on the doubled blocks, by the tower property. Their total $L^2$ cost is at most $C\sqrt n\, b^{-\epsilon_0}$ by orthogonality, including a possible unmatched predictor at that scale. Repeat at $2b,4b,\ldots$ and sum the geometric bound. Thus
+\[
+ \limsup_n n^{-1/2}\|S_n(0)-M_{n,b}\|_2\le C b^{-\epsilon_0}.
+\]
+
+
+For fixed $b$ the average squared block differences converge in $L^2$ to their stationary expectation. Indeed their conditional means are the $b$-step count variances given the starting histories, bounded functions continuous at every positive-denominator history by finite-horizon integration. Their expectations after a long gap converge uniformly over histories by the compactness argument of S6, since every compatible limit is the same. This gives vanishing covariances uniformly with block separation, and hence the assertion by averaging. Equivalently one may subtract the conditional means first and use orthogonality.
+
+Put $\sigma_b^2=b^{-1}\E_{\rm stat}\operatorname{Var}(N_b\mid\F_0)$. For block differences $D_j$ the product $\prod_j(1+itD_j/\sqrt n)$ has expectation one by successive conditioning and is bounded in absolute value by $e^{t^2 b/2}$. Taylor expansion identifies it as
+$\exp(itM_{n,b}/\sqrt n+t^2\sum_j D_j^2/(2n)+o(1))$
+for fixed $b,t$. This proves the Gaussian limit with variance $\sigma_b^2$, and orthogonality gives convergence of normalized variances. The approximation bound makes $\sigma_b$ Cauchy along dyadic $b$, and transfers both conclusions by taking $b\to\infty$. The stationary lower bound \eqref{eq:varlower} excludes zero.
+
+
+\clearpage
+\section{Shorter proofs for the original notes}\label{sec:short}
+\subsection{H1 and S8: remove the exponent grid}
+Here $q$ denotes the sampling exponent. Write $z_r$ for the observations in order from the newest lag $r=1$ to the oldest $r=N$, with any fixed deterministic injection of original indices. Every decreasing probability vector $a_1,\ldots,a_N$ is a mixture of uniform prefixes, since
+\[
+ \sum_{r=1}^N a_r\delta_{z_r}=\sum_{j=1}^N j(a_j-a_{j+1})
+       \left(\frac1j\sum_{r=1}^j\delta_{z_r}\right),\qquad a_{N+1}=0 .
+\]
+The mixing mass on $j<m$ is at most $\sum_{r<m}a_r$. For $a_r\propto r^{-q}$, $0\le q\le1$, this is at most $H_m(1)/H_N(1)$, because the density ratio to the harmonic row is increasing with lag. Choose any $0<\alpha<\eps<1$ and $m=\ceil{N^\alpha}$. The small-prefix mass is then at most $(\eps+\alpha)/2$ eventually. Wasserstein distance on $[0,1]$ is bounded by one and convex in the empirical measure. Thus a simultaneous failure at tolerance $\eps$ implies that some ordinary prefix of length $j\ge m$ fails at tolerance $(\eps-\alpha)/2$.
+
+For H1, (H.2) bounds each such probability by $2e^{-c_{\eps,\alpha}j}$ using equal coefficients on those $j$ indices. For S8 apply the equal-coefficient argument of page 31. The finite initial segment costs $O(1/j)$, and the finitely many residue classes and fixed finite test net give $C e^{-cj}$. No rate on the conditional bias is needed. Summing the geometric tail gives, in both settings,
+\[
+ \sup_\sigma \Pp\left(\sup_{0\le q\le1}W_1(\widehat\Pi_{N,q}^\sigma,\Pi)>\eps\right)
+ \le C_{\eps,\alpha}e^{-c_{\eps,\alpha} N^\alpha}.
+\]
+The injection stays outside the probability. This strengthens the original logarithm-squared exponent. The same argument applies to any family of decreasing weights with small total mass on the first $m$ lags.
+
+\textbf{Attaining the power $\eps$.} For H1 one can take $\alpha=\eps$ in the displayed conclusion. Set $m=\floor{e^{-6}N^\eps}$. By (H.2), except with probability $2N e^{-m/32}$ all prefix distances are bounded by $g(j)=\min(1,(m/j)^{1/4})$ simultaneously. Draw a prefix length $J$ from the mixture, then a uniform lag $R\le J$ in it. Since $g$ decreases, $\E g(J)\le\E g(R)$, and this last expectation is largest for the harmonic row. It is at most
+\[
+ \frac{H_m(1)+\sum_{j>m}m^{1/4}j^{-5/4}}{H_N(1)}
+ \le \frac{1+\log m+4}{\log N}<\eps .
+\]
+The factor $N$ is absorbed in the exponential for large $N$.
+
+The same endpoint holds in S8 whenever the uniform terminal Wasserstein rate is $O(t^{-a})$ for some $a>0$, including S7 and Section~\ref{sec:margin} after reducing its margin. For a prefix of size $j\ge m$ set $t=\ceil{(j/m)^{1/2}}$ and $\gamma=\min(1/4,a/2)$. Predict each empirical distribution function $t$ steps back. The integrated bias, including initial terms, is at most $C(t^{-a}+t/j)\le C'(m/j)^\gamma$. Separate the original times modulo $t$. At each spatial point the centered sum on each class is a martingale sum. H\"older's inequality over classes gives exponential moment at most $\exp(C\lambda^2 t j)$ for the whole sum, and Jensen in the spatial variable gives twice this for its integrated absolute value. Thus the chance the averaged error exceeds $(m/j)^\gamma$ is at most $2\exp(-cj(m/j)^{2\gamma}/t)\le2e^{-c'm}$. Repeat the lag argument with $g(j)=\min(1,C''(m/j)^\gamma)$, choosing $m=\floor{e^{-A}N^\eps}$ with $A>1+C''/\gamma$.
+
+\textbf{Optimality of the power for H1.} For i.i.d.\ Bernoulli$(p)$ samples the limiting measure is the deterministic Bernoulli law. Force the first $\ceil{N^\gamma}$ lags all to be one, with $\eps<\gamma<1$. Their harmonic mass tends to $\gamma$, so if $0<p<\gamma-\eps$ this alone gives distance greater than $\eps$ eventually. Its probability is $p^{\ceil{N^\gamma}}$. Thus no power larger than $\eps$ works universally at that tolerance.
+
+
+\subsection{H1a and H2: construct the random law by conditioning}
+This avoids weak compactness and weak closedness in $L^2(\Omega\times[0,1])$. Take increasing finite partitions generating $\sigma(X_1,X_2,\ldots)$, for example by dyadically rounding the first $m$ variables at mesh $2^{-m}$. Diagonalize so that on every positive-mass atom the conditional laws converge weakly on $[0,1]$. This uses only compactness of probability measures on the interval, itself obtainable by diagonalizing distribution functions at rational points. The resulting piecewise constant laws $\Pi_m$ are consistent under averaging. For each of a countable uniformly dense set of continuous tests $f$, $\Pi_m(f)$ is a bounded martingale. On the common event of convergence the laws therefore converge to a unique random probability $\Pi$ by compactness and separation of measures. Its conditional averages on the atoms are exactly $\Pi_m$. Approximation of any event in the generated field by finite partition events extends the convergence of conditional laws to each fixed event of positive mass.
+
+For the further extraction in H1a choose the next observation so that on the current finite atoms its conditional law is within $\eta_j$ of the conditional average of $\Pi$ in $W_1$. Enlarge the partition to round the observation and $\Pi$ to diameters at most $\eta_j/2$ in their respective metrics. Then the centered distribution function $Z_j=F_{Y_j}-F_\Pi$ satisfies
+\[
+ \|E_{j-1} Z_j\|_1\le\eta_j,\qquad
+ \|Z_j-E_jZ_j\|_1\le\eta_j.
+\]
+The first norm uses $W_1=\int|F-G|$ and the second follows by averaging on the refined atoms. This recovers exactly the martingale approximation used in H1a. Integrate scalar Azuma as in H1a via Jensen on the exponential to obtain (H.2). For H2 one can directly center each Lipschitz test by its conditional mean, with an $O(\eta_{j-1}+\eta_j)$ error times its Lipschitz constant, rounding it to the refined field first. In the expansion of a product the latest centered factor has conditional mean zero. The fixed remaining multiplier can be projected on the increasing finite fields, as in H2.
+
+
+\subsection{S7: a direct affinity proof and a faster rate}
+For $k>3/2$ the rate in (S.2) can be improved to $O(n^{3/2-k})$. Fix the future weights in both laws. On a common appended bit string through $j$ steps, let $e_j$ be a deterministic upper bound given these weights on the difference of the next predictions, uniform over common bit strings. If the first $m$ common pairs are already present, the tail comparison of S7 gives
+\[
+ e_j=\min\left(1-2\delta,\ \frac{2L T_{m+j}^{\rm tail}}{\text{denominator of the common pairs}}\right)
+\]
+with the first bound alone if there are no common pairs. For $m=0$ count back to a fresh weight at least $w$, and for $m\ge1$ assume the matching prefix ends with such a weight. The geometric waiting-time estimate gives
+$\E\sum_{j\ge0}e_j^2\le C$ for $m=0$ and at most $C m^{3-2k}$ for $m\ge1$.
+
+The one-step affinity $\sqrt{pq}+\sqrt{(1-p)(1-q)}$ is at least $\exp(-C_\delta e_j^2)$ by the square-root difference formula and the floor. Summing over the final bit first and iterating gives a product lower bound on the conditional block affinity. Integrate over the identical weight law and use Jensen to get $H\ge\exp(-C_\delta\E\sum e_j^2)$. Cauchy--Schwarz on the sum and difference of square roots gives $\|P-Q\|_{\TV}\le\sqrt{1-H^2}$. This proves both block bounds of S7 without the relative entropy chain rule or Pinsker's inequality.
+
+Let $D_n$ be the worst terminal state Wasserstein distance over two arbitrary starting histories. Match a first block $m=\floor{\theta n}$ ending at a weight at least $w$ with probability at least $\eta_0>0$ independent of length by sampling the last weight separately. Upon failure, start over with the remaining $n-m$ steps. Upon success, couple the rest in one block. Failure of that coupling costs $O(m^{3/2-k})$ and on a match the old state discrepancy contributes $O(n^{1-k})$ in expectation by the same geometric bound under one marginal. Thus with $a=k-3/2>0$,
+\[
+ D_n\le(1-\eta_0)D_{n-m}+C_\theta n^{-a}.
+\]
+Choose $\theta>0$ small enough that $(1-\eta_0)(1-\theta)^{-a}<1$ and induct on $n$. This doubles the exponent obtained with a square-root block.
+
+
+\subsection{A2--A3: two routes give cancellation}
+At the affine endpoint $b=-1$ use the order induction of A1, so collisions already give zero. In the recursion on the largest site $t$, retain the direct move to $t-2$, and expand the move to $t-1$ one further step whenever that move does not collide. The latter site is then the largest. If $t-1$ or $t-2$ was occupied there is an immediate loss of mass at least $\gamma$ at a good site of A2. Otherwise the two routes to $t-2$ reach exactly the same configuration with opposite signs and coefficients at least $\gamma$ and $\gamma^2$. Cancel their common mass. The resulting absolute row sum is at most $1-\gamma^2$ at every good site and at most one elsewhere.
+
+Implement this as a walk stopped on collision or cancellation, taking a single step at nongood sites and the expanded step at good sites. Before killing, use the original independent backward paths of A3 and thin the two opposite routes by the cancelled amounts. If it never stops, some one of the finitely many paths advances infinitely often and encounters infinitely many good sites by A2. A skipped intermediate site is possible only in an expansion already begun at a good site, so there must be infinitely many good trials. The chance of surviving $m$ such trials is at most $(1-\gamma^2)^m$. Iterating the recursion bounds the absolute moment difference by twice the survival probability, hence by zero in the limit. No martingale convergence or conditional variance calculation is needed.
+
+For a shorter alternative to A2 itself, in almost every weight environment every integer $t$ has a site $s<t$ with $W_s,W_{s-1},W_{s-2}\ge a$ at distance at most $C(W)\log(2+|t|)$, for any fixed $a$ of positive upper-tail probability. This follows by disjoint triple trials and Borel--Cantelli. Consequently the backward walk at $t$ has jump tail at $x\ge1$ at most $C(W)\log^k(2+|t|)x^{1-k}$. Choose $A>1/(k-1)$ and $B\ge k/(k-1)$. Almost surely, eventually its $n$th jump is at most $n^A\log^B(2+|t_n|)$ by summability of the conditional failure bounds for fixed weights. Its positions therefore grow at most polynomially in absolute value. Indeed $\log^B(2+x)\le C(2+x)^{1/2}$, so the increments of $\sqrt{2+|t_n|}$ are bounded above by $C n^A$. The conditional chance to land on such a triple is bounded below by $c(W)/\log^k(2+|t_n|)$, a divergent sum along the path. Conditional Borel--Cantelli gives infinitely many visits. Equivalently one may stop at violation of each deterministic polynomial envelope and multiply the conditional failure bounds inside the envelope, then take a countable union.
+
+
+\clearpage
+\section{Scope and checks against R1}\label{sec:scope}
+\textbf{How to test a proposed example.} For the second question in R1 assume throughout this table that $1<k\le3/2$ and $h$ is uniformly positive and Lipschitz. Each row gives a separate sufficient condition for a unique compatible law. By S6 and S8 this also gives convergence in law from finite starts and complete empirical convergence without extraction.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}p{.68\linewidth}p{.27\linewidth}@{}}
+\toprule
+\textbf{Check} & \textbf{Reference}\\
+\midrule
+Nonincreasing $h$, any slope magnitude & Theorem~\ref{th:count}\\
+Small uniform perturbation within a fixed Lipschitz class & Theorem~\ref{th:near}\\
+$\lip(h)\le1+\eta(k,\delta,F_W)$ for the stated margin & Theorem~\ref{th:margin}\\
+Nondecreasing $h$ with nonincreasing $h(x)/x$, or its reflection & Proposition~\ref{th:thin}\\
+Forced-bit count effect $D(n)=O(n^\beta)$ for $\beta<k-1$ & Theorem~\ref{th:count}\\
+Absolute coefficient sum below one in the centered series & Section~\ref{sec:extra}\\
+At $k=3/2$, the inequality \eqref{eq:criterion} or a narrow enough enclosure of all stationary rates & Section~\ref{sec:certificate}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{What the results leave undecided.}
+\begin{itemize}[leftmargin=1.25em,itemsep=4pt]
+\item Theorem~\ref{th:main} addresses the full harmonic question under the fresh-weight assumptions of D1. The ordinary one-bit start and prescribed finite seeds are both included. As in D1, independence merely across the weights does not give the noise centering.
+\item For $1<k\le3/2$ the general nonlinear uniqueness question is still unresolved by these arguments. Failure of a sufficient inequality is not evidence for coexistence. No counterexample is claimed.
+\item A remaining candidate must evade the count bound, the uniform margin and the moment test. At $k=3/2$ it would need distinct success rates satisfying \eqref{eq:sep}. Below it, equal-rate coexistence would need the fluctuations in Section~\ref{sec:splice}. For nondecreasing feedback, distinct laws force a jump in the ordered success-rate intervals across the parameter family.
+\item The explicit uniformity in the sampling exponent concerns $q\in[0,1]$ and deterministic injections with the supremum outside probability, as in H1. No conclusion here permits selection after seeing the trajectory.
+\end{itemize}
+These are research arguments for review. The references below give the baseline and the geometric block method. No claim of literature-wide priority is intended.
+
+\begin{thebibliography}{9}
+\bibitem{notes} \emph{Bernoulli processes with power-law memory. Convergence, hereditary limits and stationary laws.} Research notes, 53 pp., and accompanying research handoff, \texttt{ReferenceBooks}, \texttt{origin/main}, commit \texttt{1aed434}. The internal labels D1--D2, H1--H3, S6--S8, A1--A3, I2--I4 and R1 refer to that text.
+\bibitem{BCJO} N. Berger, D. Conache, A. Johansson and A. Öberg. \emph{Uniqueness and mixing properties of Doeblin measures}. Probability Theory and Related Fields (2025), 1161--1181. \href{https://doi.org/10.1007/s00440-024-01356-3}{doi:10.1007/s00440-024-01356-3}. See Theorem 1 and Section 2 for geometric coupling, and Theorem 5 for the distinction between unique stationary measures and nonstationary chains in a general setting.
+\end{thebibliography}
+\end{document}
